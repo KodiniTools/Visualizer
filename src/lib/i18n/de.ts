@@ -412,7 +412,7 @@ export default {
           {
             title: 'Text und Gestaltung',
             items: [
-              'Eigene Schriften, fett, Zeichenabstand und Größe 12–200',
+              'Mitgelieferte Schriften, fett, Zeichenabstand und Größe 12–200',
               'Farbe, Umrandung und Schatten',
               'Hintergrundband mit Farbe und Deckkraft',
             ],
@@ -1067,7 +1067,7 @@ export default {
     markerImageAnimationHint:
       'Neue Marker übernehmen die „Animation beim Hinzufügen“ aus dem Foto-Panel. Gilt für Hintergrund und Workspace-Hintergrund.',
     backgroundImageHint:
-      'Bild aus deiner Galerie wird Hintergrund. Audio-Reaktiv und Format (Workspace oder Normal) übernimmt es vom vorherigen Hintergrund-Bild.',
+      'Bild aus Ihrer Galerie wird Hintergrund. Audio-Reaktiv und Format (Workspace oder Normal) übernimmt es vom vorherigen Hintergrund-Bild.',
     markerVideo: 'Hintergrund-Video',
     noMarkerVideo: '-- Kein Video --',
     emptyVideoGallery: 'Keine Videos hochgeladen – Videos unter „Video“ hochladen',
@@ -1177,7 +1177,8 @@ export default {
     openCanvasControl: 'Canvas-Steuerung',
     openVideo: 'Video',
     openSlideshow: 'Bild-Slideshow',
-    slideshowEmpty: 'Wähle mindestens 2 Bilder aus der Galerie, um eine Slideshow zu erstellen.',
+    slideshowEmpty:
+      'Wählen Sie mindestens 2 Bilder aus der Galerie, um eine Slideshow zu erstellen.',
     openCanvasFormat: 'Canvas-Format',
     openGallery: 'Galerie',
     openAudioReactive: 'Audio-Reaktiv (Bild)',
@@ -1233,7 +1234,7 @@ export default {
     // Conversion Overlay
     convertingVideo: 'Dein Video wird konvertiert',
     uploadingToServer: 'Video wird hochgeladen...',
-    processingOnServer: 'Server verarbeitet dein Video...',
+    processingOnServer: 'Server verarbeitet Ihr Video...',
     dontCloseWindow: 'Bitte das Fenster nicht schließen',
     audioSource: 'Audio',
     // GIF Export
@@ -1253,7 +1254,7 @@ export default {
     // Speichern-Dialog
     saveDialog: {
       title: 'Datei speichern',
-      description: 'Lege den Dateinamen fest. Die Endung wird automatisch ergänzt.',
+      description: 'Legen Sie den Dateinamen fest. Die Endung wird automatisch ergänzt.',
       filename: 'Dateiname',
       filenameRequired: 'Bitte einen Dateinamen eingeben.',
       locationHint:
@@ -1279,7 +1280,7 @@ export default {
       errorTitle: 'Offline-Export fehlgeschlagen',
       errorUnsupported:
         'Dein Browser kann Videos nicht selbst kodieren (WebCodecs). Bitte Chrome, Edge oder die Desktop-App verwenden.',
-      errorNoTrack: 'Lade zuerst einen Track oder nutze „Ohne Track abspielen“.',
+      errorNoTrack: 'Laden Sie zuerst einen Track oder nutzen Sie „Ohne Track abspielen“.',
       errorTooLong: 'Der Track ist länger als {max} Minuten.',
       errorMicrophone:
         'Das Mikrofon lässt sich nicht offline exportieren. Bitte die Quelle auf Player stellen.',
@@ -1367,7 +1368,7 @@ export default {
     showAll: 'Alle anzeigen',
     addFavorite: 'Zu Favoriten hinzufügen',
     removeFavorite: 'Aus Favoriten entfernen',
-    noFavorites: 'Noch keine Favoriten. Markiere Visualizer in der Liste mit dem Stern.',
+    noFavorites: 'Noch keine Favoriten. Markieren Sie Visualizer in der Liste mit dem Stern.',
     categories: {
       gpu: 'GPU-Presets',
       laser: 'Laser',
@@ -1602,7 +1603,7 @@ export default {
     center: 'Zentrieren',
     centerHint: 'Text mittig auf dem Canvas ausrichten (50 %)',
     fontFamily: 'Schriftart',
-    customFonts: 'Eigene Schriften',
+    customFonts: 'Mitgelieferte Schriften',
     fontSize: 'Buchstabengröße',
     bold: 'Fett',
     letterSpacing: 'Buchstabenabstand',
@@ -1853,7 +1854,7 @@ export default {
     emptyTextLabel: '(leer)',
     hiddenBadge: 'Ausgeblendet',
     directoryHint:
-      'Text auswählen, um ihn zu markieren – auch ausgeblendete Texte. Vom Canvas gelöschte Texte bleiben mit ihren Einstellungen hier und im Beat-Marker, bis du sie hier löschst.',
+      'Text auswählen, um ihn zu markieren – auch ausgeblendete Texte. Vom Canvas gelöschte Texte bleiben mit ihren Einstellungen hier und im Beat-Marker, bis Sie sie hier löschen.',
     offCanvasBadge: 'Nicht auf Canvas',
     returnToCanvas: 'Zurück auf den Canvas',
     deleteFromDirectory: 'Endgültig aus dem Verzeichnis löschen',
@@ -1887,7 +1888,7 @@ export default {
     fontGroups: {
       current: 'Aktuelle Schrift',
       system: 'Systemschriften',
-      custom: 'Eigene Schriften',
+      custom: 'Mitgelieferte Schriften',
     },
     left: 'Links',
     center: 'Mitte',
@@ -2103,7 +2104,7 @@ export default {
     beatPulse: 'Beat-Puls',
     beatPulseHint:
       'Rhythmischer Puls: schlägt auf jedem erkannten Beat an und klingt aus (Scale + Glow)',
-    effectsTip: 'Tipp: Aktiviere mehrere Effekte gleichzeitig für komplexe Animationen!',
+    effectsTip: 'Tipp: Aktivieren Sie mehrere Effekte gleichzeitig für komplexe Animationen!',
     // Audio source options
     bassKickDrums: 'Bass (Kick/Drums)',
     midVocalsMelody: 'Mid (Vocals/Melodie)',
@@ -2132,7 +2133,7 @@ export default {
     loadEffectsPreset: 'Effekte laden',
     noPresetSaved: 'Kein Preset gespeichert',
     noEffectsToSave: 'Keine Effekte zum Speichern',
-    selectTextFirst: 'Bitte wähle zuerst einen Text aus',
+    selectTextFirst: 'Bitte wählen Sie zuerst einen Text aus',
     effectsPresetSaved: 'Audio-Effekte gespeichert',
     effectsPresetLoaded: 'Audio-Effekte geladen',
     effectsPresetSaveError: 'Fehler beim Speichern',
@@ -2168,7 +2169,7 @@ export default {
       'Wie bei Texten: Einblenden, Hereingleiten oder Skalieren. Startet, sobald das Bild erscheint.',
     newImageAnimation: 'Animation beim Hinzufügen',
     newImageAnimationHint:
-      'Gilt für Bilder, die du ab jetzt hinzufügst: auf den Canvas (Platzieren, Zeichnen, Drag & Drop, mehrere Bilder auf einmal), als Hintergrund oder als Workspace-Hintergrund.',
+      'Gilt für Bilder, die Sie ab jetzt hinzufügen: auf den Canvas (Platzieren, Zeichnen, Drag & Drop, mehrere Bilder auf einmal), als Hintergrund oder als Workspace-Hintergrund.',
     newImageAnimationSelected:
       'Für das ausgewählte Canvas-Bild gelten diese Einstellungen nicht. Seine eigene Animation steht unten im Abschnitt „Animation“.',
     newImageAnimationSelectedNamed:
@@ -2354,7 +2355,7 @@ export default {
     fadeOut: 'Ausblenden (Dauer)',
     applyAudioReactive: 'Audio-Reaktive Effekte anwenden',
     noSavedSettings:
-      'Keine Audio-Einstellungen gespeichert. Speichere zuerst Einstellungen im Audio-Reaktiv Panel.',
+      'Keine Audio-Einstellungen gespeichert. Speichern Sie zuerst Einstellungen im Audio-Reaktiv Panel.',
     loop: 'Endlos wiederholen',
     start: 'Slideshow starten',
     pause: 'Pause',
@@ -2387,7 +2388,7 @@ export default {
     presetLoaded: 'Slideshow-Preset geladen',
     presetSaveError: 'Slideshow-Preset konnte nicht gespeichert werden',
     fitToWorkspace: 'An Workspace anpassen (wie Workspace-Hintergrund)',
-    fitToWorkspaceNoWorkspace: 'Wähle zuerst ein Workspace-Format (z. B. TikTok 9:16).',
+    fitToWorkspaceNoWorkspace: 'Wählen Sie zuerst ein Workspace-Format (z. B. TikTok 9:16).',
     resetAdjustments: 'Bild-Anpassungen zurücksetzen',
     adjustmentsReset: 'Bild-Anpassungen der Slideshow zurückgesetzt',
     moveWhole: 'Maus verschiebt ganze Slideshow',
@@ -2696,7 +2697,8 @@ export default {
     saveFile: 'Projekt-Datei speichern',
     openFile: 'Projekt-Datei öffnen',
     serverSection: 'Auf dem Server',
-    serverLoginHint: 'Nur mit Admin-Login. Melde dich an, um Projekte auf dem Server zu speichern.',
+    serverLoginHint:
+      'Nur mit Admin-Login. Melden Sie sich an, um Projekte auf dem Server zu speichern.',
     password: 'Admin-Passwort',
     login: 'Anmelden',
     loginFailed: 'Anmeldung fehlgeschlagen',
@@ -2736,7 +2738,7 @@ export default {
   },
   videoPanel: {
     noPicture:
-      '„{name}“: Das Bild dieses Videos kann dein Browser nicht anzeigen, nur den Ton (Video-Codec nicht unterstützt, oft HEVC/H.265). Speichere es als MP4 (H.264) oder WebM und lade es erneut hoch.',
+      '„{name}“: Das Bild dieses Videos kann Ihr Browser nicht anzeigen, nur den Ton (Video-Codec nicht unterstützt, oft HEVC/H.265). Speichern Sie es als MP4 (H.264) oder WebM und laden Sie es erneut hoch.',
     videoTimeTitle: 'Position / Gesamtdauer',
     canvasVideosTitle: 'Videos auf Canvas',
     canvasClickHint:
@@ -2798,7 +2800,7 @@ export default {
   // ========== HANDOFF (Bild-Übernahme aus anderen Kodini-Tools) ==========
   handoff: {
     title: 'Bild aus {source} übernehmen?',
-    text: 'Wird zu deiner Bildergalerie hinzugefügt – du entscheidest dann selbst, wie du es verwendest.',
+    text: 'Wird zu Ihrer Bildergalerie hinzugefügt – Sie entscheiden dann selbst, wie Sie es verwenden.',
     accept: 'Zur Galerie hinzufügen',
     dismiss: 'Verwerfen',
     success: 'Bild zur Galerie hinzugefügt',

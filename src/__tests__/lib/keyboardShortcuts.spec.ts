@@ -381,7 +381,7 @@ describe('KeyboardShortcuts – Aktionen', () => {
     expect(calls.filter((c) => c === 'cm.redraw()')).toHaveLength(9)
   })
 
-  it('Größe ändern mit Seitenverhältnis und Mindestgröße – nur Bilder', () => {
+  it('Größe ändern mit Seitenverhältnis und Mindestgröße – Bilder', () => {
     const { ks, calls, canvasManager } = makeShortcuts()
     const img = {
       type: 'image',
@@ -405,11 +405,72 @@ describe('KeyboardShortcuts – Aktionen', () => {
     snaps.push([img.relWidth, img.relHeight].map((v) => Math.round(v * 1e6) / 1e6))
     expect(snaps).toMatchSnapshot()
 
-    const text = { type: 'text', relWidth: 0.2, relHeight: 0.1 }
-    canvasManager.activeObject = text
+    // Hintergründe werden nicht skaliert
+    const bg = { type: 'background', relWidth: 1, relHeight: 1 }
+    canvasManager.activeObject = bg
     ks.resizeSelectedObject('arrowdown')
-    expect(text.relHeight).toBe(0.1)
+    expect(bg.relHeight).toBe(1)
     expect(calls.filter((c) => c === 'cm.redraw()')).toHaveLength(44)
+  })
+
+  it('Strg+Pfeile ändern die Größe von Texten samt Schriftgröße', () => {
+    const { ks, calls, canvasManager } = makeShortcuts()
+    const { width, height } = canvasManager.canvas!
+    // 200 × 50 px, Schrift 40 px
+    const text = {
+      type: 'text',
+      relX: 0.1,
+      relY: 0.2,
+      relWidth: 200 / width,
+      relHeight: 50 / height,
+      fontSize: 40,
+    }
+    canvasManager.activeObject = text
+    const px = () => [text.relWidth * width, text.relHeight * height, text.fontSize]
+
+    // Pfeil runter: Höhe +5 px, Breite und Schrift im selben Verhältnis
+    ks.resizeSelectedObject('arrowdown')
+    expect(px()[1]).toBeCloseTo(55)
+    expect(px()[0]).toBeCloseTo(220)
+    expect(px()[2]).toBeCloseTo(44)
+    // Pfeil hoch: Höhe −5 px → zurück auf 50 px
+    ks.resizeSelectedObject('arrowup')
+    expect(px()[1]).toBeCloseTo(50)
+    expect(px()[2]).toBeCloseTo(40)
+    // Rechts mit Shift: Breite +20 px
+    ks.resizeSelectedObject('arrowright', true)
+    expect(px()[0]).toBeCloseTo(220)
+    expect(px()[2]).toBeCloseTo(44)
+    // Position bleibt
+    expect(text.relX).toBe(0.1)
+    expect(text.relY).toBe(0.2)
+
+    // Mindest-Schriftgröße 8 px: weiter verkleinern bleibt stehen
+    for (let i = 0; i < 100; i++) ks.resizeSelectedObject('arrowleft', true)
+    expect(text.fontSize).toBeGreaterThanOrEqual(8)
+    expect(Number.isInteger(text.fontSize)).toBe(true)
+
+    // Ganzzahlige Pixel-Schrift, Bounds folgen ihr: 37 px × 55/50 = 40,7 → 41 px
+    const odd = { type: 'text', relX: 0, relY: 0, relWidth: 0.2, relHeight: 0.1, fontSize: 37 }
+    canvasManager.activeObject = odd
+    ks.resizeSelectedObject('arrowdown')
+    expect(odd.fontSize).toBe(41)
+    expect(odd.relHeight).toBeCloseTo(0.1 * (41 / 37))
+    expect(odd.relWidth).toBeCloseTo(0.2 * (41 / 37))
+    expect(text.relWidth).toBeGreaterThan(0)
+
+    // Relative Schriftgröße (≤ 1 = Anteil der Canvas-Höhe) skaliert ebenso
+    const rel = { type: 'text', relX: 0, relY: 0, relWidth: 0.4, relHeight: 0.1, fontSize: 0.08 }
+    canvasManager.activeObject = rel
+    ks.resizeSelectedObject('arrowdown')
+    expect(rel.fontSize).toBeCloseTo(0.08 * ((0.1 * height + 5) / (0.1 * height)))
+
+    // Leerer/ungemessener Text bleibt unverändert
+    const empty = { type: 'text', relX: 0, relY: 0, relWidth: 0, relHeight: 0, fontSize: 40 }
+    canvasManager.activeObject = empty
+    ks.resizeSelectedObject('arrowdown')
+    expect(empty.fontSize).toBe(40)
+    expect(calls.filter((c) => c === 'cm.redraw()').length).toBeGreaterThan(0)
   })
 
   it('Aufnahme vorbereiten/starten/stoppen', async () => {

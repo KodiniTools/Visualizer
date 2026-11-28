@@ -16,14 +16,18 @@ import { stub } from '../helpers/canvasStubs'
 
 const T = de.textManager
 let wrapper: VueWrapper<InstanceType<typeof TextEditPanel>> | null
-let canvasManager: Ref<{ redrawCallback: Mock; deleteActiveObject: Mock }>
+let canvasManager: Ref<{ redrawCallback: Mock; deleteActiveObject: Mock; addText: Mock }>
 let fontManager: Ref<{ isInitialized: boolean; loadedFonts: Set<string> }>
 let text: TextObject
 
 beforeEach(() => {
   setActivePinia(createPinia())
   localStorage.clear()
-  canvasManager = ref({ redrawCallback: vi.fn(), deleteActiveObject: vi.fn() })
+  canvasManager = ref({
+    redrawCallback: vi.fn(),
+    deleteActiveObject: vi.fn(),
+    addText: vi.fn((content: string) => ({ id: 99, type: 'text', content })),
+  })
   fontManager = ref({ isInitialized: true, loadedFonts: new Set(['Roboto']) })
   text = stub(
     reactive({
@@ -178,12 +182,26 @@ describe('Text-Editor – Aktionen', () => {
     expect(wrapper!.emitted('delete')).toHaveLength(1)
   })
 
+  it('„Text duplizieren“ legt eine Kopie mit allen Einstellungen an', async () => {
+    await mountPanel()
+    buttonByText(T.duplicateText).click()
+    expect(canvasManager.value.addText).toHaveBeenCalledTimes(1)
+    const [content, options] = canvasManager.value.addText.mock.calls[0]!
+    expect(content).toBe('Hallo')
+    expect(options).toEqual({ relX: 0.55, relY: 0.55 })
+    const copy = canvasManager.value.addText.mock.results[0]!.value
+    expect(copy).toMatchObject({ id: 99, fontFamily: 'Georgia', fontSize: 48, color: '#ffffff' })
+    expect(text.relX).toBe(0.5)
+    expect(canvasManager.value.redrawCallback).toHaveBeenCalled()
+  })
+
   it('Texte folgen der Sprache', async () => {
     const { setLocale } = useI18n()
     await setLocale('en')
     try {
       await mountPanel()
       expect(buttonByText(en.textManager.deleteText)).toBeTruthy()
+      expect(buttonByText(en.textManager.duplicateText)).toBeTruthy()
       expect(buttonByText(en.textManager.right)).toBeTruthy()
     } finally {
       await setLocale('de')

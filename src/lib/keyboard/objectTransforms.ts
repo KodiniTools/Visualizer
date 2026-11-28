@@ -86,3 +86,49 @@ export function resizeImageObject(
   if (obj.relWidth < minSize) obj.relWidth = minSize
   if (obj.relHeight < minSize) obj.relHeight = minSize
 }
+
+/** Text mit gemessenen Bounds und Schriftgröße (≤ 1 = relativ zur Canvas-Höhe) */
+export interface RelTextObject extends RelObject {
+  fontSize: number
+}
+
+const MIN_TEXT_FONT_PX = 8
+
+/**
+ * Text um einen Schritt vergrößern/verkleinern wie bei Bildern: Pfeil
+ * hoch/runter ändert die Höhe, links/rechts die Breite um etwa 5 px (Shift 20 px).
+ * Die Schriftgröße wird im selben Verhältnis skaliert (wie beim Ziehen am
+ * Griff) und auf ganze Pixel gerundet, die Bounds folgen ihr. Die Position
+ * (oben links) bleibt. Unter 8 px Schrift passiert nichts.
+ */
+export function resizeTextObject(
+  obj: RelTextObject,
+  direction: string,
+  canvas: CanvasSize,
+  fast = false,
+): void {
+  const change = RESIZE[direction as ArrowDirection] as ResizeEntry | undefined
+  if (!change) return
+  const widthPx = obj.relWidth * canvas.width
+  const heightPx = obj.relHeight * canvas.height
+  // Leerer oder ungemessener Text: kein Seitenverhältnis, nichts skalieren
+  if (!(widthPx > 0) || !(heightPx > 0) || !(obj.fontSize > 0)) return
+
+  const [side, sign] = change
+  const step = fast ? FAST_STEP_PX : STEP_PX
+  const current = side === 'height' ? heightPx : widthPx
+  let newFontSize = obj.fontSize * ((current + sign * step) / current)
+  if (obj.fontSize > 1) {
+    // Pixel-Schriftgrößen ganzzahlig halten (Anzeige im Panel), mind. 1 px Änderung
+    newFontSize = Math.round(newFontSize)
+    if (newFontSize === obj.fontSize) newFontSize += sign
+  }
+  const fontPx = newFontSize <= 1 ? newFontSize * canvas.height : newFontSize
+  if (!(newFontSize > 0) || fontPx < MIN_TEXT_FONT_PX) return
+
+  // Bounds im selben Verhältnis wie die Schrift
+  const scale = newFontSize / obj.fontSize
+  obj.fontSize = newFontSize
+  obj.relWidth *= scale
+  obj.relHeight *= scale
+}

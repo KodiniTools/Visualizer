@@ -18,7 +18,14 @@ import {
   shortcutContext,
   type ShortcutHandlers,
 } from './keyboard/shortcutRules'
-import { moveObject, resizeImageObject, type RelObject } from './keyboard/objectTransforms'
+import {
+  moveObject,
+  resizeImageObject,
+  resizeTextObject,
+  type RelObject,
+  type RelTextObject,
+} from './keyboard/objectTransforms'
+import { duplicateTextOnCanvas, DUPLICATE_OFFSET } from './textManager/duplicateText'
 
 type Loose = Record<string, unknown>
 
@@ -185,19 +192,8 @@ export class KeyboardShortcuts implements ShortcutHandlers {
     if (!obj) return
 
     if (obj.type === 'text') {
-      // Dupliziere Text
-      this.canvasManager.addText(obj.text, {
-        relX: obj.relX + 0.05, // Leicht versetzt
-        relY: obj.relY + 0.05,
-        fontSize: obj.fontSize,
-        fontFamily: obj.fontFamily,
-        color: obj.color,
-        align: obj.align,
-        fontWeight: obj.fontWeight,
-        fontStyle: obj.fontStyle,
-        textDecoration: obj.textDecoration,
-        shadow: obj.shadow ? { ...obj.shadow } : null,
-      })
+      // Dupliziere Text mit allen Einstellungen (wie Knopf „Text duplizieren“)
+      duplicateTextOnCanvas(this.canvasManager, obj)
       console.log('📋 [Shortcut] Text duplicated')
     } else if (obj.type === 'image') {
       // Dupliziere Bild
@@ -221,11 +217,7 @@ export class KeyboardShortcuts implements ShortcutHandlers {
     if (!this.copiedObject) return
 
     if (this.copiedObject.type === 'text') {
-      this.canvasManager.addText(this.copiedObject.text, {
-        ...this.copiedObject,
-        relX: this.copiedObject.relX + 0.05,
-        relY: this.copiedObject.relY + 0.05,
-      })
+      duplicateTextOnCanvas(this.canvasManager, this.copiedObject, DUPLICATE_OFFSET)
       console.log('📄 [Shortcut] Text pasted')
     } else if (this.copiedObject.type === 'image') {
       this.multiImageManager?.duplicateImage(this.copiedObject, 0.05)
@@ -247,10 +239,18 @@ export class KeyboardShortcuts implements ShortcutHandlers {
 
   resizeSelectedObject(direction: string, fast = false): void {
     const obj = this.canvasManager?.activeObject
-    if (!obj || obj.type !== 'image') return // Nur Bilder
+    if (!obj || (obj.type !== 'image' && obj.type !== 'text')) return // Bilder und Texte
 
     const canvas = this.canvasManager?.canvas
     if (!canvas) return
+
+    if (obj.type === 'text') {
+      // Schriftgröße skaliert mit (wie beim Ziehen am Griff)
+      resizeTextObject(obj as ShortcutObject & RelTextObject, direction, canvas, fast)
+      this.canvasManager.redrawCallback?.()
+      console.log(`🔲 [Shortcut] Text resized ${direction} (${fast ? 'fast' : 'normal'})`)
+      return
+    }
 
     // Bilder haben immer ein imageObject
     resizeImageObject(

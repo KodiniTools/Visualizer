@@ -2,14 +2,14 @@
 
 exports[`KeyboardShortcuts – Aktionen > Duplizieren und Kopieren/Einfügen (Text + Bild) 1`] = `
 [
-  "cm.addText("Hallo", {"relX":0.15000000000000002,"relY":0.25,"fontSize":30,"fontFamily":"Arial","color":"#fff","align":"center","fontWeight":"bold","fontStyle":"normal","textDecoration":"none","shadow":{"blur":2}})",
-  "cm.addText("Hallo", {"type":"text","text":"Hallo","relX":0.15000000000000002,"relY":0.25,"fontSize":30,"fontFamily":"Arial","color":"#fff","align":"center","fontWeight":"bold","fontStyle":"normal","textDecoration":"none","shadow":{"blur":2},"extra":"x"})",
+  "cm.addText("Hallo", {"relX":0.15000000000000002,"relY":0.25})",
+  "cm.addText("Hallo", {"relX":0.15000000000000002,"relY":0.25})",
   "mim.duplicateImage({"type":"image","id":5,"relX":0.3,"relY":0.4,"relWidth":0.2,"src":"a.png"}, 0.05)",
   "mim.duplicateImage({"type":"image","id":5,"relX":0.3,"relY":0.4,"relWidth":0.2,"src":"a.png"}, 0.05)",
 ]
 `;
 
-exports[`KeyboardShortcuts – Aktionen > Größe ändern mit Seitenverhältnis und Mindestgröße – nur Bilder 1`] = `
+exports[`KeyboardShortcuts – Aktionen > Größe ändern mit Seitenverhältnis und Mindestgröße – Bilder 1`] = `
 [
   [
     0.44,

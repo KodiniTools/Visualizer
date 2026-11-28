@@ -411,7 +411,7 @@ export default {
           {
             title: 'Text and style',
             items: [
-              'Custom fonts, bold, letter spacing and size 12–200',
+              'Included fonts, bold, letter spacing and size 12–200',
               'Color, outline and shadow',
               'Background band with color and opacity',
             ],
@@ -1599,7 +1599,7 @@ export default {
     center: 'Center',
     centerHint: 'Center the text on the canvas (50%)',
     fontFamily: 'Font',
-    customFonts: 'Custom fonts',
+    customFonts: 'Included fonts',
     fontSize: 'Font Size',
     bold: 'Bold',
     letterSpacing: 'Letter Spacing',
@@ -1883,7 +1883,7 @@ export default {
     fontGroups: {
       current: 'Current font',
       system: 'System fonts',
-      custom: 'Custom fonts',
+      custom: 'Included fonts',
     },
     left: 'Left',
     center: 'Center',

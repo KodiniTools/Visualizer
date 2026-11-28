@@ -50,6 +50,10 @@
       </UiIconButton>
     </div>
 
+    <UiButton size="sm" block class="btn-duplicate-text" @click="duplicateSelectedText">
+      {{ t('textManager.duplicateText') }}
+    </UiButton>
+
     <UiButton variant="danger" size="sm" block class="btn-delete-text" @click="deleteSelectedText">
       {{ t('textManager.deleteText') }}
     </UiButton>
@@ -66,6 +70,7 @@ import {
   saveTextDefaults,
   clearTextDefaults,
 } from '../../lib/textDefaults'
+import { duplicateTextOnCanvas } from '../../lib/textManager/duplicateText'
 import TextAnimationsPanel from './TextAnimationsPanel.vue'
 import { UiButton, UiIconButton } from '../ui'
 import TextContentSection from './text-edit/TextContentSection.vue'
@@ -206,6 +211,16 @@ function resetDefault() {
   toastStore.success(t('textManager.resetDefaultToast'))
 }
 
+// Wie Strg+D: Kopie mit allen Einstellungen, leicht versetzt und markiert
+function duplicateSelectedText() {
+  if (canvasManager.value && props.selectedText) {
+    duplicateTextOnCanvas(
+      canvasManager.value,
+      props.selectedText as unknown as Record<string, unknown>,
+    )
+  }
+}
+
 function deleteSelectedText() {
   if (canvasManager.value && props.selectedText) {
     canvasManager.value.deleteActiveObject()
@@ -289,7 +304,11 @@ defineExpose({ editTextInput, populateFontDropdown })
   flex: 1;
 }
 
-.btn-delete-text {
+.btn-duplicate-text {
   margin-top: 16px;
+}
+
+.btn-delete-text {
+  margin-top: 6px;
 }
 </style>

@@ -1,5 +1,6 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { historyApplyRevision } from '../lib/history/historyRecorder'
+import { useI18n } from '../lib/i18n'
 import {
   AUDIO_REACTIVE_PRESETS,
   TEXT_REACTION_DEFAULTS,
@@ -46,6 +47,7 @@ export function useAudioReactiveText(
   canvasManager: CanvasManagerRef,
   toastStore?: ToastStore | null,
 ) {
+  const { t } = useI18n()
   const hasAudioEffectsPreset = computed(() => savedPreset.value !== null)
   // Zähler für externe Änderungen (Preset/Laden/Reset), damit das Panel neu einliest
   const revision = ref(0)
@@ -194,29 +196,29 @@ export function useAudioReactiveText(
   function saveAudioEffectsPreset() {
     const cfg = ar()
     if (!cfg) {
-      toastStore?.warning?.('Keine Effekte zum Speichern')
+      toastStore?.warning?.(t('textManager.noEffectsToSave'))
       return
     }
     try {
       const copy = cloneAudioReactiveConfig(cfg)
       localStorage.setItem(AUDIO_EFFECTS_PRESET_KEY, JSON.stringify(copy))
       savedPreset.value = copy
-      toastStore?.success?.('Audio-Effekte gespeichert')
+      toastStore?.success?.(t('textManager.effectsPresetSaved'))
     } catch (error) {
       console.error('❌ Fehler beim Speichern des Presets:', error)
-      toastStore?.error?.('Fehler beim Speichern')
+      toastStore?.error?.(t('textManager.effectsPresetSaveError'))
     }
   }
 
   function loadAudioEffectsPreset() {
     const cfg = ar()
     if (!cfg) {
-      toastStore?.warning?.('Bitte wähle zuerst einen Text aus')
+      toastStore?.warning?.(t('textManager.selectTextFirst'))
       return
     }
     const preset = savedPreset.value
     if (!preset) {
-      toastStore?.warning?.('Kein Preset gespeichert')
+      toastStore?.warning?.(t('textManager.noPresetSaved'))
       return
     }
     // Gemeinsame Felder + Effekte übernehmen, danach Text-Extras
@@ -233,7 +235,7 @@ export function useAudioReactiveText(
     if (selectedText.value?.id !== undefined) activePresetsByText[selectedText.value.id] = null
     revision.value++
     updateText()
-    toastStore?.success?.('Audio-Effekte geladen')
+    toastStore?.success?.(t('textManager.effectsPresetLoaded'))
   }
 
   return {

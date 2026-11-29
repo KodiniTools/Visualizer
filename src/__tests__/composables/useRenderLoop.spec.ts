@@ -688,6 +688,17 @@ describe('useRenderLoop – Multi-Layer-Caches', () => {
     ])
   })
 
+  it('alle Ebenen ausgeblendet: kein Visualizer in Vorschau und Aufnahme', () => {
+    const env = setupLayers([layer('A', 'bars')])
+    runFrames(env.loop, 1)
+    expect(env.loop.buildVisualizerCallback(env.main)).not.toBeNull()
+    log.length = 0
+    env.visualizerStore.visibleLayers = []
+    runFrames(env.loop, 2)
+    expect(log.filter((l) => /^viz\.\w+\.draw/.test(l))).toEqual([])
+    expect(env.loop.buildVisualizerCallback(env.main)).toBeNull()
+  })
+
   it('Reaktions-Hüllkurve läuft über Frames weiter (kein Reset pro Frame)', () => {
     const reactive = { reactSource: 'bass', reactStrength: 1, reactSmoothing: 90 }
     // Durchgehend: Frames 1–3 mit einer Instanz

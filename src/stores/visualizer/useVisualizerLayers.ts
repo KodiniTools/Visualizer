@@ -76,6 +76,29 @@ export interface VisualizerLayersDeps {
   adaptiveQuality: Ref<boolean>
 }
 
+/**
+ * Standard-Effekte eines Layers (alles aus), überschrieben durch `overrides`.
+ * Auch außerhalb des Stores nutzbar, z. B. für Layer-Presets.
+ */
+export function createDefaultLayerEffects(
+  overrides: Partial<LayerEffects> | null = {},
+): LayerEffects {
+  return {
+    bloomEnabled: false,
+    bloomStrength: 0.55,
+    bloomThreshold: 0.35,
+    bloomRadius: 8,
+    trailsEnabled: false,
+    trailsDecay: 0.85,
+    beatPunchEnabled: false,
+    beatPunchSource: 'all',
+    beatPunchStrength: 50,
+    onsetFlourishEnabled: false,
+    onsetFlourishStrength: 70,
+    ...overrides,
+  }
+}
+
 export function useVisualizerLayers({
   single,
   multiLayerMode,
@@ -119,20 +142,7 @@ export function useVisualizerLayers({
    * unverändert aussehen.
    */
   function createLayerEffects(overrides: Partial<LayerEffects> | null = {}): LayerEffects {
-    return {
-      bloomEnabled: false,
-      bloomStrength: 0.55,
-      bloomThreshold: 0.35,
-      bloomRadius: 8,
-      trailsEnabled: false,
-      trailsDecay: 0.85,
-      beatPunchEnabled: false,
-      beatPunchSource: 'all',
-      beatPunchStrength: 50,
-      onsetFlourishEnabled: false,
-      onsetFlourishStrength: 70,
-      ...overrides,
-    }
+    return createDefaultLayerEffects(overrides)
   }
 
   /**

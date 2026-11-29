@@ -1,5 +1,6 @@
 import { ref, onMounted } from 'vue'
 import type { TileAudioReactive, useBackgroundTilesStore } from '../stores/backgroundTilesStore'
+import { useI18n } from '../lib/i18n'
 
 const TILE_PRESETS_KEY = 'visualizer-tile-presets'
 
@@ -26,6 +27,7 @@ export interface TilePreset {
 }
 
 export function useTilePresets(tilesStore: ReturnType<typeof useBackgroundTilesStore>) {
+  const { t } = useI18n()
   const tilePresets = ref<TilePreset[]>([])
 
   // Presets aus localStorage laden
@@ -54,7 +56,7 @@ export function useTilePresets(tilesStore: ReturnType<typeof useBackgroundTilesS
     const presetNumber = tilePresets.value.length + 1
     const newPreset: TilePreset = {
       id: Date.now(),
-      name: `Kachel-Preset ${presetNumber}`,
+      name: t('backgroundTiles.presetName').replace('{n}', String(presetNumber)),
       tileCount: tilesStore.tileCount,
       tileGap: tilesStore.tileGap,
       // ✅ Deep Clone der Tile-Einstellungen (ohne Bilder)

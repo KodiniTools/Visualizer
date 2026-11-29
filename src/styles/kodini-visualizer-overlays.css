@@ -8,7 +8,7 @@
       Visualizer-Route im DOM ist (body:has(#app-container)); Landingpage und
       globale Navigation bleiben unberührt. Die Werte müssen mit Phase 1
       übereinstimmen (geprüft in kodiniOverlayTokens.spec.ts).
-      Fenster: UiDialog, ColorField-Panel, QuickStartGuide, HelpTooltip,
+      Fenster: UiDialog, ColorField-Panel, HelpTooltip,
       RecorderResultsModal, ToastContainer, ScreenshotFullscreenModal,
       RecorderConversionOverlay, Slideshow-Panel (ohne Popover-Ziel).
       Neue Teleports hier ergänzen.
@@ -22,7 +22,6 @@ body:has(#app-container)
   > :is(
     .ui-dialog__backdrop,
     .color-field__panel,
-    .quick-start-panel,
     .tooltip-content,
     .results-modal,
     .toast-container,
@@ -62,7 +61,6 @@ body:has(#app-container)
   > :is(
     .ui-dialog__backdrop,
     .color-field__panel,
-    .quick-start-panel,
     .tooltip-content,
     .results-modal,
     .toast-container,
@@ -91,7 +89,6 @@ body:has(#app-container)
   > :is(
     .ui-dialog__backdrop,
     .color-field__panel,
-    .quick-start-panel,
     .tooltip-content,
     .results-modal,
     .toast-container,
@@ -109,7 +106,6 @@ body:has(#app-container)
   > :is(
     .ui-dialog__backdrop,
     .color-field__panel,
-    .quick-start-panel,
     .tooltip-content,
     .results-modal,
     .toast-container,

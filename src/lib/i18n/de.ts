@@ -716,7 +716,6 @@ export default {
               '19 Fenster in der Player-Leiste, frei verschiebbar und gleichzeitig nutzbar',
               'Globales Rückgängig/Wiederholen mit 50 Schritten über alle Bereiche',
               'Einheitliche Regler mit Zahlenfeld und Zurücksetzen',
-              'Schnellstart-Hilfe mit Workflow, Funktionen, Tastaturkürzeln und Tipps',
               'Visualizer-, Audio-, Text-, Bild- und Raster-Einstellungen bleiben dauerhaft gespeichert',
             ],
           },
@@ -795,10 +794,6 @@ export default {
           {
             key: 'Esc',
             action: 'Auswahl aufheben',
-          },
-          {
-            key: '?',
-            action: 'Schnellstart-Hilfe',
           },
         ],
       },
@@ -2594,15 +2589,6 @@ export default {
     resetView: 'Ansicht zurücksetzen',
     toggleGrid: 'Raster ein/aus',
     addMarker: 'Marker hinzufügen',
-  },
-
-  // ========== QUICK START GUIDE ==========
-  quickStart: {
-    title: 'Schnellstart',
-    step1: 'Audio-Datei hochladen',
-    step2: 'Visualizer auswählen',
-    step3: 'Video aufnehmen',
-    showTutorial: 'Tutorial anzeigen',
   },
 
   // ========== SCREENSHOT PANEL ==========

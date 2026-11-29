@@ -427,14 +427,6 @@ describe('i18n – Audio-Upload ohne fest verdrahtete Texte', () => {
   })
 })
 
-describe('i18n – Schnellstart-Anleitung ohne fest verdrahtete Texte', () => {
-  it('Vorlage ohne feste Texte und ohne locale-Weichen', () => {
-    const src = read('components/QuickStartGuide.vue')
-    expect(hardcodedTemplateText(src)).toEqual([])
-    expect(src.split('<script')[0]).not.toMatch(/lang === 'de' \?/)
-  })
-})
-
 describe('i18n – Audio-Reaktive Effekte ohne fest verdrahtete Texte', () => {
   it('Vorlagen ohne feste Texte', () => {
     for (const file of [

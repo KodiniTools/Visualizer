@@ -715,7 +715,6 @@ export default {
               '19 windows in the player bar, freely movable and usable at the same time',
               'Global undo/redo with 50 steps across all areas',
               'Consistent sliders with number field and reset',
-              'Quick start guide with workflow, features, shortcuts and tips',
               'Visualizer, audio, text, image and grid settings are saved permanently',
             ],
           },
@@ -794,10 +793,6 @@ export default {
           {
             key: 'Esc',
             action: 'Deselect',
-          },
-          {
-            key: '?',
-            action: 'Quick start guide',
           },
         ],
       },
@@ -2583,15 +2578,6 @@ export default {
     resetView: 'Reset view',
     toggleGrid: 'Toggle grid',
     addMarker: 'Add marker',
-  },
-
-  // ========== QUICK START GUIDE ==========
-  quickStart: {
-    title: 'Quick Start',
-    step1: 'Upload audio file',
-    step2: 'Select visualizer',
-    step3: 'Record video',
-    showTutorial: 'Show tutorial',
   },
 
   // ========== SCREENSHOT PANEL ==========

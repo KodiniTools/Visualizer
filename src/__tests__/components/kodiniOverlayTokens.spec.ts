@@ -61,7 +61,6 @@ describe('Overlay-Wurzelklassen existieren in ihren Komponenten', () => {
   const roots: [string, string][] = [
     ['ui-dialog__backdrop', 'components/ui/UiDialog.vue'],
     ['color-field__panel', 'components/ui/ColorField.vue'],
-    ['quick-start-panel', 'components/QuickStartGuide.vue'],
     ['tooltip-content', 'components/HelpTooltip.vue'],
     ['results-modal', 'components/recorder/RecorderResultsModal.vue'],
     ['toast-container', 'components/ToastContainer.vue'],

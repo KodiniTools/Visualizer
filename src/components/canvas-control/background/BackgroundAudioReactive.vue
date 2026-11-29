@@ -2,6 +2,11 @@
   <div class="audio-reactive-section">
     <h5>{{ t('canvasControl.audioReactive') }}</h5>
 
+    <!-- Bild oder Video verdeckt die Farbe: Einstellungen wirken, sind aber nicht zu sehen -->
+    <p v-if="hasImageBackground || hasVideoBackground" class="bg-covered-hint" role="status">
+      {{ t('canvasControl.audioReactiveCoveredHint') }}
+    </p>
+
     <!--
       Identisches Panel wie bei Bild-Audio-Reaktiv (Master, Presets, alle Effekt-
       Kategorien, Speichern/Anwenden) – plus Gradient-Effekte als eigene Kategorie.
@@ -11,6 +16,9 @@
       :has-active-image="true"
       :has-saved-settings="hasSavedBgAudioSettings"
       :active-audio-preset="activeBgAudioPreset"
+      :saved-slots="filledBgAudioSlots"
+      :selected-slot="selectedBgAudioSlot"
+      :presets-label="t('canvasControl.audioPresets')"
       :extra-categories="extraCategories"
       @audio-reactive-toggle="(e) => setBgAudioEnabled(e.target.checked)"
       @source-change="(e) => setBgAudioProperty('source', e.target.value)"
@@ -26,6 +34,7 @@
       @effect-source-change="setBgEffectSource"
       @save-settings="saveBgAudioSettings"
       @apply-settings="applyBgAudioSettings"
+      @select-slot="selectBgAudioSlot"
     />
   </div>
 </template>
@@ -42,10 +51,16 @@ const { t } = useI18n()
 const bg = inject('bgSettings') as BgSettingsApi
 const {
   gradientEnabled,
+  gradientType,
+  hasImageBackground,
+  hasVideoBackground,
   bgAudioReactive,
   activeBgAudioPreset,
   bgAudioRevision,
   hasSavedBgAudioSettings,
+  selectedBgAudioSlot,
+  filledBgAudioSlots,
+  selectBgAudioSlot,
   setBgAudioEnabled,
   setBgAudioProperty,
   setBgEffectEnabled,
@@ -59,15 +74,18 @@ const {
 
 const panelRef = ref<AudioReactivePanelApi | null>(null)
 
-// Gradient-Effekte nur anbieten, wenn der Gradient aktiv ist
+// Gradient-Effekte nur anbieten, wenn der Gradient aktiv ist – und nur den
+// Effekt, der beim gewählten Typ wirkt: Puls verändert die Ausdehnung des
+// radialen, Rotation den Winkel des linearen Verlaufs (BackgroundRenderer).
 const extraCategories = computed(() =>
   gradientEnabled.value
     ? [
         {
           title: t('canvasControl.gradientEffects'),
           effects: [
-            { id: 'gradientPulse', name: t('canvasControl.gradientPulse') },
-            { id: 'gradientRotation', name: t('canvasControl.gradientRotation') },
+            gradientType.value === 'radial'
+              ? { id: 'gradientPulse', name: t('canvasControl.gradientPulse') }
+              : { id: 'gradientRotation', name: t('canvasControl.gradientRotation') },
           ],
           defaultIntensity: 80,
         },
@@ -165,6 +183,11 @@ onBeforeUnmount(stopLevelIndicator)
   color: var(--ds-link);
   text-transform: uppercase;
   letter-spacing: 0.3px;
+}
+.bg-covered-hint {
+  margin: 0 0 8px;
+  font-size: var(--ds-text-xs);
+  color: var(--text-muted);
 }
 [data-theme='light'] .audio-reactive-section h5 {
   color: var(--accent-ink);

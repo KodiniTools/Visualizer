@@ -11,18 +11,13 @@ import type {
   AudioReactiveConfig,
   BackgroundAudioSnapshot,
 } from '../../lib/audio/audioReactiveConfig'
+import {
+  AUDIO_SLOT_COUNT,
+  BACKGROUND_AUDIO_SLOT_KEYS,
+  loadAudioSlots,
+  saveAudioSlots,
+} from '../../lib/audioReactiveSlots'
 import type { CanvasManagerRef } from '../types'
-
-const BG_AUDIO_STORAGE_KEY = 'visualizer_bgAudioReactivePreset'
-
-function loadSavedBgAudioSettings(): AudioReactiveConfig | null {
-  try {
-    const raw = typeof localStorage !== 'undefined' && localStorage.getItem(BG_AUDIO_STORAGE_KEY)
-    return raw ? JSON.parse(raw) : null
-  } catch {
-    return null
-  }
-}
 
 /**
  * Audio-Reaktiv für die Hintergrundfarbe: identische Struktur/Einstellungen
@@ -38,7 +33,14 @@ export function useBgAudioReactive(canvasManager: CanvasManagerRef) {
   const bgAudioRevision = ref(0)
   // Nutzer-Effekte vor dem ersten Preset sichern ("Kein Preset" stellt sie wieder her)
   let bgUserEffectsBackup: AudioReactiveConfig | null = null
-  const savedBgAudioSettings = ref<AudioReactiveConfig | null>(loadSavedBgAudioSettings())
+  // Speicherplätze für „Speichern“/„Anwenden“ (lib/audioReactiveSlots). Der
+  // frühere einzelne Speicherstand landet in Platz 1.
+  const bgAudioSlots = ref(loadAudioSlots(BACKGROUND_AUDIO_SLOT_KEYS))
+  const selectedBgAudioSlot = computed(() => bgAudioSlots.value.selected)
+  const filledBgAudioSlots = computed(() => bgAudioSlots.value.slots.map((cfg) => cfg !== null))
+  const savedBgAudioSettings = computed(
+    () => bgAudioSlots.value.slots[bgAudioSlots.value.selected] ?? null,
+  )
   const hasSavedBgAudioSettings = computed(() => savedBgAudioSettings.value !== null)
 
   function updateBgAudioReactive() {
@@ -109,14 +111,20 @@ export function useBgAudioReactive(canvasManager: CanvasManagerRef) {
     bumpBgAudioRevision()
   }
 
+  /** Speicherplatz wählen (0-basiert); ungültige Werte werden ignoriert. */
+  function selectBgAudioSlot(index: number): void {
+    if (!Number.isInteger(index) || index < 0 || index >= AUDIO_SLOT_COUNT) return
+    if (index === bgAudioSlots.value.selected) return
+    bgAudioSlots.value = { ...bgAudioSlots.value, selected: index }
+    saveAudioSlots(bgAudioSlots.value, BACKGROUND_AUDIO_SLOT_KEYS)
+  }
+
+  /** Speichert die aktuellen Einstellungen im gewählten Speicherplatz. */
   function saveBgAudioSettings() {
-    const copy = cloneAudioReactiveConfig(bgAudioReactive)
-    savedBgAudioSettings.value = copy
-    try {
-      localStorage.setItem(BG_AUDIO_STORAGE_KEY, JSON.stringify(copy))
-    } catch (e) {
-      console.warn('⚠️ Hintergrund-Audio-Einstellungen konnten nicht gespeichert werden:', e)
-    }
+    const slots = [...bgAudioSlots.value.slots]
+    slots[bgAudioSlots.value.selected] = cloneAudioReactiveConfig(bgAudioReactive)
+    bgAudioSlots.value = { ...bgAudioSlots.value, slots }
+    saveAudioSlots(bgAudioSlots.value, BACKGROUND_AUDIO_SLOT_KEYS)
   }
 
   function applyBgAudioSettings() {
@@ -139,6 +147,9 @@ export function useBgAudioReactive(canvasManager: CanvasManagerRef) {
     activeBgAudioPreset,
     bgAudioRevision,
     hasSavedBgAudioSettings,
+    selectedBgAudioSlot,
+    filledBgAudioSlots,
+    selectBgAudioSlot,
     updateBgAudioReactive,
     bumpBgAudioRevision,
     setBgAudioEnabled,

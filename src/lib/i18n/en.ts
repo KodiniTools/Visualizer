@@ -1506,6 +1506,9 @@ export default {
     gradientPulse: 'Gradient Pulse',
     gradientRotation: 'Gradient Rotation',
     gradientEffects: 'Gradient Effects',
+    audioPresets: 'Background Presets',
+    audioReactiveCoveredHint:
+      'An image or video currently covers the background color. These settings only affect the color and the gradient. Set the reaction of a background image in the “Audio reactive (image)” window.',
     undo: 'Undo',
     inHistory: 'in history',
     presets: 'Canvas Presets',

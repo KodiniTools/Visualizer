@@ -1979,7 +1979,7 @@ export default {
       selectedArea: 'Ausgewählter Bereich',
       clearSelection: 'Auswahl löschen',
       addTextHint:
-        'Text ohne Effekt über den Button unter dem Text-Stil oder mit Effekt über den Button einer Animation oben hinzufügen',
+        'Text ohne Effekt über den Button unter dem Text-Stil oder mit Effekt über den Button einer Animation oben hinzufügen. Jeder Animations-Button fügt nur seine eigene Animation hinzu; mehrere Effekte kombinieren Sie danach beim ausgewählten Text unter „Text-Animation“.',
     },
     quickPos: {
       topLeft: 'Oben Links',

@@ -1973,7 +1973,7 @@ export default {
       selectedArea: 'Selected area',
       clearSelection: 'Clear selection',
       addTextHint:
-        'Add the text without effect via the button below the text style, or with an effect via the button of an animation above',
+        'Add the text without effect via the button below the text style, or with an effect via the button of an animation above. Each animation button adds only its own animation; to combine several effects, select the text afterwards and use “Text animation”.',
     },
     quickPos: {
       topLeft: 'Top left',

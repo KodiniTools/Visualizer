@@ -131,6 +131,37 @@ describe('Neuer Text – automatisch speichern', () => {
     expect(localStorage.getItem(SETTINGS_KEY)).toBeNull()
   })
 
+  it('Zurücksetzen nach Hinzufügen/Abbrechen überschreibt gemerkte Werte nicht', async () => {
+    const f = mountForm()
+    f.newTextStyle.value.color = '#00aaff'
+    f.newTextFade.value.duration = 3000
+    await settle()
+    f.resetNewTextSettings() // wie nach „Mit … hinzufügen“ oder „Abbrechen“
+    await settle()
+    expect(f.newTextStyle.value.color).toBe('#ff0000')
+    expect(loadTextDefaults()!.style.color).toBe('#00aaff')
+    expect(loadTextDefaults()!.fade.duration).toBe(3000)
+  })
+
+  it('„Als Standard speichern“ bleibt nach dem Hinzufügen erhalten', async () => {
+    const f = mountForm()
+    f.newTextStyle.value.fontSize = 72
+    f.saveCurrentSettings()
+    await settle()
+    f.resetNewTextSettings()
+    await settle()
+    expect(loadTextDefaults()!.style.fontSize).toBe(72)
+  })
+
+  it('eine kurz vor dem Hinzufügen gemachte Änderung wird noch gemerkt', async () => {
+    const f = mountForm()
+    f.newTextStyle.value.color = '#abcabc'
+    await nextTick() // Speichern steht noch aus
+    f.resetNewTextSettings()
+    await settle()
+    expect(loadTextDefaults()!.style.color).toBe('#abcabc')
+  })
+
   it('ausstehende Änderung wird beim Schließen noch gespeichert', async () => {
     const f = mountForm()
     f.newTextStyle.value.color = '#0f0f0f'

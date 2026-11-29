@@ -1779,6 +1779,9 @@ export function useBeatMarkers(
         return
       }
       beatMarkerStore.resetTriggers()
+      // Text-Animationen laufen ab Wiedergabe-Start neu (wie bei Formen),
+      // sonst wäre ein beim Hinzufügen gestartetes Einblenden schon vorbei
+      orderedTextObjects().forEach(restartTextAnimation)
       // Zugewiesene Texte ausblenden, damit sie erst zum jeweiligen
       // Marker-Zeitpunkt erscheinen.
       activateTextMarkers()

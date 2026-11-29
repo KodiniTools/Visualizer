@@ -2056,6 +2056,7 @@ export default {
     advancedSettings: 'Advanced Settings',
     textSpecific: 'Text-specific settings',
     reactionPresets: 'Reaction presets',
+    effectPresets: 'Text Presets',
     textEffects: 'Text effects',
     threshold: 'Threshold',
     thresholdHint: 'Ignores quiet audio signals',

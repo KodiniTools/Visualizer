@@ -11,29 +11,28 @@ import {
   ensureTextAudioReactive,
   type TextAudioReactiveConfig,
 } from '../lib/audio/audioReactiveConfig'
+import {
+  AUDIO_SLOT_COUNT,
+  TEXT_AUDIO_SLOT_KEYS,
+  loadAudioSlots,
+  saveAudioSlots,
+} from '../lib/audioReactiveSlots'
 import type { useToastStore } from '../stores/toastStore'
 import type { TextObject } from '../lib/textManager/types'
 import type { CanvasManagerRef, SelectedTextRef } from './types'
 
 type ToastStore = ReturnType<typeof useToastStore>
 
-const AUDIO_EFFECTS_PRESET_KEY = 'visualizer_audio_effects_preset'
-
 // Aktives Effekt-Preset und Backup der Nutzer-Effekte pro Text-ID (modulweit,
 // damit ein Wechsel des markierten Textes den Zustand nicht verliert).
 const activePresetsByText = reactive<Record<TextObject['id'], string | null>>({})
 const userEffectsBackups = new Map<TextObject['id'], TextAudioReactiveConfig>()
 
-function loadSavedPreset(): TextAudioReactiveConfig | null {
-  try {
-    const raw =
-      typeof localStorage !== 'undefined' && localStorage.getItem(AUDIO_EFFECTS_PRESET_KEY)
-    return raw ? JSON.parse(raw) : null
-  } catch {
-    return null
-  }
-}
-const savedPreset = ref(loadSavedPreset())
+// Speicherplätze für „Speichern“/„Anwenden“ (lib/audioReactiveSlots), getrennt
+// von denen der Bilder. Der frühere einzelne Speicherstand landet in Platz 1.
+const loadTextSlots = () => loadAudioSlots<TextAudioReactiveConfig>(TEXT_AUDIO_SLOT_KEYS)
+const audioSlots = ref(loadTextSlots())
+const savedPreset = computed(() => audioSlots.value.slots[audioSlots.value.selected] ?? null)
 
 /**
  * Audio-Reaktiv-Logik für Texte. Die Konfiguration hat dieselbe Struktur wie
@@ -49,6 +48,8 @@ export function useAudioReactiveText(
 ) {
   const { t } = useI18n()
   const hasAudioEffectsPreset = computed(() => savedPreset.value !== null)
+  const selectedAudioSlot = computed(() => audioSlots.value.selected)
+  const filledAudioSlots = computed(() => audioSlots.value.slots.map((cfg) => cfg !== null))
   // Zähler für externe Änderungen (Preset/Laden/Reset), damit das Panel neu einliest
   const revision = ref(0)
   // Undo/Redo gilt als externe Änderung → Panel neu einlesen
@@ -190,7 +191,15 @@ export function useAudioReactiveText(
 
   // ── Speichern / Laden (localStorage) ──────────────────────────────────────
   function checkAudioEffectsPreset() {
-    savedPreset.value = loadSavedPreset()
+    audioSlots.value = loadTextSlots()
+  }
+
+  /** Speicherplatz wählen (0-basiert); ungültige Werte werden ignoriert. */
+  function selectAudioSlot(index: number) {
+    if (!Number.isInteger(index) || index < 0 || index >= AUDIO_SLOT_COUNT) return
+    if (index === audioSlots.value.selected) return
+    audioSlots.value = { ...audioSlots.value, selected: index }
+    saveAudioSlots(audioSlots.value, TEXT_AUDIO_SLOT_KEYS)
   }
 
   function saveAudioEffectsPreset() {
@@ -199,13 +208,12 @@ export function useAudioReactiveText(
       toastStore?.warning?.(t('textManager.noEffectsToSave'))
       return
     }
-    try {
-      const copy = cloneAudioReactiveConfig(cfg)
-      localStorage.setItem(AUDIO_EFFECTS_PRESET_KEY, JSON.stringify(copy))
-      savedPreset.value = copy
+    const slots = [...audioSlots.value.slots]
+    slots[audioSlots.value.selected] = cloneAudioReactiveConfig(cfg)
+    audioSlots.value = { ...audioSlots.value, slots }
+    if (saveAudioSlots(audioSlots.value, TEXT_AUDIO_SLOT_KEYS)) {
       toastStore?.success?.(t('textManager.effectsPresetSaved'))
-    } catch (error) {
-      console.error('❌ Fehler beim Speichern des Presets:', error)
+    } else {
       toastStore?.error?.(t('textManager.effectsPresetSaveError'))
     }
   }
@@ -240,6 +248,9 @@ export function useAudioReactiveText(
 
   return {
     hasAudioEffectsPreset,
+    selectedAudioSlot,
+    filledAudioSlots,
+    selectAudioSlot,
     revision,
     activeEffectPreset,
     effectPresetDefinitions: AUDIO_REACTIVE_PRESETS,

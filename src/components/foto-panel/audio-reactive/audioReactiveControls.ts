@@ -41,6 +41,8 @@ export interface AudioReactiveControls {
   savedSlots: Ref<readonly boolean[] | null>
   /** Gewählter Speicherplatz, 0-basiert */
   selectedSlot: Ref<number>
+  /** Überschrift über den Presets */
+  presetsLabel: ComputedRef<string>
   activeAudioPreset: Ref<string | null>
   isEnabled: Ref<boolean>
   master: AudioReactiveMasterState

@@ -183,6 +183,8 @@ export function useNewTextSettings(canvasManager: CanvasManagerRef) {
   }
 
   function clearSavedSettings() {
+    // Ausstehende Formular-Änderung verwerfen: sie würde den gelöschten Standard neu anlegen
+    cancelAutosave()
     const ok = clearTextDefaults({ source: FORM_SOURCE })
     resetNewTextSettings()
     lastSynced = formSnapshot() // Werkseinstellungen nicht sofort wieder speichern
@@ -194,7 +196,14 @@ export function useNewTextSettings(canvasManager: CanvasManagerRef) {
     return hasTextDefaults()
   }
 
+  /**
+   * Formular auf Werkseinstellungen setzen (nach Hinzufügen, Abbrechen,
+   * „Zurücksetzen“). Eine noch ausstehende Änderung wird vorher gemerkt; die
+   * Werkseinstellungen selbst gelten nicht als Änderung und überschreiben
+   * daher keinen gemerkten oder per „Als Standard speichern“ gesetzten Stand.
+   */
   function resetNewTextSettings() {
+    flushAutosave()
     newTextTypewriter.value = {
       enabled: false,
       speed: 50,
@@ -265,6 +274,7 @@ export function useNewTextSettings(canvasManager: CanvasManagerRef) {
     const defaults = defaultTextSettings()
     newTextShadow.value = { ...defaults.shadow }
     newTextStroke.value = { ...defaults.stroke }
+    lastSynced = formSnapshot()
   }
 
   // ── Automatisch speichern ────────────────────────────────────────────────
@@ -304,6 +314,19 @@ export function useNewTextSettings(canvasManager: CanvasManagerRef) {
       { source: FORM_SOURCE },
     )
     if (ok) lastSynced = snap
+  }
+
+  /** Ausstehendes automatisches Speichern sofort ausführen. */
+  function flushAutosave() {
+    if (!autosaveTimer) return
+    clearTimeout(autosaveTimer)
+    autosave()
+  }
+
+  /** Ausstehendes automatisches Speichern verwerfen. */
+  function cancelAutosave() {
+    clearTimeout(autosaveTimer ?? undefined)
+    autosaveTimer = null
   }
 
   lastSynced = formSnapshot()

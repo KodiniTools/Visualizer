@@ -1,7 +1,7 @@
 <template>
   <div class="preset-buttons">
     <div class="modern-label">
-      <span class="label-text">{{ t('foto.presets') }}</span>
+      <span class="label-text">{{ presetsLabel }}</span>
     </div>
     <div class="preset-grid">
       <button
@@ -32,7 +32,7 @@ import type { AudioReactiveControls } from './audioReactiveControls'
 
 const { t } = useI18n()
 const arc = inject('audioReactiveControls') as AudioReactiveControls
-const { presetList, activeAudioPreset, togglePreset, clearPreset } = arc
+const { presetList, presetsLabel, activeAudioPreset, togglePreset, clearPreset } = arc
 </script>
 
 <style scoped src="./audio-reactive-shared.css"></style>

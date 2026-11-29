@@ -38,6 +38,8 @@ const props = withDefaults(
     savedSlots?: readonly boolean[] | null
     /** Gewählter Speicherplatz, 0-basiert */
     selectedSlot?: number
+    /** Überschrift der Presets; null = „Bild-Presets“ */
+    presetsLabel?: string | null
     /** Zusätzliche Effekt-Kategorien (z. B. Gradient-Effekte des Hintergrunds) */
     extraCategories?: AudioReactiveExtraCategory[]
     /**
@@ -52,6 +54,7 @@ const props = withDefaults(
     activeAudioPreset: null,
     savedSlots: null,
     selectedSlot: 0,
+    presetsLabel: null,
     extraCategories: () => [],
     allowedEffects: null,
   },
@@ -295,6 +298,7 @@ const controls: AudioReactiveControls = {
   hasSavedSettings: toRef(props, 'hasSavedSettings'),
   savedSlots: toRef(props, 'savedSlots'),
   selectedSlot: toRef(props, 'selectedSlot'),
+  presetsLabel: computed(() => props.presetsLabel ?? t('foto.presets')),
   activeAudioPreset: toRef(props, 'activeAudioPreset'),
   isEnabled,
   master,

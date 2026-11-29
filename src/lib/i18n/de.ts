@@ -2063,6 +2063,7 @@ export default {
     advancedSettings: 'Erweiterte Einstellungen',
     textSpecific: 'Text-spezifische Einstellungen',
     reactionPresets: 'Reaktions-Presets',
+    effectPresets: 'Text-Presets',
     textEffects: 'Text-Effekte',
     threshold: 'Schwellenwert',
     thresholdHint: 'Ignoriert leise Audio-Signale',

@@ -18,6 +18,9 @@
         ref="panelRef"
         :has-active-image="!!selectedText"
         :has-saved-settings="hasAudioEffectsPreset"
+        :saved-slots="filledAudioSlots"
+        :selected-slot="selectedAudioSlot"
+        :presets-label="t('textManager.effectPresets')"
         :active-audio-preset="activeEffectPreset"
         :allowed-effects="allowedEffects"
         :extra-categories="extraCategories"
@@ -35,6 +38,7 @@
         @effect-source-change="setEffectSource"
         @save-settings="saveAudioEffectsPreset"
         @apply-settings="loadAudioEffectsPreset"
+        @select-slot="selectAudioSlot"
       />
 
       <!-- Text-spezifische Einstellungen (gibt es bei Bildern nicht) -->
@@ -139,6 +143,9 @@ const selectedTextRef = toRef(props, 'selectedText')
 
 const {
   hasAudioEffectsPreset,
+  selectedAudioSlot,
+  filledAudioSlots,
+  selectAudioSlot,
   revision,
   activeEffectPreset,
   ensureConfig,

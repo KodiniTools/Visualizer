@@ -1,7 +1,8 @@
 /**
- * Speicherplätze für die Audio-Reaktiv-Einstellungen von Bildern und Texten
- * („Speichern“ / „Anwenden“ in den Fenstern „Audio-Reaktiv (Bild)“ und
- * „Audio-Reaktiv (Text)“). Bilder und Texte haben getrennte Plätze.
+ * Speicherplätze für die Audio-Reaktiv-Einstellungen von Bildern, Texten und
+ * der Hintergrundfarbe („Speichern“ / „Anwenden“ in den Fenstern
+ * „Audio-Reaktiv (Bild)“, „Audio-Reaktiv (Text)“ und in der Canvas-Steuerung).
+ * Jeder Bereich hat eigene Plätze.
  *
  * Abgelegt im localStorage des Browsers. Der frühere einzelne Speicherplatz
  * (`legacy`-Schlüssel) wird beim ersten Lesen als Platz 1 übernommen und
@@ -27,6 +28,11 @@ export const IMAGE_AUDIO_SLOT_KEYS: AudioSlotKeys = Object.freeze({
 export const TEXT_AUDIO_SLOT_KEYS: AudioSlotKeys = Object.freeze({
   slots: 'visualizer_textAudioReactiveSlots',
   legacy: 'visualizer_audio_effects_preset',
+})
+
+export const BACKGROUND_AUDIO_SLOT_KEYS: AudioSlotKeys = Object.freeze({
+  slots: 'visualizer_bgAudioReactiveSlots',
+  legacy: 'visualizer_bgAudioReactivePreset',
 })
 
 export interface AudioSlotState<T extends AudioReactiveConfig = AudioReactiveConfig> {

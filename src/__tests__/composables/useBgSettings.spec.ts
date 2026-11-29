@@ -298,17 +298,47 @@ describe('useBgSettings – Audio-Reaktiv', () => {
     bg.setBgAudioProperty('gain', 1.7)
     bg.saveBgAudioSettings()
     expect(bg.hasSavedBgAudioSettings.value).toBe(true)
-    expect(JSON.parse(localStorage.getItem('visualizer_bgAudioReactivePreset')!).gain).toBe(1.7)
+    expect(JSON.parse(localStorage.getItem('visualizer_bgAudioReactiveSlots')!).slots[0].gain).toBe(
+      1.7,
+    )
 
     bg.setBgAudioProperty('gain', 1)
     bg.applyBgAudioSettings()
     expect(bg.bgAudioReactive.gain).toBe(1.7)
   })
 
+  it('fünf Speicherplätze: Speichern und Anwenden gelten für den gewählten Platz', () => {
+    mountBg()
+    expect(bg.filledBgAudioSlots.value).toEqual([false, false, false, false, false])
+    bg.selectBgAudioSlot(3)
+    bg.setBgAudioProperty('gain', 0.4)
+    bg.saveBgAudioSettings()
+    expect(bg.filledBgAudioSlots.value).toEqual([false, false, false, true, false])
+
+    bg.selectBgAudioSlot(0)
+    expect(bg.hasSavedBgAudioSettings.value).toBe(false)
+    bg.setBgAudioProperty('gain', 1)
+    bg.applyBgAudioSettings()
+    expect(bg.bgAudioReactive.gain).toBe(1)
+
+    bg.selectBgAudioSlot(9)
+    bg.selectBgAudioSlot(-1)
+    expect(bg.selectedBgAudioSlot.value).toBe(0)
+
+    bg.selectBgAudioSlot(3)
+    bg.applyBgAudioSettings()
+    expect(bg.bgAudioReactive.gain).toBe(0.4)
+    expect(JSON.parse(localStorage.getItem('visualizer_bgAudioReactiveSlots')!).selected).toBe(3)
+    // getrennt von den Speicherplätzen der Bilder
+    expect(localStorage.getItem('visualizer_audioReactiveSlots')).toBe(null)
+  })
+
   it('liest gespeicherte Einstellungen beim Start', () => {
+    // früherer einzelner Speicherstand → Platz 1
     localStorage.setItem('visualizer_bgAudioReactivePreset', JSON.stringify({ gain: 3 }))
     mountBg()
     expect(bg.hasSavedBgAudioSettings.value).toBe(true)
+    expect(bg.filledBgAudioSlots.value).toEqual([true, false, false, false, false])
   })
 })
 

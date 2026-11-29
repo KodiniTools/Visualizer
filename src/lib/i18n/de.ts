@@ -1510,6 +1510,9 @@ export default {
     gradientPulse: 'Gradient-Puls',
     gradientRotation: 'Gradient-Rotation',
     gradientEffects: 'Gradient-Effekte',
+    audioPresets: 'Hintergrund-Presets',
+    audioReactiveCoveredHint:
+      'Ein Bild oder Video verdeckt gerade die Hintergrundfarbe. Diese Einstellungen wirken nur auf Farbe und Gradient. Die Reaktion eines Hintergrundbildes stellen Sie im Fenster „Audio-Reaktiv (Bild)“ ein.',
     undo: 'Rückgängig',
     inHistory: 'im Verlauf',
     presets: 'Canvas-Presets',
@@ -1538,7 +1541,7 @@ export default {
     dblClickToReplace: 'Doppelklick zum Ersetzen',
     replaceBackground: 'Hintergrund ersetzen',
     replaceWorkspaceBackground: 'Workspace-Hintergrund ersetzen',
-    audioReactiveKept: 'Audio-Reactive Einstellungen werden übernommen',
+    audioReactiveKept: 'Audio-Reaktiv-Einstellungen werden übernommen',
     currentBackground: 'Aktueller Hintergrund',
     selectWhatToReset: 'Wählen Sie, was zurückgesetzt werden soll',
     normalBackground: 'Hintergrund',

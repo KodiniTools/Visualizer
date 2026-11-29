@@ -1,5 +1,20 @@
 <template>
-  <div class="audio-preset-actions">
+  <div v-if="savedSlots" class="audio-slot-row" role="group" :aria-label="t('foto.audioSlot')">
+    <span class="slot-label">{{ t('foto.audioSlot') }}</span>
+    <button
+      v-for="(filled, index) in savedSlots"
+      :key="index"
+      type="button"
+      class="slot-btn"
+      :class="{ active: index === selectedSlot, filled }"
+      :aria-pressed="index === selectedSlot"
+      :title="slotTitle(index, filled)"
+      @click="selectSlot(index)"
+    >
+      {{ index + 1 }}
+    </button>
+  </div>
+  <div class="audio-preset-actions" :class="{ 'with-slots': !!savedSlots }">
     <button class="btn-preset-action btn-save" :disabled="!hasActiveImage" @click="saveSettings">
       {{ t('foto.save') }}
     </button>
@@ -20,10 +35,62 @@ import type { AudioReactiveControls } from './audioReactiveControls'
 
 const { t } = useI18n()
 const arc = inject('audioReactiveControls') as AudioReactiveControls
-const { hasActiveImage, hasSavedSettings, saveSettings, applySettings } = arc
+
+const slotTitle = (index: number, filled: boolean) =>
+  t(filled ? 'foto.audioSlotFilled' : 'foto.audioSlotEmpty').replace('{n}', String(index + 1))
+const {
+  hasActiveImage,
+  hasSavedSettings,
+  savedSlots,
+  selectedSlot,
+  saveSettings,
+  applySettings,
+  selectSlot,
+} = arc
 </script>
 
 <style scoped>
+.audio-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--ds-link) 10%, transparent);
+}
+.slot-label {
+  flex: 1;
+  font-size: var(--ds-text-xs);
+  color: var(--text-muted);
+}
+.slot-btn {
+  min-width: 26px;
+  padding: 4px 0;
+  font-size: var(--ds-text-xs);
+  border: 1px solid var(--border-color);
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--ds-duration) var(--ds-ease);
+}
+.slot-btn.filled {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--ds-link) 12%, transparent);
+}
+.slot-btn.active {
+  border-color: var(--ds-link);
+  color: var(--ds-link);
+}
+.slot-btn:focus-visible {
+  outline: 2px solid var(--ds-link);
+  outline-offset: 2px;
+}
+.audio-preset-actions.with-slots {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: none;
+}
 .audio-preset-actions {
   display: flex;
   gap: 6px;

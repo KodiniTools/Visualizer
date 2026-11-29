@@ -73,4 +73,25 @@ describe('useImageAudioReactive – Kein Preset', () => {
     expect(ar.effects.hue.enabled).toBe(true)
     expect(ar.effects.hue.intensity).toBe(42)
   })
+
+  // Zweiter Klick auf das aktive Preset: wie „Kein Preset“, Audio-Reaktiv bleibt an
+  it('second click on the active preset keeps audio-reactive on and restores user effects', () => {
+    api.toggleAudioPreset('pulse')
+    api.toggleAudioPreset('pulse')
+    const ar = img.fotoSettings.audioReactive
+    expect(api.activeAudioPreset.value).toBe(null)
+    expect(ar.enabled).toBe(true)
+    expect(ar.effects.hue.enabled).toBe(true)
+    expect(ar.effects.hue.intensity).toBe(42)
+    expect(ar.effects.scale.enabled).toBe(false)
+    expect(ar.source).toBe('treble')
+  })
+
+  it('second click keeps audio-reactive on even if it was off before the preset', () => {
+    img.fotoSettings.audioReactive.enabled = false
+    api.toggleAudioPreset('shake')
+    api.toggleAudioPreset('shake')
+    expect(img.fotoSettings.audioReactive.enabled).toBe(true)
+    expect(api.activeAudioPreset.value).toBe(null)
+  })
 })

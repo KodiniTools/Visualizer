@@ -682,6 +682,37 @@ describe('useBgSettings – Reset & Events', () => {
     expect(bg.backgroundOpacity.value).toBe(1)
   })
 
+  it('Zurücksetzen und Canvas löschen schalten den Farbverlauf aus', () => {
+    const off = expect.objectContaining({ enabled: false })
+    for (const run of [
+      () => bg.resetNormalBackground(),
+      () => bg.resetAllBackgrounds(),
+      () => bg.confirmReset(),
+    ]) {
+      const cm = mountBg()
+      bg.gradientEnabled.value = true
+      bg.updateGradientSettings()
+      run()
+      expect(bg.gradientEnabled.value).toBe(false)
+      expect(cm.setGradientSettings).toHaveBeenLastCalledWith(off)
+      wrapper!.unmount()
+      wrapper = null
+    }
+  })
+
+  it('preset:apply ohne Verlauf schaltet einen aktiven Verlauf aus', () => {
+    const cm = mountBg()
+    bg.gradientEnabled.value = true
+    bg.updateGradientSettings()
+    window.dispatchEvent(
+      new CustomEvent('preset:apply', { detail: { background: { color: '#00ff00' } } }),
+    )
+    expect(bg.gradientEnabled.value).toBe(false)
+    expect(cm.setGradientSettings).toHaveBeenLastCalledWith(
+      expect.objectContaining({ enabled: false }),
+    )
+  })
+
   it('Reset ohne CanvasManager warnt nur', () => {
     mountBg()
     cmRef.value = null

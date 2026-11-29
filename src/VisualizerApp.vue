@@ -84,7 +84,6 @@
 
     <StickyPlayerBar />
 
-    <QuickStartGuide ref="quickStartGuideRef" />
     <ToastContainer />
   </div>
 </template>
@@ -149,7 +148,6 @@ import FileUploadPanel from './components/FileUploadPanel.vue'
 import StickyPlayerBar from './components/StickyPlayerBar.vue'
 import FotoPanel from './components/FotoPanel.vue'
 import TickerPanel from './components/TickerPanel.vue'
-import QuickStartGuide from './components/QuickStartGuide.vue'
 import ToastContainer from './components/ToastContainer.vue'
 import AppHeader from './components/AppHeader.vue'
 import MobilePanelBar from './components/MobilePanelBar.vue'
@@ -216,7 +214,6 @@ const { start: startCapture, stop: stopCapture } = useFrameCapture()
 const audioRef = ref<HTMLAudioElement | null>(null)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const mobilePanel = ref('canvas')
-const quickStartGuideRef = ref<InstanceType<typeof QuickStartGuide> | null>(null)
 
 // ── Manager instances ─────────────────────────────────────────────────────────
 // Klasseninstanzen: wie bisher als ref() (tiefe Reaktivität unverändert)

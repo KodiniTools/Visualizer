@@ -407,7 +407,7 @@ Ein robustes History-System für sorgenfreies Arbeiten:
 - **Vorschau-Thumbnails**
 - **Schnelles Löschen**
 
-### Rechte Seitenleiste - 16 Kontroll-Panels
+### Rechte Seitenleiste - 15 Kontroll-Panels
 
 1. **Datei-Upload** - Audio-Dateien laden
 2. **Player** - Wiedergabe, EQ, Beat-Marker
@@ -423,8 +423,7 @@ Ein robustes History-System für sorgenfreies Arbeiten:
 12. **Hintergrund-Kacheln** - Gekachelter Hintergrund
 13. **Rückgängig/Wiederholen** - Verlaufsnavigation
 14. **Hilfe/Tooltips** - Kontexthilfe
-15. **Schnellstart** - Tutorial für Einsteiger
-16. **Tastaturkürzel** - Referenz
+15. **Tastaturkürzel** - Referenz
 
 ---
 

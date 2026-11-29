@@ -5,6 +5,7 @@ import {
   type AudioReactiveConfig,
 } from '../lib/audio/audioReactiveConfig'
 import type { FotoImageObject, FotoManager, FotoSettings } from '../lib/fotoManager'
+import { AUDIO_SLOT_COUNT, loadAudioSlots, saveAudioSlots } from '../lib/audioReactiveSlots'
 
 /**
  * Shared (singleton) state + logic for the per-image audio-reactive controls.
@@ -27,21 +28,21 @@ const activeAudioPreset = ref<string | null>(null)
 // the user's custom effects instead of leaving the preset (or nothing) behind.
 const userEffectsBackups = new Map<unknown, AudioReactiveConfig>()
 
-function loadSavedPresetFromStorage(): AudioReactiveConfig | null {
-  try {
-    const savedPreset = localStorage.getItem('visualizer_audioReactivePreset')
-    if (savedPreset) return JSON.parse(savedPreset)
-  } catch (e) {
-    console.warn('⚠️ Konnte Audio-Reaktiv Preset nicht laden:', e)
-  }
-  return null
-}
-
-// Loaded eagerly so `hasSavedAudioSettings` is correct even before the
-// audio-reactive panel is opened (e.g. for the slideshow "apply" hint).
-const savedAudioReactiveSettings = ref(loadSavedPresetFromStorage())
-
+// Speicherplätze für „Speichern“/„Anwenden“ (lib/audioReactiveSlots). Eager
+// geladen, damit `hasSavedAudioSettings` schon stimmt, bevor das Audio-Reaktiv-
+// Fenster geöffnet wird (z. B. für den Hinweis in der Slideshow).
+const audioSlots = ref(loadAudioSlots())
+const selectedAudioSlot = computed(() => audioSlots.value.selected)
+const filledAudioSlots = computed(() => audioSlots.value.slots.map((cfg) => cfg !== null))
+// Einstellungen des gewählten Speicherplatzes (nutzt auch die Slideshow)
+const savedAudioReactiveSettings = ref<AudioReactiveConfig | null>(
+  audioSlots.value.slots[audioSlots.value.selected] ?? null,
+)
 const hasSavedAudioSettings = computed(() => savedAudioReactiveSettings.value !== null)
+
+function syncSavedSettings() {
+  savedAudioReactiveSettings.value = audioSlots.value.slots[audioSlots.value.selected] ?? null
+}
 
 /** Foto-Einstellungen nach fotoManager.initializeImageSettings() (dann immer gesetzt) */
 const settingsOf = (img: FotoImageObject) => img.fotoSettings as FotoSettings
@@ -99,19 +100,24 @@ export function useImageAudioReactive(fotoManagerRef?: Ref<FotoManager | null | 
     }
   }
 
+  // Zweiter Klick auf das aktive Preset: Preset abwählen wie „Kein Preset“.
+  // Audio-Reaktiv bleibt eingeschaltet; die eigenen Effekte von vorher kommen
+  // zurück (ohne Sicherung sind danach alle Effekte aus).
   function deactivateAudioPreset() {
     if (!currentActiveImage.value) return
     const fotoManager = fotoManagerRef?.value
     if (!fotoManager) return
     fotoManager.initializeImageSettings(currentActiveImage.value)
     const ar = settingsOf(currentActiveImage.value).audioReactive
-    for (const effectName of Object.keys(ar.effects)) {
-      ;(ar.effects[effectName] as AudioReactiveConfig['effects'][string]).enabled = false
+    const backup = userEffectsBackups.get(currentActiveImage.value.id)
+    if (backup) {
+      assignAudioReactiveConfig(ar, backup)
+    } else {
+      for (const fx of Object.values(ar.effects)) fx.enabled = false
     }
-    ar.enabled = false
+    ar.enabled = true
     activeAudioPreset.value = null
   }
-
   // Gemeinsame Implementierung (Bilder + Hintergrund) in audioReactiveConfig.js
   const assignArConfig = assignAudioReactiveConfig
 
@@ -183,21 +189,28 @@ export function useImageAudioReactive(fotoManagerRef?: Ref<FotoManager | null | 
     }
   }
 
+  /** Speicherplatz wählen (0-basiert); ungültige Werte werden ignoriert. */
+  function selectAudioSlot(index: number) {
+    if (!Number.isInteger(index) || index < 0 || index >= AUDIO_SLOT_COUNT) return
+    if (index === audioSlots.value.selected) return
+    audioSlots.value = { ...audioSlots.value, selected: index }
+    syncSavedSettings()
+    saveAudioSlots(audioSlots.value)
+  }
+  /** Speichert die Einstellungen des aktiven Bildes im gewählten Speicherplatz. */
   function saveAudioReactiveSettings() {
     if (!currentActiveImage.value) return
     const fotoManager = fotoManagerRef?.value
     if (!fotoManager) return
     fotoManager.initializeImageSettings(currentActiveImage.value)
     const ar = settingsOf(currentActiveImage.value).audioReactive
-    savedAudioReactiveSettings.value = JSON.parse(JSON.stringify(ar))
-    try {
-      localStorage.setItem('visualizer_audioReactivePreset', JSON.stringify(ar))
-      console.log('💾 Audio-Reaktiv Einstellungen gespeichert')
-    } catch (e) {
-      console.warn('⚠️ Konnte nicht in localStorage speichern:', e)
-    }
+    const slots = [...audioSlots.value.slots]
+    slots[audioSlots.value.selected] = JSON.parse(JSON.stringify(ar))
+    audioSlots.value = { ...audioSlots.value, slots }
+    syncSavedSettings()
+    saveAudioSlots(audioSlots.value)
   }
-
+  /** Wendet den gewählten Speicherplatz auf das aktive Bild an. */
   function applyAudioReactiveSettings() {
     if (!currentActiveImage.value || !savedAudioReactiveSettings.value) return
     const fotoManager = fotoManagerRef?.value
@@ -206,14 +219,16 @@ export function useImageAudioReactive(fotoManagerRef?: Ref<FotoManager | null | 
     settingsOf(currentActiveImage.value).audioReactive = JSON.parse(
       JSON.stringify(savedAudioReactiveSettings.value),
     )
-    console.log('📋 Audio-Reaktiv Einstellungen angewendet')
+    activeAudioPreset.value = null
   }
-
   return {
     currentActiveImage,
     activeAudioPreset,
     savedAudioReactiveSettings,
     hasSavedAudioSettings,
+    selectedAudioSlot,
+    filledAudioSlots,
+    selectAudioSlot,
     onAudioReactiveToggle,
     onAudioReactiveSourceChange,
     onAudioReactiveSmoothingChange,

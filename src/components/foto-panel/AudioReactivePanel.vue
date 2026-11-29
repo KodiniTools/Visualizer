@@ -34,6 +34,10 @@ const props = withDefaults(
     hasActiveImage?: boolean
     hasSavedSettings?: boolean
     activeAudioPreset?: string | null
+    /** Belegung der Speicherplätze für Speichern/Anwenden; null = keine Platzwahl */
+    savedSlots?: readonly boolean[] | null
+    /** Gewählter Speicherplatz, 0-basiert */
+    selectedSlot?: number
     /** Zusätzliche Effekt-Kategorien (z. B. Gradient-Effekte des Hintergrunds) */
     extraCategories?: AudioReactiveExtraCategory[]
     /**
@@ -46,6 +50,8 @@ const props = withDefaults(
     hasActiveImage: false,
     hasSavedSettings: false,
     activeAudioPreset: null,
+    savedSlots: null,
+    selectedSlot: 0,
     extraCategories: () => [],
     allowedEffects: null,
   },
@@ -74,6 +80,7 @@ const emit = defineEmits<{
   'effect-source-change': [effectId: string, source: string]
   'save-settings': []
   'apply-settings': []
+  'select-slot': [index: number]
 }>()
 
 // Einziger DOM-Zugriff: der Pegelbalken, den die Verwender pro Frame setzen.
@@ -286,6 +293,8 @@ function loadSettings(imageData: AudioReactiveSettingsSource | null | undefined)
 const controls: AudioReactiveControls = {
   hasActiveImage: toRef(props, 'hasActiveImage'),
   hasSavedSettings: toRef(props, 'hasSavedSettings'),
+  savedSlots: toRef(props, 'savedSlots'),
+  selectedSlot: toRef(props, 'selectedSlot'),
   activeAudioPreset: toRef(props, 'activeAudioPreset'),
   isEnabled,
   master,
@@ -307,6 +316,7 @@ const controls: AudioReactiveControls = {
   effectIntensityChange,
   saveSettings: () => emit('save-settings'),
   applySettings: () => emit('apply-settings'),
+  selectSlot: (index) => emit('select-slot', index),
 }
 provide('audioReactiveControls', controls)
 

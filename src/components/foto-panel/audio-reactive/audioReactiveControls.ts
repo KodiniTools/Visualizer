@@ -37,6 +37,10 @@ export interface AudioReactiveMasterState {
 export interface AudioReactiveControls {
   hasActiveImage: Ref<boolean>
   hasSavedSettings: Ref<boolean>
+  /** Belegung der Speicherplätze; null = ohne Platzwahl (ein Speicherplatz) */
+  savedSlots: Ref<readonly boolean[] | null>
+  /** Gewählter Speicherplatz, 0-basiert */
+  selectedSlot: Ref<number>
   activeAudioPreset: Ref<string | null>
   isEnabled: Ref<boolean>
   master: AudioReactiveMasterState
@@ -61,4 +65,5 @@ export interface AudioReactiveControls {
   effectIntensityChange: (id: string, intensity: number, defaultIntensity: number) => void
   saveSettings: () => void
   applySettings: () => void
+  selectSlot: (index: number) => void
 }

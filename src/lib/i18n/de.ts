@@ -1525,11 +1525,13 @@ export default {
     resetBackground: 'Hintergrund zurücksetzen',
     resetsToWhite: 'Setzt Hintergrund auf Weiß zurück',
     clearCanvas: 'Canvas löschen',
-    removesAll: 'Entfernt alle Inhalte',
+    removesAll:
+      'Entfernt Bilder, Texte, Videos und Hintergründe. Formen, Lauftext und Kacheln bleiben.',
     deleteAll: 'Alles löschen',
     canvasEmpty: 'Canvas ist leer',
     confirmClear: 'Canvas wirklich löschen?',
-    confirmClearText: 'Alle Inhalte werden gelöscht. Dies kann nicht rückgängig gemacht werden.',
+    confirmClearText:
+      'Bilder, Texte, Videos und Hintergründe werden gelöscht. Dies kann nicht rückgängig gemacht werden.',
     flipBackground: 'Hintergrund-Bild spiegeln',
     flipWorkspaceBackground: 'Workspace-Hintergrund spiegeln',
     flipHorizontal: 'Horizontal spiegeln',

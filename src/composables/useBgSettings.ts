@@ -378,6 +378,12 @@ export function useBgSettings() {
     backgroundOpacity.value = 1.0
   }
 
+  /** Schaltet den Farbverlauf aus (UI und Canvas), z. B. beim Zurücksetzen. */
+  function resetGradient() {
+    gradientEnabled.value = false
+    updateGradientSettings()
+  }
+
   function resetMainVideo() {
     if (removeVideoBackground(requiredCm(), 'videoBackground')) {
       console.log('🗑️ Video-Hintergrund entfernt')
@@ -395,6 +401,7 @@ export function useBgSettings() {
 
     console.log('🔄 Setze normalen Hintergrund zurück')
     resetColor()
+    resetGradient()
     bgFlipH.value = false
     bgFlipV.value = false
     resetMainVideo()
@@ -422,6 +429,7 @@ export function useBgSettings() {
 
     console.log('🔄 Setze alle Hintergründe zurück')
     resetColor()
+    resetGradient()
     requiredCm().workspaceBackground = null
     bgFlipH.value = false
     bgFlipV.value = false
@@ -442,6 +450,7 @@ export function useBgSettings() {
     requiredCm().reset()
     backgroundColor.value = '#ffffff'
     backgroundOpacity.value = 1.0
+    resetGradient()
     updateColorDisplay()
     console.log('✅ Canvas zurückgesetzt')
   }
@@ -466,7 +475,8 @@ export function useBgSettings() {
     gradientEnabled.value = bg.gradientEnabled ?? false
     gradientColor2.value = bg.gradientColor2 || '#0066ff'
     applyBackgroundColor()
-    if (gradientEnabled.value) updateGradientSettings()
+    // auch bei Preset ohne Verlauf übernehmen, sonst bliebe ein alter Verlauf aktiv
+    updateGradientSettings()
   }
 
   // ===== WATCHERS =====

@@ -1521,11 +1521,13 @@ export default {
     resetBackground: 'Reset Background',
     resetsToWhite: 'Resets background to white',
     clearCanvas: 'Clear Canvas',
-    removesAll: 'Removes all content',
+    removesAll:
+      'Removes images, texts, videos and backgrounds. Shapes, scrolling text and tiles stay.',
     deleteAll: 'Delete All',
     canvasEmpty: 'Canvas is empty',
     confirmClear: 'Really clear canvas?',
-    confirmClearText: 'All content will be deleted. This cannot be undone.',
+    confirmClearText:
+      'Images, texts, videos and backgrounds will be deleted. This cannot be undone.',
     flipBackground: 'Flip Background Image',
     flipWorkspaceBackground: 'Flip Workspace Background',
     flipHorizontal: 'Flip horizontally',

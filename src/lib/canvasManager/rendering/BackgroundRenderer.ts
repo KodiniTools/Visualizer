@@ -50,6 +50,39 @@ export type BackgroundAudioReactive = AudioReactiveValues<BackgroundEffectValues
 
 /** Bild-Hintergrund (Objekt mit imageObject oder direkt das Bild) */
 /**
+ * Cover-Rechteck: skaliert ein Medium proportional, bis es den Rahmen
+ * vollständig füllt, und zentriert es (Überstand wird abgeschnitten, wie beim
+ * Video-Hintergrund). Ohne gültige Maße bleibt der Rahmen selbst als Fallback.
+ */
+export function coverRect(mediaW: number, mediaH: number, frame: Rect): Rect {
+  if (!(mediaW > 0) || !(mediaH > 0) || !(frame.width > 0) || !(frame.height > 0)) {
+    return { ...frame }
+  }
+  const scale = Math.max(frame.width / mediaW, frame.height / mediaH)
+  const width = mediaW * scale
+  const height = mediaH * scale
+  return {
+    x: frame.x + (frame.width - width) / 2,
+    y: frame.y + (frame.height - height) / 2,
+    width,
+    height,
+  }
+}
+
+/** Eigene Pixelmaße eines Bildes (HTMLImageElement, Canvas, ImageBitmap). */
+function mediaSize(img: CanvasImageSource): { w: number; h: number } {
+  const m = img as {
+    naturalWidth?: number
+    naturalHeight?: number
+    width?: unknown
+    height?: unknown
+  }
+  const w = m.naturalWidth || (typeof m.width === 'number' ? m.width : 0)
+  const h = m.naturalHeight || (typeof m.height === 'number' ? m.height : 0)
+  return { w, h }
+}
+
+/**
  * Animation eines Bild-Hintergrunds (wie bei Texten/Bildern, siehe
  * canvasObjects/imageAnimation): multipliziert die Deckkraft in den Kontext
  * (nach den Filtern, die globalAlpha setzen) und liefert die verschobenen/
@@ -450,17 +483,20 @@ export class BackgroundRenderer {
 
     const img = (background.imageObject || background) as CanvasImageSource
 
-    // Scale-Effekt für Hintergrundbild
-    let drawX = 0,
-      drawY = 0,
-      drawW = ctx.canvas.width,
-      drawH = ctx.canvas.height
+    // Seitenverhältnis beibehalten (Cover wie beim Video), danach Scale-Effekt
+    const { w: imgW, h: imgH } = mediaSize(img)
+    let {
+      x: drawX,
+      y: drawY,
+      width: drawW,
+      height: drawH,
+    } = coverRect(imgW, imgH, { x: 0, y: 0, width: ctx.canvas.width, height: ctx.canvas.height })
     if (bgAudioReactive && bgAudioReactive.effects.scale) {
       const scale = bgAudioReactive.effects.scale.scale as number
       const centerX = ctx.canvas.width / 2
       const centerY = ctx.canvas.height / 2
-      drawW = ctx.canvas.width * scale
-      drawH = ctx.canvas.height * scale
+      drawW *= scale
+      drawH *= scale
       drawX = centerX - drawW / 2
       drawY = centerY - drawH / 2
     }
@@ -599,24 +635,27 @@ export class BackgroundRenderer {
 
     const img = workspaceBackground.imageObject
 
-    // Scale-Effekt für Workspace-Hintergrund
-    let drawBounds = { ...workspaceBounds }
+    // Seitenverhältnis beibehalten (Cover wie beim Video), danach Scale-Effekt
+    const { w: imgW, h: imgH } = mediaSize(img)
+    let drawBounds = coverRect(imgW, imgH, workspaceBounds)
     if (wsAudioReactive && wsAudioReactive.effects.scale) {
       const scale = wsAudioReactive.effects.scale.scale as number
       const centerX = workspaceBounds.x + workspaceBounds.width / 2
       const centerY = workspaceBounds.y + workspaceBounds.height / 2
-      drawBounds.width = workspaceBounds.width * scale
-      drawBounds.height = workspaceBounds.height * scale
+      drawBounds.width *= scale
+      drawBounds.height *= scale
       drawBounds.x = centerX - drawBounds.width / 2
       drawBounds.y = centerY - drawBounds.height / 2
     }
 
-    // Animation (Fade/Scale/Slide wie bei Bildern), auf den Workspace begrenzt
+    // Überstand (Cover, Scale, Animation) auf den Workspace begrenzen
+    ctx.beginPath()
+    ctx.rect(workspaceBounds.x, workspaceBounds.y, workspaceBounds.width, workspaceBounds.height)
+    ctx.clip()
+
+    // Animation (Fade/Scale/Slide wie bei Bildern)
     const wsTarget = workspaceBackground as ImageAnimationTarget
     if (hasImageAnimation(wsTarget.timedAnimation)) {
-      ctx.beginPath()
-      ctx.rect(workspaceBounds.x, workspaceBounds.y, workspaceBounds.width, workspaceBounds.height)
-      ctx.clip()
       drawBounds = applyBackgroundAnimation(ctx, wsTarget, drawBounds)
     }
 

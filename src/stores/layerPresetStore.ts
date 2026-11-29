@@ -5,7 +5,9 @@ import { useVisualizerStore } from './visualizerStore'
 import { resolveVisualizerId } from '../lib/visualizers/aliases'
 import { normalizeReactShape } from '../lib/visualizers/core/reactSource'
 import { normalizeLedConfig } from '../lib/visualizers/gl/ledTextSettings'
-import type { VisualizerLayer } from './visualizer/useVisualizerLayers'
+import { normalizeVisualizerShape } from '../lib/visualizers/core/visualizerShape'
+import { createDefaultLayerEffects } from './visualizer/useVisualizerLayers'
+import type { LayerEffects, VisualizerLayer } from './visualizer/useVisualizerLayers'
 
 const LAYER_PRESETS_KEY = 'visualizer-layer-presets'
 
@@ -67,6 +69,9 @@ function snapshotLayer(layer: LayerInput) {
     ...normalizeReactShape(layer),
     imageId: layer.imageId ?? null,
     ...normalizeLedConfig(layer),
+    // Form und Effekte dieses Layers; ältere Presets ohne Felder → Standard
+    shape: normalizeVisualizerShape(layer.shape),
+    effects: createDefaultLayerEffects(layer.effects as Partial<LayerEffects> | null | undefined),
   }
 }
 

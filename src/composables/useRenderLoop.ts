@@ -222,6 +222,18 @@ export function useRenderLoop({
     return cachedCtx as CanvasRenderingContext2D
   }
 
+  /**
+   * Multi-Layer mit Ebenen, die alle ausgeblendet sind: kein Visualizer
+   * (Vorschau und Aufnahme gleich). Ohne Ebenen gilt weiter der Einzelmodus.
+   */
+  function multiLayerAllHidden(): boolean {
+    return (
+      visualizerStore.multiLayerMode &&
+      visualizerStore.visualizerLayers.length > 0 &&
+      visualizerStore.visibleLayers.length === 0
+    )
+  }
+
   /** Zeichen-Callback aus dem zuletzt gerenderten Frame (Aufnahme/Screenshot). */
   // `_canvas` bleibt für bestehende Aufrufer in der Signatur
   function buildVisualizerCallback(
@@ -229,8 +241,9 @@ export function useRenderLoop({
   ): VisualizerDrawCallback | null {
     if (!visualizerStore.showVisualizer) return null
 
+    if (multiLayerAllHidden()) return null
     const composite = multiLayer.compositeCanvas
-    if (visualizerStore.multiLayerMode && composite) {
+    if (visualizerStore.multiLayerMode && visualizerStore.visibleLayers.length > 0 && composite) {
       return (vizCtx: CanvasRenderingContext2D, vizWidth: number, vizHeight: number) => {
         if (vizWidth === composite.width && vizHeight === composite.height) {
           vizCtx.drawImage(composite, 0, 0)
@@ -310,6 +323,7 @@ export function useRenderLoop({
     { analyser, audioRunning }: FrameAudio,
   ): VisualizerDrawCallback | null {
     if (!analyser || !visualizerStore.showVisualizer || !audioRunning) return null
+    if (multiLayerAllHidden()) return null
     if (visualizerStore.multiLayerMode && visualizerStore.visibleLayers.length > 0) {
       return multiLayer.render(canvas, analyser, ensureAudioBuffer(analyser.frequencyBinCount))
     }

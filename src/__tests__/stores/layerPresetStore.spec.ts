@@ -84,6 +84,35 @@ describe('layerPresetStore – speichern', () => {
     })
   })
 
+  it('speichert Form und Effekte je Layer und stellt sie beim Anwenden wieder her', () => {
+    const l = viz.addLayer('bars')
+    viz.updateLayerProperty(l.id, 'shape', 'circle')
+    viz.updateLayerEffect(l.id, 'bloomEnabled', true)
+    viz.updateLayerEffect(l.id, 'trailsEnabled', true)
+    const preset = store.saveCurrentLayersAsPreset('Form')
+    expect(preset!.layers[0]).toMatchObject({
+      shape: 'circle',
+      effects: { bloomEnabled: true, trailsEnabled: true },
+    })
+    viz.clearAllLayers()
+    expect(store.applyLayerPreset(preset)).toBe(true)
+    const applied = viz.visualizerLayers[0]!
+    expect(applied.shape).toBe('circle')
+    expect(viz.layerEffects(applied)).toMatchObject({ bloomEnabled: true, trailsEnabled: true })
+    // Eigene Kopie: Änderungen am Layer ändern das Preset nicht
+    viz.updateLayerEffect(applied.id, 'bloomEnabled', false)
+    expect((preset!.layers[0]!.effects as { bloomEnabled: boolean }).bloomEnabled).toBe(true)
+    expect(store.isLayerPresetActive(preset)).toBe(false)
+  })
+
+  it('ältere Presets ohne Form/Effekte: Standardwerte und weiter als aktiv erkannt', () => {
+    const legacy = { id: 'old', name: 'Alt', layers: [{ visualizerId: 'bars', color: '#111111' }] }
+    expect(store.applyLayerPreset(stub(legacy))).toBe(true)
+    expect(viz.visualizerLayers[0]!.shape).toBe('free')
+    expect(viz.layerEffects(viz.visualizerLayers[0]).bloomEnabled).toBe(false)
+    expect(store.isLayerPresetActive(stub(legacy))).toBe(true)
+  })
+
   it('persistiert in localStorage und lädt beim nächsten Store neu', () => {
     setupTwoLayers()
     const saved = store.saveCurrentLayersAsPreset('Drop-Set')

@@ -157,7 +157,8 @@ describe('Kachel-Panel – ausgewählte Kachel', () => {
     expect(button(T.uploadImage)).toBeTruthy()
     expect(button(T.fromGallery)).toBeTruthy()
     expect(button(T.uploadVideo)).toBeTruthy()
-    expect(document.body.textContent).toContain(T.orDragDrop)
+    // Kein Drag-&-Drop-Hinweis: Ablegen von Dateien wird hier nicht unterstützt
+    expect(document.body.textContent).not.toMatch(/drag/i)
     const fileInputs = document.body.querySelectorAll('input[type="file"]')
     const clickSpy = vi.fn()
     fileInputs[0]!.addEventListener('click', clickSpy)

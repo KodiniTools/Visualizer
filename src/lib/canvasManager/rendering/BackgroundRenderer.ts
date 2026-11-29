@@ -34,6 +34,9 @@ import type { FotoImageObject, FotoManager } from '../../fotoManager'
 import type { SlideshowGradient } from '../../slideshowBaseColor'
 import type { SlideshowGradientAudioDeform } from '../../slideshowGradientAudio'
 import type { BackgroundTile, TileImageSettings } from '../../../stores/backgroundTilesStore'
+import { useI18n } from '../../i18n'
+
+const { t } = useI18n()
 
 type Ctx = CanvasRenderingContext2D
 
@@ -758,7 +761,7 @@ export class BackgroundRenderer {
 
         // 1. Hintergrundfarbe der Kachel zeichnen
         if (tile.backgroundColor) {
-          ctx.globalAlpha = tile.backgroundOpacity || 1.0
+          ctx.globalAlpha = tile.backgroundOpacity ?? 1.0
 
           // Audio-Reaktive Effekte auf Hintergrundfarbe anwenden
           if (audioReactive && audioReactive.hasEffects) {
@@ -793,7 +796,7 @@ export class BackgroundRenderer {
           }
 
           // Deckkraft
-          ctx.globalAlpha = (settings.opacity || 100) / 100
+          ctx.globalAlpha = (settings.opacity ?? 100) / 100
 
           // Audio-Reaktive Effekte – derselbe Effektsatz wie bei Canvas-Bildern:
           // Filter (inkl. Strobe/Farb-Strobe/Glow) + Geometrie (Skalierung,
@@ -880,7 +883,7 @@ export class BackgroundRenderer {
           // Kachel-Nummer anzeigen
           ctx.fillStyle = 'rgba(110, 168, 254, 0.9)'
           ctx.font = 'bold 16px Arial'
-          const label = `Kachel ${tileIndex + 1}`
+          const label = t('backgroundTiles.tileLabel').replace('{n}', String(tileIndex + 1))
           const textWidth = ctx.measureText(label).width
           ctx.fillRect(x + 5, y + 5, textWidth + 12, 24)
           ctx.fillStyle = '#ffffff'

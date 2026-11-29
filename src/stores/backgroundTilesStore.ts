@@ -257,6 +257,13 @@ export const useBackgroundTilesStore = defineStore('backgroundTiles', () => {
   ) {
     const tile = tileAt(index)
     if (tile) {
+      // Ein neues Bild ersetzt ein vorhandenes Video (wie umgekehrt in setTileVideo)
+      if (imageObject && tile.video) {
+        tile.video.pause()
+        tile.video.src = ''
+        tile.video = null
+        tile.videoSrc = null
+      }
       tile.image = imageObject
       tile.imageSrc = imageSrc
       // Bild-Einstellungen zurücksetzen

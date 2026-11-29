@@ -69,7 +69,6 @@
           {{ t('backgroundTiles.uploadVideo') }}
         </UiButton>
       </div>
-      <p class="hint">{{ t('backgroundTiles.orDragDrop') }}</p>
     </div>
 
     <!-- Video-Vorschau und Steuerung -->
@@ -361,12 +360,6 @@ const replaceVideoFromVideoInput = ref<HTMLInputElement | null>(null)
   background: rgba(0, 0, 0, 0.2);
   border: 2px dashed color-mix(in srgb, var(--ds-success) 30%, transparent);
   border-radius: var(--ds-radius-sm);
-  margin-top: 8px;
-}
-
-.hint {
-  font-size: var(--ds-text-xs);
-  color: var(--text-muted);
   margin-top: 8px;
 }
 

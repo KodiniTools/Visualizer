@@ -5,8 +5,9 @@ const LOCALES = ['de', 'en'] as const
 const LOCALIZED_FIELDS = ['tag', 'url', 'image', 'title', 'description'] as const
 
 describe('blogArticles (Daten für die Landing-Page)', () => {
-  it('enthält beide Visualizer-Beiträge aus kodinitools.com/blog', () => {
+  it('enthält alle Visualizer-Beiträge aus kodinitools.com/blog', () => {
     const ids = blogArticles.map((a) => a.id)
+    expect(ids).toContain('visualizer-beat-drop-marker')
     expect(ids).toContain('visualizer-effekte')
     expect(ids).toContain('musik-video-tiktok')
   })
@@ -51,7 +52,7 @@ describe('blogArticles (Daten für die Landing-Page)', () => {
     for (let i = 1; i < sorted.length; i++) {
       expect(sorted[i - 1]!.date >= sorted[i]!.date).toBe(true)
     }
-    expect(sorted[0]!.id).toBe('visualizer-effekte')
+    expect(sorted[0]!.id).toBe('visualizer-beat-drop-marker')
     expect(blogArticles.map((a) => a.id)).toEqual(original)
   })
 })

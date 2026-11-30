@@ -24,6 +24,28 @@
 /** @type {BlogArticle[]} */
 export const blogArticles = [
   {
+    id: 'visualizer-beat-drop-marker',
+    date: '2026-11-30',
+    minutes: 5,
+    tag: { de: 'Video', en: 'Video' },
+    url: {
+      de: 'https://kodinitools.com/blog/visualizer-beat-drop-marker/',
+      en: 'https://kodinitools.com/en/blog/visualizer-beat-drop-markers/',
+    },
+    image: {
+      de: 'https://kodinitools.com/image/visualizer-blog-de.png',
+      en: 'https://kodinitools.com/image/visualizer-blog-en.png',
+    },
+    title: {
+      de: 'Audio Visualizer: So funktionieren Beat-Drop Marker',
+      en: 'Audio Visualizer: How Beat-Drop Markers Work',
+    },
+    description: {
+      de: 'Marker auf den Drop setzen und Visualizer, Hintergrund, Texte, Bilder, Videos oder einen zweiten Track genau dort wechseln lassen – mit Taste M und auf 0,01 s genau.',
+      en: 'Place a marker on the drop and switch the visualizer, background, text, images, videos or a second track right there – with the M key and accurate to 0.01 s.',
+    },
+  },
+  {
     id: 'visualizer-effekte',
     date: '2026-09-21',
     minutes: 7,

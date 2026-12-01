@@ -12,6 +12,7 @@ import type { EffectValues } from '../audio/AudioReactiveEffects'
 import type { EntranceTransform } from '../canvasObjects/entranceAnimation'
 import type { Rect } from '../canvasObjects/geometry'
 import type { RelBounds, TransitionState } from '../slideshowTransitions'
+import { vintageFilterFragment } from '../audio/vintageFilm'
 
 /** Effektwerte je aktivem Audio-Effekt */
 export type AudioFx = Record<string, EffectValues>
@@ -137,6 +138,8 @@ export function buildAudioFilterString(fx: AudioFx): string {
   if (fx.strobe && fx.strobe.strobeBrightness !== 100) {
     filter += ` brightness(${fx.strobe.strobeBrightness}%)`
   }
+  // Analogfilm: ausgeblichene Farben + Flackern
+  if (fx.vintageFilm) filter += vintageFilterFragment(fx.vintageFilm)
   return filter
 }
 
@@ -267,6 +270,7 @@ const MOTION_OFFSETS: readonly [string, keyof EffectValues | null, keyof EffectV
   ['wave', 'waveX', 'waveY'],
   ['spiral', 'spiralX', 'spiralY'],
   ['float', 'floatX', 'floatY'],
+  ['vintageFilm', 'vintageWeaveX', 'vintageWeaveY'],
 ]
 
 /** Addiert alle audio-reaktiven Bewegungs-Offsets (neues Objekt). */

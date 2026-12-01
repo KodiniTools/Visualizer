@@ -19,8 +19,8 @@ const setAudioAnalysisData = (data: Partial<AudioAnalysisData> | null) =>
 
 describe('AudioReactiveEffects', () => {
   describe('EFFECT_NAMES', () => {
-    it('contains all 32 effects', () => {
-      expect(EFFECT_NAMES).toHaveLength(32)
+    it('contains all 33 effects', () => {
+      expect(EFFECT_NAMES).toHaveLength(33)
     })
 
     it('includes the rhythm effects', () => {

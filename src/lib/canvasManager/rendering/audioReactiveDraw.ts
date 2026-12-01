@@ -7,6 +7,8 @@
  */
 import { getMotionOffset, type EffectValues } from '../../audio/AudioReactiveEffects'
 import { combinedScale, strongestGlow } from '../../audio/audioReactiveEngine'
+import { vintageFilterFragment } from '../../audio/vintageFilm'
+import { drawVintageFilm } from '../../canvasObjects/vintageFilmOverlay'
 
 /** Ergebnis der Audio-Engine (null = keine Effekte) */
 export type AudioReactiveDrawInput =
@@ -46,6 +48,7 @@ export function applyAudioReactiveFilters(
   if (effects.colorStrobe) {
     currentFilter += ` hue-rotate(${effects.colorStrobe.hueRotate}deg) saturate(${effects.colorStrobe.saturate}%)`
   }
+  if (effects.vintageFilm) currentFilter += vintageFilterFragment(effects.vintageFilm)
 
   const glow = strongestGlow(effects)
   if (glow) {
@@ -124,7 +127,7 @@ export function applyAudioReactiveTransform(
 }
 
 /**
- * Zeichnet die Overlay-Effekte (audio-reaktive Kontur, Vignette-Puls) über
+ * Zeichnet die Overlay-Effekte (audio-reaktive Kontur, Vignette-Puls, Analogfilm) über
  * einer rechteckigen Fläche.
  */
 export function drawAudioReactiveOverlays(
@@ -178,6 +181,8 @@ export function drawAudioReactiveOverlays(
       ctx.restore()
     }
   }
+
+  if (fx.vintageFilm) drawVintageFilm(ctx, { x, y, width: w, height: h }, fx.vintageFilm)
 }
 
 /**

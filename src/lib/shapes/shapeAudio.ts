@@ -5,7 +5,7 @@
  * ihren Mittelpunkt transformiert; Farb-/Filter-Effekte laufen über ctx.filter.
  *
  * Bild-Effekte, die eine Bildfläche voraussetzen (Rahmen, Chromatik,
- * Vignette), entfallen bei Formen.
+ * Vignette, Analogfilm), entfallen bei Formen.
  */
 import {
   EFFECT_NAMES,
@@ -39,6 +39,7 @@ export const SHAPE_UNSUPPORTED_EFFECTS: readonly string[] = Object.freeze([
   'border',
   'chromatic',
   'vignettePulse',
+  'vintageFilm',
 ])
 
 /** Effekte, die Formen anbieten (Reihenfolge wie bei Bildern) */

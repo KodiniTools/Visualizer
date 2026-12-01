@@ -1,11 +1,12 @@
 /**
  * AudioReactiveEffects - Calculate visual effect values from audio levels
- * Contains all 24 audio-reactive effect calculations
+ * Contains all audio-reactive effect calculations
  *
  * @module audio/AudioReactiveEffects
  */
 
 import { getAudioAnalysisData, type AudioAnalysisData } from './audioAnalysisData'
+import { calculateVintageFilm } from './vintageFilm'
 
 /** 2D-Versatz (z. B. Farbkanal-Verschiebung) */
 export interface Offset2D {
@@ -61,6 +62,18 @@ export interface EffectValues {
   floatX?: number
   floatY?: number
   flipScaleX?: number
+  // Analogfilm (siehe vintageFilm.ts)
+  vintageAmount?: number
+  vintageFlicker?: number
+  vintageGrain?: number
+  vintageScratches?: number
+  vintageDust?: number
+  vintageVignette?: number
+  vintageFlash?: number
+  vintageWeaveX?: number
+  vintageWeaveY?: number
+  vintageSeed?: number
+  vintageScratchSeed?: number
 }
 
 /** Effekt-Konfiguration, wie calculateAll sie liest */
@@ -94,6 +107,7 @@ export const EFFECT_NAMES: string[] = [
   'strobe',
   'chromatic',
   'vignettePulse',
+  'vintageFilm',
   // Motion effects
   'shake',
   'bounce',
@@ -121,7 +135,7 @@ export const EFFECT_CATEGORIES: Record<
 > = {
   filter: ['hue', 'brightness', 'saturation', 'contrast', 'grayscale', 'sepia', 'invert', 'blur'],
   transform: ['scale', 'rotation', 'skew', 'perspective', 'freqSplit'],
-  visual: ['glow', 'border', 'strobe', 'chromatic', 'vignettePulse'],
+  visual: ['glow', 'border', 'strobe', 'chromatic', 'vignettePulse', 'vintageFilm'],
   motion: ['shake', 'bounce', 'swing', 'orbit', 'figure8', 'wave', 'spiral', 'float'],
   rhythm: ['beatPulse', 'zoomPunch', 'bpmPulse', 'beatFlip', 'colorStrobe', 'impulseShake'],
 }
@@ -403,6 +417,13 @@ export function calculateEffectValue(
       return { vignetteStrength: Math.max(0, Math.min(0.9, strength)) }
     }
 
+    case 'vintageFilm': {
+      // Alter Analogfilm: Körnung, Kratzer, Staub, Flackern, Vignette.
+      // Pegel verstärkt alles, der Beat gibt einen kurzen Schmutz-/Licht-Stoß.
+      const env = updateBeatPulseEnvelope(getAudioAnalysisData(), time)
+      return { ...calculateVintageFilm(level, time, env) }
+    }
+
     // ═══════════════════════════════════════════════════════════════
     // MOTION EFFECTS
     // ═══════════════════════════════════════════════════════════════
@@ -587,6 +608,10 @@ export function getMotionOffset(effects: EffectValues): Offset2D {
   // Float
   if (effects.floatX !== undefined) x += effects.floatX
   if (effects.floatY !== undefined) y += effects.floatY
+
+  // Analogfilm: Bildstand-Wackeln
+  if (effects.vintageWeaveX !== undefined) x += effects.vintageWeaveX
+  if (effects.vintageWeaveY !== undefined) y += effects.vintageWeaveY
 
   return { x, y }
 }

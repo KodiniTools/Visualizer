@@ -2339,6 +2339,7 @@ export default {
       bpmPulse: 'BPM-Puls',
       freqSplit: 'Frequenz-Split',
       vignettePulse: 'Vignette-Puls',
+      vintageFilm: 'Analogfilm (Vintage)',
       beatFlip: 'Beat-Flip',
       colorStrobe: 'Farb-Strobe',
       impulseShake: 'Impuls-Shake',

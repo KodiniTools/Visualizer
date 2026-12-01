@@ -188,6 +188,7 @@ const specialEffects = computed(() =>
     { id: 'strobe', name: t('foto.effectNames.strobe') },
     { id: 'chromatic', name: t('foto.effectNames.chromatic') },
     { id: 'vignettePulse', name: t('foto.effectNames.vignettePulse') },
+    { id: 'vintageFilm', name: t('foto.effectNames.vintageFilm') },
   ]),
 )
 

@@ -151,6 +151,10 @@ exports[`useBgSettings – Presets > speichert den kompletten Zustand 1`] = `
       "enabled": false,
       "intensity": 60,
     },
+    "vintageFilm": {
+      "enabled": false,
+      "intensity": 70,
+    },
     "wave": {
       "enabled": false,
       "intensity": 50,
@@ -363,6 +367,10 @@ exports[`useBgSettings – Snapshot (Beat-Marker) > erfasst Hintergrund und regi
     "vignettePulse": {
       "enabled": false,
       "intensity": 60,
+    },
+    "vintageFilm": {
+      "enabled": false,
+      "intensity": 70,
     },
     "wave": {
       "enabled": false,

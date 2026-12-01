@@ -83,6 +83,7 @@ export const DEFAULT_EFFECT_INTENSITIES: Readonly<Record<string, number>> = Obje
   beatFlip: 80,
   colorStrobe: 70,
   impulseShake: 70,
+  vintageFilm: 70,
   // Nur Hintergrund (Gradient)
   gradientPulse: 80,
   gradientRotation: 80,
@@ -439,6 +440,13 @@ export const AUDIO_REACTIVE_PRESETS: Readonly<Record<string, AudioReactivePreset
     beatBoost: 1.2,
     smoothing: 35,
   },
+  vintage: {
+    effects: { vintageFilm: { enabled: true, intensity: 75 } },
+    source: 'volume',
+    easing: 'easeOut',
+    beatBoost: 1.4,
+    smoothing: 40,
+  },
 })
 
 /** Preset-Liste für die UI (Reihenfolge = Anzeige). */
@@ -450,6 +458,7 @@ export const AUDIO_REACTIVE_PRESET_LIST = Object.freeze([
   { id: 'strobe', name: 'Strobe', icon: '⚡' },
   { id: 'glitch', name: 'Glitch', icon: '🔥' },
   { id: 'rhythm', name: 'Rhythm', icon: '🥁' },
+  { id: 'vintage', name: 'Vintage', icon: '🎞️' },
 ])
 
 /**

@@ -43,6 +43,7 @@ import {
 } from './canvasObjects/imageAnimation'
 import { moveToBack, moveToFront } from './canvasObjects/zOrder'
 import { resolveImageName } from './canvasObjects/imageName'
+import { drawVintageFilm } from './canvasObjects/vintageFilmOverlay'
 import { getSlideshowManager } from './slideshowManagerBridge'
 import { getAudioAnalysisData } from './audio/audioAnalysisData'
 import type { EngineAudioSettings } from './audio/audioReactiveEngine'
@@ -820,6 +821,7 @@ export class MultiImageManager {
     if (fx?.vignettePulse) {
       drawVignette(ctx, drawBounds, fx.vignettePulse.vignetteStrength || 0)
     }
+    if (fx?.vintageFilm) drawVintageFilm(ctx, drawBounds, fx.vintageFilm)
 
     // ✅ FIX: ctx.restore() stellt alle Filter/Transformationen wieder her
     ctx.restore()

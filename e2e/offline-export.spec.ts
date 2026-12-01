@@ -42,8 +42,18 @@ async function exportOffline(page: Page): Promise<Buffer> {
   await expect(section.locator('.offline-done')).toBeVisible({ timeout: 90_000 })
   await expect(dialog).toBeHidden()
 
+  // Vorschau öffnet sich mit dem fertigen Video; Speichern direkt aus der Vorschau
+  const preview = page.getByRole('dialog', { name: 'Vorschau' })
+  await expect(preview).toBeVisible()
+  const video = preview.locator('video')
+  await expect
+    .poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 10_000 })
+    .toBeGreaterThanOrEqual(1)
+  expect(await video.evaluate((v: HTMLVideoElement) => v.duration)).toBeGreaterThan(0)
+
   const downloadPromise = page.waitForEvent('download')
-  await section.locator('.mp4-download-btn').click()
+  await preview.getByRole('button', { name: 'MP4 speichern' }).click()
+  await expect(preview).toBeHidden()
   await page.getByTestId('save-dialog-confirm').click()
   const download = await downloadPromise
   expect(download.suggestedFilename()).toMatch(/_offline\.mp4$/)

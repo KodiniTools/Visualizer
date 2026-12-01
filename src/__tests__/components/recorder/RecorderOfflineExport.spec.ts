@@ -87,6 +87,55 @@ describe('RecorderOfflineExport', () => {
     expect(w.emitted('dismiss')).toHaveLength(1)
   })
 
+  it('Vorschau öffnet sich, wenn der Export fertig wird, und spielt das Ergebnis', async () => {
+    const w = mountExport({ status: 'finalizing' })
+    await w.setProps({ status: 'completed', resultUrl: 'blob:result' })
+    const d = dialog()!
+    expect(d.textContent).toContain(O.previewTitle)
+    expect(d.textContent).toContain(O.previewDescription)
+    const video = d.querySelector('video')!
+    expect(video.getAttribute('src')).toBe('blob:result')
+    expect(video.hasAttribute('controls')).toBe(true)
+  })
+
+  it('Vorschau: Speichern schließt die Vorschau und meldet download', async () => {
+    const w = mountExport({ status: 'finalizing' })
+    await w.setProps({ status: 'completed', resultUrl: 'blob:result' })
+    ;(dialog()!.querySelector('.offline-preview-save') as HTMLButtonElement).click()
+    await w.vm.$nextTick()
+    expect(w.emitted('download')).toHaveLength(1)
+    expect(w.emitted('dismiss')).toBeUndefined()
+    expect(dialog()).toBeNull()
+  })
+
+  it('Vorschau: Verwerfen meldet dismiss', async () => {
+    const w = mountExport({ status: 'finalizing' })
+    await w.setProps({ status: 'completed', resultUrl: 'blob:result' })
+    ;(dialog()!.querySelector('.offline-preview-discard') as HTMLButtonElement).click()
+    await w.vm.$nextTick()
+    expect(w.emitted('dismiss')).toHaveLength(1)
+    expect(w.emitted('download')).toBeUndefined()
+    expect(dialog()).toBeNull()
+  })
+
+  it('Vorschau: Schließen behält das Ergebnis, „Vorschau ansehen“ öffnet sie wieder', async () => {
+    const w = mountExport({ status: 'finalizing' })
+    await w.setProps({ status: 'completed', resultUrl: 'blob:result' })
+    const close = dialog()!.querySelector('.ui-dialog__header button') as HTMLButtonElement
+    close.click()
+    await w.vm.$nextTick()
+    expect(dialog()).toBeNull()
+    expect(w.emitted('dismiss')).toBeUndefined()
+    await w.get('button.offline-preview-open').trigger('click')
+    expect(dialog()!.querySelector('video')).not.toBeNull()
+  })
+
+  it('Vorschau öffnet sich nicht beim erneuten Einblenden eines fertigen Ergebnisses', () => {
+    const w = mountExport({ status: 'completed', resultUrl: 'blob:result' })
+    expect(dialog()).toBeNull()
+    expect(w.find('button.offline-preview-open').exists()).toBe(true)
+  })
+
   it('Fehler: Meldung je Code, Schließen meldet dismiss', async () => {
     const w = mountExport({ status: 'error', errorCode: 'too-long' })
     expect(w.text()).toContain(O.errorTitle)
@@ -102,5 +151,15 @@ describe('RecorderOfflineExport', () => {
     expect(w.text()).toContain(en.recorder.offline.title)
     expect(dialog()!.textContent).toContain('Frame 3 of 9')
     expect(dialog()!.textContent).toContain('1.5× real time')
+  })
+
+  it('Vorschau auf Englisch', async () => {
+    await useI18n().setLocale('en')
+    const w = mountExport({ status: 'finalizing' })
+    await w.setProps({ status: 'completed', resultUrl: 'blob:result' })
+    const d = dialog()!
+    expect(d.textContent).toContain(en.recorder.offline.previewTitle)
+    expect(d.textContent).toContain(en.recorder.offline.previewDiscard)
+    expect(d.textContent).toContain(en.recorder.offline.download)
   })
 })

@@ -163,6 +163,7 @@
       :total-seconds="offline.totalSeconds.value"
       :speed="offline.speed.value"
       :error-code="offline.errorCode.value"
+      :result-url="offline.resultUrl.value"
       @start="offline.start"
       @cancel="offline.cancel"
       @download="saveExport('offline')"

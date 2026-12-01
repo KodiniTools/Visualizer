@@ -67,6 +67,34 @@ exports[`useBgSettings – Presets > speichert den kompletten Zustand 1`] = `
       "enabled": false,
       "intensity": 50,
     },
+    "filmDust": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmFade": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmFlicker": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmGrain": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmScratches": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmVignette": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmWeave": {
+      "enabled": false,
+      "intensity": 70,
+    },
     "float": {
       "enabled": false,
       "intensity": 50,
@@ -150,10 +178,6 @@ exports[`useBgSettings – Presets > speichert den kompletten Zustand 1`] = `
     "vignettePulse": {
       "enabled": false,
       "intensity": 60,
-    },
-    "vintageFilm": {
-      "enabled": false,
-      "intensity": 70,
     },
     "wave": {
       "enabled": false,
@@ -284,6 +308,34 @@ exports[`useBgSettings – Snapshot (Beat-Marker) > erfasst Hintergrund und regi
       "enabled": false,
       "intensity": 50,
     },
+    "filmDust": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmFade": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmFlicker": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmGrain": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmScratches": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmVignette": {
+      "enabled": false,
+      "intensity": 70,
+    },
+    "filmWeave": {
+      "enabled": false,
+      "intensity": 70,
+    },
     "float": {
       "enabled": false,
       "intensity": 50,
@@ -367,10 +419,6 @@ exports[`useBgSettings – Snapshot (Beat-Marker) > erfasst Hintergrund und regi
     "vignettePulse": {
       "enabled": false,
       "intensity": 60,
-    },
-    "vintageFilm": {
-      "enabled": false,
-      "intensity": 70,
     },
     "wave": {
       "enabled": false,

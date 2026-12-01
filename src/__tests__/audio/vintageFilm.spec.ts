@@ -7,17 +7,24 @@ import {
   resetBeatPulseEnvelope,
 } from '../../lib/audio/AudioReactiveEffects'
 import {
+  FILM_EFFECT_NAMES,
+  calculateFilmEffect,
   calculateVintageFilm,
+  mergeFilmValues,
+  migrateVintageFilm,
   seededRandom,
   vintageFilterFragment,
   VINTAGE_FILM_FPS,
 } from '../../lib/audio/vintageFilm'
+import { computeAudioReactiveValues } from '../../lib/audio/audioReactiveEngine'
+import { stub } from '../helpers/canvasStubs'
 import {
   AUDIO_REACTIVE_PRESETS,
   AUDIO_REACTIVE_PRESET_LIST,
   TEXT_EFFECT_NAMES,
   TICKER_EFFECT_NAMES,
   createAudioReactiveConfig,
+  ensureAudioReactiveConfig,
   applyAudioReactivePreset,
 } from '../../lib/audio/audioReactiveConfig'
 import { SHAPE_EFFECT_NAMES } from '../../lib/shapes/shapeAudio'
@@ -127,12 +134,14 @@ describe('vintageFilm – Berechnung', () => {
   it('Filter-Fragment: ausgeblichen, warm, mit Flacker-Helligkeit', () => {
     const f = vintageFilterFragment({ vintageAmount: 1, vintageFlicker: 92 })
     expect(f).toMatch(/^ sepia\(\d+%\) saturate\(\d+%\) contrast\(\d+%\) brightness\(92%\)$/)
+    expect(vintageFilterFragment({ vintageFlicker: 92 })).toBe(' brightness(92%)')
+    expect(vintageFilterFragment({ vintageAmount: 1 })).not.toContain('brightness')
     expect(vintageFilterFragment(null)).toBe('')
     expect(vintageFilterFragment({})).toBe('')
   })
 })
 
-describe('vintageFilm – Einbindung in die Effekt-Engine', () => {
+describe('Analogfilm – Einzel-Effekte in der Effekt-Engine', () => {
   beforeEach(() => {
     resetBeatPulseEnvelope()
     setAudioAnalysisData(null)
@@ -142,63 +151,159 @@ describe('vintageFilm – Einbindung in die Effekt-Engine', () => {
     setAudioAnalysisData(null)
   })
 
-  it('ist ein Bild-Effekt der Kategorie „visual“', () => {
-    expect(EFFECT_NAMES).toContain('vintageFilm')
-    expect(EFFECT_CATEGORIES.visual).toContain('vintageFilm')
+  it('sieben einzeln schaltbare Bild-Effekte, kein Sammel-Effekt mehr', () => {
+    expect(FILM_EFFECT_NAMES).toHaveLength(7)
+    for (const name of FILM_EFFECT_NAMES) expect(EFFECT_NAMES).toContain(name)
+    expect(EFFECT_CATEGORIES.film).toEqual([...FILM_EFFECT_NAMES])
+    expect(EFFECT_NAMES).not.toContain('vintageFilm')
   })
 
-  it('calculateEffectValue liefert die Analogfilm-Werte', () => {
-    const v = calculateEffectValue('vintageFilm', 0.6, 20_000)
-    expect(v.vintageAmount).toBeCloseTo(0.45 + 0.55 * 0.6)
-    expect(typeof v.vintageSeed).toBe('number')
+  it('jeder Effekt liefert nur seine eigenen Werte', () => {
+    const keys = (name: string) => Object.keys(calculateEffectValue(name, 0.6, 20_000)).sort()
+    expect(keys('filmFade')).toEqual(['vintageAmount'])
+    expect(keys('filmGrain')).toEqual(['vintageGrain', 'vintageSeed'])
+    expect(keys('filmScratches')).toEqual(['vintageScratchSeed', 'vintageScratches', 'vintageSeed'])
+    expect(keys('filmDust')).toEqual(['vintageDust', 'vintageSeed'])
+    expect(keys('filmFlicker')).toEqual(['vintageFlash', 'vintageFlicker', 'vintageSeed'])
+    expect(keys('filmVignette')).toEqual(['vintageVignette'])
+    expect(keys('filmWeave')).toEqual(['vintageWeaveX', 'vintageWeaveY'])
+  })
+
+  it('jeder Effekt folgt seinem eigenen Pegel', () => {
+    const quiet = calculateEffectValue('filmScratches', 0, 20_000)
+    const loud = calculateEffectValue('filmScratches', 1, 20_000)
+    expect(loud.vintageScratches!).toBeGreaterThan(quiet.vintageScratches!)
+    expect(calculateEffectValue('filmFade', 0.6, 20_000).vintageAmount).toBeCloseTo(
+      0.45 + 0.55 * 0.6,
+    )
   })
 
   it('reagiert auf den Beat', () => {
-    const before = calculateEffectValue('vintageFilm', 0.5, 20_000)
+    const before = calculateEffectValue('filmDust', 0.5, 20_000)
     setAudioAnalysisData({ isBeat: true, beatIntensity: 1 })
-    const onBeat = calculateEffectValue('vintageFilm', 0.5, 20_001)
-    expect(onBeat.vintageFlash ?? 0).toBeGreaterThan(before.vintageFlash ?? 0)
+    const onBeat = calculateEffectValue('filmDust', 0.5, 20_001)
+    expect(onBeat.vintageDust!).toBeGreaterThan(before.vintageDust!)
   })
 
-  it('Bildstand-Wackeln fließt in die Bewegung ein', () => {
+  it('mergeFilmValues führt nur aktive Effekte zusammen', () => {
+    expect(mergeFilmValues({ hue: {} })).toBeNull()
+    expect(mergeFilmValues(null)).toBeNull()
+    const merged = mergeFilmValues({
+      filmGrain: calculateFilmEffect('filmGrain', 0.5, 1000, 0),
+      filmVignette: calculateFilmEffect('filmVignette', 0.5, 1000, 0),
+    })
+    expect(Object.keys(merged!).sort()).toEqual(['vintageGrain', 'vintageSeed', 'vintageVignette'])
+  })
+
+  it('Bildwackeln fließt in die Bewegung ein', () => {
     const v = { vintageWeaveX: 1.5, vintageWeaveY: -2 }
     expect(getMotionOffset(v)).toEqual({ x: 1.5, y: -2 })
-    const b = applyMotionOffsets({ x: 10, y: 10, width: 5, height: 5 }, { vintageFilm: v })
+    const b = applyMotionOffsets({ x: 10, y: 10, width: 5, height: 5 }, { filmWeave: v })
     expect(b).toMatchObject({ x: 11.5, y: 8 })
   })
 
-  it('Filter für Bilder und Hintergründe/Videos enthalten den Look', () => {
-    const fx = { vintageFilm: calculateVintageFilm(0.5, 1000, 0) }
-    expect(buildAudioFilterString(fx)).toContain('sepia(')
+  it('Filter: Ausbleichen und Flackern wirken getrennt', () => {
+    const fade = { filmFade: calculateFilmEffect('filmFade', 0.5, 1000, 0) }
+    const flicker = { filmFlicker: calculateFilmEffect('filmFlicker', 0.5, 1000, 0) }
+    expect(buildAudioFilterString(fade)).toContain('sepia(')
+    expect(buildAudioFilterString(fade)).not.toContain('brightness(')
+    expect(buildAudioFilterString(flicker)).toMatch(/^ brightness\(\d+%\)$/)
+    expect(buildAudioFilterString({ filmGrain: calculateFilmEffect('filmGrain', 1, 0, 0) })).toBe(
+      '',
+    )
     const { ctx } = mockCtx()
-    applyAudioReactiveFilters(ctx, { hasEffects: true, effects: fx })
+    applyAudioReactiveFilters(ctx, { hasEffects: true, effects: fade })
     expect(ctx.filter).toContain('sepia(')
   })
 
   it('wird bei Formen, Texten und Lauftext nicht angeboten', () => {
-    expect(SHAPE_EFFECT_NAMES).not.toContain('vintageFilm')
-    expect(TEXT_EFFECT_NAMES).not.toContain('vintageFilm')
-    expect(TICKER_EFFECT_NAMES).not.toContain('vintageFilm')
+    for (const name of FILM_EFFECT_NAMES) {
+      expect(SHAPE_EFFECT_NAMES).not.toContain(name)
+      expect(TEXT_EFFECT_NAMES).not.toContain(name)
+      expect(TICKER_EFFECT_NAMES).not.toContain(name)
+    }
   })
 
-  it('Standard-Konfiguration und Preset „Vintage“', () => {
-    expect(createAudioReactiveConfig().effects.vintageFilm).toEqual({
-      enabled: false,
-      intensity: 70,
-      source: null,
-    })
+  it('Standard-Konfiguration und Preset „Vintage“ schalten alle sieben', () => {
+    const fresh = createAudioReactiveConfig()
+    for (const name of FILM_EFFECT_NAMES) {
+      expect(fresh.effects[name]).toEqual({ enabled: false, intensity: 70, source: null })
+    }
     expect(AUDIO_REACTIVE_PRESET_LIST.map((p) => p.id)).toContain('vintage')
     const ar = createAudioReactiveConfig()
     ar.effects.scale!.enabled = true
     expect(applyAudioReactivePreset(ar, 'vintage')).toBe(true)
-    expect(ar.effects.vintageFilm).toMatchObject({ enabled: true, intensity: 75 })
+    for (const name of FILM_EFFECT_NAMES) {
+      expect(ar.effects[name]).toMatchObject({ enabled: true, intensity: 75 })
+    }
     expect(ar.effects.scale!.enabled).toBe(false)
     expect(AUDIO_REACTIVE_PRESETS.vintage!.source).toBe('volume')
   })
 
   it('hat Namen in DE und EN', () => {
-    expect(de.foto.effectNames.vintageFilm).toBe('Analogfilm (Vintage)')
-    expect(en.foto.effectNames.vintageFilm).toBe('Vintage Film (Analog)')
+    for (const name of FILM_EFFECT_NAMES) {
+      expect(de.foto.effectNames[name]).toBeTruthy()
+      expect(en.foto.effectNames[name]).toBeTruthy()
+    }
+    expect(de.foto.filmEffects).toBe('Analogfilm (Vintage)')
+    expect(en.foto.filmEffects).toBe('Vintage Film (Analog)')
+  })
+})
+
+describe('Analogfilm – Übernahme des früheren Sammel-Effekts', () => {
+  it('aktiver Sammel-Effekt schaltet alle Einzel-Effekte mit Intensität und Quelle', () => {
+    const effects: Record<string, { enabled: boolean; intensity: number; source: string | null }> =
+      { vintageFilm: { enabled: true, intensity: 55, source: 'midOnset' } }
+    expect(migrateVintageFilm(effects)).toBe(true)
+    expect(effects.vintageFilm).toBeUndefined()
+    for (const name of FILM_EFFECT_NAMES) {
+      expect(effects[name]).toEqual({ enabled: true, intensity: 55, source: 'midOnset' })
+    }
+  })
+
+  it('ausgeschalteter Sammel-Effekt wird nur entfernt', () => {
+    const effects: Record<string, unknown> = {
+      vintageFilm: { enabled: false, intensity: 70, source: null },
+    }
+    expect(migrateVintageFilm(effects)).toBe(true)
+    expect(effects).toEqual({})
+  })
+
+  it('ohne Sammel-Effekt passiert nichts; ungültige Eingaben sind sicher', () => {
+    const effects = { filmGrain: { enabled: true, intensity: 20, source: null } }
+    expect(migrateVintageFilm(effects)).toBe(false)
+    expect(effects.filmGrain.intensity).toBe(20)
+    expect(migrateVintageFilm(null)).toBe(false)
+    expect(migrateVintageFilm('x')).toBe(false)
+  })
+
+  it('bereits aktive Einzel-Effekte behalten ihre Werte', () => {
+    const effects: Record<string, { enabled: boolean; intensity: number; source: string | null }> =
+      {
+        vintageFilm: { enabled: true, intensity: 55, source: null },
+        filmGrain: { enabled: true, intensity: 20, source: 'treble' },
+      }
+    migrateVintageFilm(effects)
+    expect(effects.filmGrain).toEqual({ enabled: true, intensity: 20, source: 'treble' })
+    expect(effects.filmDust).toMatchObject({ enabled: true, intensity: 55 })
+  })
+
+  it('ensureAudioReactiveConfig und die Engine migrieren gespeicherte Einstellungen', () => {
+    const saved = {
+      enabled: true,
+      effects: { vintageFilm: { enabled: true, intensity: 60, source: null } },
+    }
+    const ar = ensureAudioReactiveConfig(saved)
+    expect(ar.effects.vintageFilm).toBeUndefined()
+    expect(ar.effects.filmScratches).toMatchObject({ enabled: true, intensity: 60 })
+
+    const raw = {
+      enabled: true,
+      source: 'bass',
+      effects: { vintageFilm: { enabled: true, intensity: 60, source: null } },
+    }
+    const values = computeAudioReactiveValues(raw, raw, stub({ bass: 200, mid: 0, treble: 0 }))
+    expect(Object.keys(values!.effects).sort()).toEqual([...FILM_EFFECT_NAMES].sort())
   })
 })
 
@@ -238,10 +343,13 @@ describe('vintageFilm – Overlay', () => {
   })
 
   it('wird bei Hintergrund/Kachel/Video über drawAudioReactiveOverlays gezeichnet', () => {
-    const { ctx, calls } = mockCtx()
+    const { ctx, raw, calls } = mockCtx()
     drawAudioReactiveOverlays(
       ctx,
-      { hasEffects: true, effects: { vintageFilm: calculateVintageFilm(0.5, 3000, 0) } },
+      {
+        hasEffects: true,
+        effects: { filmDust: calculateFilmEffect('filmDust', 0.5, 3000, 0) },
+      },
       0,
       0,
       200,
@@ -249,6 +357,16 @@ describe('vintageFilm – Overlay', () => {
     )
     expect(calls).toContain('clip')
     expect(calls).toContain('arc')
+    expect(raw.lineTo).not.toHaveBeenCalled() // Kratzer sind aus
+  })
+
+  it('nur Filter-/Bewegungs-Effekte zeichnen kein Overlay', () => {
+    const { ctx, calls } = mockCtx()
+    drawVintageFilm(ctx, rect, {
+      ...calculateFilmEffect('filmFade', 1, 0, 0),
+      ...calculateFilmEffect('filmWeave', 1, 0, 0),
+    })
+    expect(calls).toEqual([])
   })
 
   it('wirft nicht, wenn der Kontext fehlschlägt', () => {

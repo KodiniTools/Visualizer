@@ -259,6 +259,53 @@ describe('Audio-Reaktiv – Effekte', () => {
   })
 })
 
+describe('Audio-Reaktiv – Analogfilm (Vintage)', () => {
+  const FILM = [
+    'filmFade',
+    'filmGrain',
+    'filmScratches',
+    'filmDust',
+    'filmFlicker',
+    'filmVignette',
+    'filmWeave',
+  ] as const
+
+  it('eigene Gruppe mit sieben einzeln schaltbaren Effekten samt Quelle und Intensität', async () => {
+    mountPanel()
+    await enableMaster()
+    expect(text()).toContain(de.foto.filmEffects)
+    for (const id of FILM) {
+      expect(effectRow(id), id).toBeTruthy()
+      expect(rowText(effectRow(id)!)).toContain(de.foto.effectNames[id])
+      expect(isOn(effectSwitch(id))).toBe(false)
+    }
+
+    await flipEl(effectSwitch('filmScratches'))
+    expect(lastEmit('effect-toggle')).toEqual(['filmScratches', true])
+    const select = effectRow('filmScratches')!.querySelector('select')!
+    await choose(select, 'trebleOnset')
+    expect(lastEmit('effect-source-change')).toEqual(['filmScratches', 'trebleOnset'])
+    // die anderen bleiben aus
+    expect(isOn(effectSwitch('filmDust'))).toBe(false)
+    expect(effectRow('filmDust')!.querySelector('select')).toBeNull()
+  })
+
+  it('übernimmt eine gespeicherte Einstellung des früheren Sammel-Effekts', async () => {
+    mountPanel()
+    const saved = {
+      enabled: true,
+      effects: { vintageFilm: { enabled: true, intensity: 55, source: 'midOnset' } },
+    }
+    wrapper!.vm.loadSettings(saved)
+    await tick()
+    for (const id of FILM) {
+      expect(isOn(effectSwitch(id)), id).toBe(true)
+      expect(effectRow(id)!.querySelector('select')!.value).toBe('midOnset')
+    }
+    expect(root().querySelector('[data-effect-id="vintageFilm"]')).toBeNull()
+  })
+})
+
 describe('Audio-Reaktiv – loadSettings', () => {
   const config = {
     enabled: true,

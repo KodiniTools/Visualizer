@@ -174,6 +174,17 @@ function drawFlash(ctx: CanvasRenderingContext2D, b: Rect, v: EffectValues) {
   ctx.restore()
 }
 
+/** Liegt mindestens ein gezeichneter Anteil vor (Filter/Wackeln zählen nicht)? */
+function hasOverlay(v: EffectValues): boolean {
+  return (
+    (v.vintageGrain ?? 0) > 0.01 ||
+    (v.vintageScratches ?? 0) >= 1 ||
+    (v.vintageDust ?? 0) >= 1 ||
+    (v.vintageVignette ?? 0) > 0.01 ||
+    (v.vintageFlash ?? 0) > 0.01
+  )
+}
+
 /**
  * Zeichnet den Analogfilm-Look über das Rechteck `b`.
  * Ohne gültige Werte passiert nichts. Fehler werden geloggt, nicht geworfen.
@@ -183,7 +194,7 @@ export function drawVintageFilm(
   b: Rect,
   values: EffectValues | null | undefined,
 ): void {
-  if (!values || typeof values.vintageAmount !== 'number') return
+  if (!values || !hasOverlay(values)) return
   if (!(b.width > 0) || !(b.height > 0)) return
   const rand = seededRandom((values.vintageSeed ?? 0) * 7919 + 13)
   ctx.save()

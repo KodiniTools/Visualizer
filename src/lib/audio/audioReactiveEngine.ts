@@ -10,6 +10,7 @@
  */
 import { makeLevelResolver, type ReactiveLevelOptions } from './ReactiveLevel'
 import { calculateEffectValue, type EffectValues } from './AudioReactiveEffects'
+import { migrateVintageFilm } from './vintageFilm'
 import type { AudioLevelData } from './AudioLevelCalculator'
 
 /** Effekt-Konfiguration, wie die Engine sie liest */
@@ -75,6 +76,7 @@ export function computeAudioReactiveValues<V = EffectValues>(
   if (!audioSettings || !audioSettings.enabled || !audioData) return null
   const effects = audioSettings.effects
   if (!effects) return null
+  migrateVintageFilm(effects)
 
   const globalSource = audioSettings.source || 'bass'
   const resolveLevel = makeLevelResolver(owner || audioSettings, {

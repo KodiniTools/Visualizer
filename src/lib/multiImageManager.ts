@@ -44,6 +44,7 @@ import {
 import { moveToBack, moveToFront } from './canvasObjects/zOrder'
 import { resolveImageName } from './canvasObjects/imageName'
 import { drawVintageFilm } from './canvasObjects/vintageFilmOverlay'
+import { mergeFilmValues, migrateVintageFilm } from './audio/vintageFilm'
 import { getSlideshowManager } from './slideshowManagerBridge'
 import { getAudioAnalysisData } from './audio/audioAnalysisData'
 import type { EngineAudioSettings } from './audio/audioReactiveEngine'
@@ -633,6 +634,7 @@ export class MultiImageManager {
 
     // ✨ NEUE STRUKTUR: Prüfe welche Effekte aktiviert sind
     const effects = audioSettings.effects
+    migrateVintageFilm(effects)
     if (!effects) {
       // Fallback für alte Struktur (einzelner Effekt)
       const baseLevel = resolveLevel(globalSource)
@@ -821,7 +823,7 @@ export class MultiImageManager {
     if (fx?.vignettePulse) {
       drawVignette(ctx, drawBounds, fx.vignettePulse.vignetteStrength || 0)
     }
-    if (fx?.vintageFilm) drawVintageFilm(ctx, drawBounds, fx.vintageFilm)
+    if (fx) drawVintageFilm(ctx, drawBounds, mergeFilmValues(fx))
 
     // ✅ FIX: ctx.restore() stellt alle Filter/Transformationen wieder her
     ctx.restore()

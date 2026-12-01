@@ -14,6 +14,7 @@ import {
   AUDIO_REACTIVE_PRESETS,
   AUDIO_REACTIVE_PRESET_LIST,
 } from '../../lib/audio/audioReactiveConfig'
+import { FILM_EFFECT_NAMES, migrateVintageFilm } from '../../lib/audio/vintageFilm'
 import { useI18n } from '../../lib/i18n'
 import AudioReactiveMaster from './audio-reactive/AudioReactiveMaster.vue'
 import AudioReactivePresets from './audio-reactive/AudioReactivePresets.vue'
@@ -188,8 +189,12 @@ const specialEffects = computed(() =>
     { id: 'strobe', name: t('foto.effectNames.strobe') },
     { id: 'chromatic', name: t('foto.effectNames.chromatic') },
     { id: 'vignettePulse', name: t('foto.effectNames.vignettePulse') },
-    { id: 'vintageFilm', name: t('foto.effectNames.vintageFilm') },
   ]),
+)
+
+// Analogfilm (Vintage): sieben Effekte, einzeln schaltbar, je eigene Quelle und Intensität
+const filmEffects = computed(() =>
+  filterAllowed(FILM_EFFECT_NAMES.map((id) => ({ id, name: t(`foto.effectNames.${id}`) }))),
 )
 
 const rhythmEffects = computed(() =>
@@ -277,6 +282,8 @@ function loadSettings(imageData: AudioReactiveSettingsSource | null | undefined)
   // Alle Effekte setzen – inkl. Rhythmus-Effekte und zusätzlicher Kategorien
   // (z. B. Gradient-Effekte des Hintergrunds)
   const effects = audioReactive.effects || {}
+  // früherer Sammel-Effekt „Analogfilm“ → Einzel-Effekte (vor der Anzeige)
+  migrateVintageFilm(effects)
   const allEffectIds = [
     ...EFFECT_NAMES,
     ...props.extraCategories.flatMap((cat) => (cat.effects || []).map((e) => e.id)),
@@ -310,6 +317,7 @@ const controls: AudioReactiveControls = {
   movementEffects,
   specialEffects,
   rhythmEffects,
+  filmEffects,
   extraCategories: toRef(props, 'extraCategories'),
   setEnabled,
   setMaster,

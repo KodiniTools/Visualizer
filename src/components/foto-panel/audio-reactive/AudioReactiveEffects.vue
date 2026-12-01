@@ -35,6 +35,12 @@
       :default-intensity="70"
     />
     <AudioReactiveEffectCategory
+      v-if="filmEffects?.length"
+      :title="t('foto.filmEffects')"
+      :effects="filmEffects"
+      :default-intensity="70"
+    />
+    <AudioReactiveEffectCategory
       v-for="cat in extraCategories"
       :key="cat.title"
       :title="cat.title"
@@ -52,7 +58,14 @@ import AudioReactiveEffectCategory from './AudioReactiveEffectCategory.vue'
 
 const { t } = useI18n()
 const arc = inject('audioReactiveControls') as AudioReactiveControls
-const { colorEffects, transformEffects, movementEffects, specialEffects, rhythmEffects } = arc
+const {
+  colorEffects,
+  transformEffects,
+  movementEffects,
+  specialEffects,
+  rhythmEffects,
+  filmEffects,
+} = arc
 const extraCategories = arc.extraCategories ?? []
 </script>
 

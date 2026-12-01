@@ -6,7 +6,7 @@
  */
 
 import { getAudioAnalysisData, type AudioAnalysisData } from './audioAnalysisData'
-import { calculateVintageFilm } from './vintageFilm'
+import { FILM_EFFECT_NAMES, calculateFilmEffect, isFilmEffect } from './vintageFilm'
 
 /** 2D-Versatz (z. B. Farbkanal-Verschiebung) */
 export interface Offset2D {
@@ -107,7 +107,6 @@ export const EFFECT_NAMES: string[] = [
   'strobe',
   'chromatic',
   'vignettePulse',
-  'vintageFilm',
   // Motion effects
   'shake',
   'bounce',
@@ -124,20 +123,23 @@ export const EFFECT_NAMES: string[] = [
   'beatFlip',
   'colorStrobe',
   'impulseShake',
+  // Analog film (vintage) effects
+  ...FILM_EFFECT_NAMES,
 ]
 
 /**
  * Effect category groupings
  */
 export const EFFECT_CATEGORIES: Record<
-  'filter' | 'transform' | 'visual' | 'motion' | 'rhythm',
+  'filter' | 'transform' | 'visual' | 'motion' | 'rhythm' | 'film',
   string[]
 > = {
   filter: ['hue', 'brightness', 'saturation', 'contrast', 'grayscale', 'sepia', 'invert', 'blur'],
   transform: ['scale', 'rotation', 'skew', 'perspective', 'freqSplit'],
-  visual: ['glow', 'border', 'strobe', 'chromatic', 'vignettePulse', 'vintageFilm'],
+  visual: ['glow', 'border', 'strobe', 'chromatic', 'vignettePulse'],
   motion: ['shake', 'bounce', 'swing', 'orbit', 'figure8', 'wave', 'spiral', 'float'],
   rhythm: ['beatPulse', 'zoomPunch', 'bpmPulse', 'beatFlip', 'colorStrobe', 'impulseShake'],
+  film: [...FILM_EFFECT_NAMES],
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -281,6 +283,14 @@ export function calculateEffectValue(
 ): EffectValues {
   const level = Math.max(0, Math.min(1, normalizedLevel))
 
+  // Analogfilm: Körnung, Kratzer, Staub, Flackern, Ausbleichen, Vignette,
+  // Bildwackeln – einzeln schaltbar. Der Pegel verstärkt den jeweiligen
+  // Effekt, der Beat gibt einen kurzen Stoß.
+  if (isFilmEffect(effectName)) {
+    const env = updateBeatPulseEnvelope(getAudioAnalysisData(), time)
+    return calculateFilmEffect(effectName, level, time, env)
+  }
+
   switch (effectName) {
     // ═══════════════════════════════════════════════════════════════
     // FILTER EFFECTS
@@ -415,13 +425,6 @@ export function calculateEffectValue(
       const env = updateBeatPulseEnvelope(beat, time)
       const strength = env * (0.4 + 0.6 * level)
       return { vignetteStrength: Math.max(0, Math.min(0.9, strength)) }
-    }
-
-    case 'vintageFilm': {
-      // Alter Analogfilm: Körnung, Kratzer, Staub, Flackern, Vignette.
-      // Pegel verstärkt alles, der Beat gibt einen kurzen Schmutz-/Licht-Stoß.
-      const env = updateBeatPulseEnvelope(getAudioAnalysisData(), time)
-      return { ...calculateVintageFilm(level, time, env) }
     }
 
     // ═══════════════════════════════════════════════════════════════

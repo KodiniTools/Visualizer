@@ -53,6 +53,8 @@ export interface AudioReactiveControls {
   movementEffects: ComputedRef<AudioReactiveEffectItem[]>
   specialEffects: ComputedRef<AudioReactiveEffectItem[]>
   rhythmEffects: ComputedRef<AudioReactiveEffectItem[]>
+  /** Analogfilm-Effekte (optional: ältere Verwender liefern sie nicht) */
+  filmEffects?: ComputedRef<AudioReactiveEffectItem[]>
   extraCategories: Ref<AudioReactiveExtraCategory[]>
   setEnabled: (enabled: boolean) => void
   setMaster: <K extends keyof AudioReactiveMasterState>(

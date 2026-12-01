@@ -2312,6 +2312,7 @@ export default {
     movementEffects: 'Bewegungs-Effekte',
     specialEffects: 'Spezial-Effekte',
     rhythmEffects: 'Rhythmus-Effekte',
+    filmEffects: 'Analogfilm (Vintage)',
     // Audio-reactive effect names
     effectNames: {
       hue: 'Farbton',
@@ -2343,7 +2344,13 @@ export default {
       bpmPulse: 'BPM-Puls',
       freqSplit: 'Frequenz-Split',
       vignettePulse: 'Vignette-Puls',
-      vintageFilm: 'Analogfilm (Vintage)',
+      filmFade: 'Ausgeblichene Farben',
+      filmGrain: 'Filmkorn',
+      filmScratches: 'Kratzer',
+      filmDust: 'Staub & Fussel',
+      filmFlicker: 'Flackern',
+      filmVignette: 'Dunkle Ränder',
+      filmWeave: 'Bildwackeln',
       beatFlip: 'Beat-Flip',
       colorStrobe: 'Farb-Strobe',
       impulseShake: 'Impuls-Shake',

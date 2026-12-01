@@ -22,6 +22,7 @@ import {
   ensureAudioReactiveConfig,
   type AudioReactiveConfig,
 } from '../audio/audioReactiveConfig'
+import { FILM_EFFECT_NAMES } from '../audio/vintageFilm'
 import type { AudioLevelData } from '../audio/AudioLevelCalculator'
 import {
   applyAudioFilters,
@@ -39,7 +40,7 @@ export const SHAPE_UNSUPPORTED_EFFECTS: readonly string[] = Object.freeze([
   'border',
   'chromatic',
   'vignettePulse',
-  'vintageFilm',
+  ...FILM_EFFECT_NAMES,
 ])
 
 /** Effekte, die Formen anbieten (Reihenfolge wie bei Bildern) */

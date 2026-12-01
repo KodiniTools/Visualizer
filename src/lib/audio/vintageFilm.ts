@@ -1,6 +1,7 @@
 /**
- * Audio-reaktiver „Analogfilm“-Effekt (Vintage / Archivmaterial): reine
- * Berechnung ohne DOM. Liefert die Parameter, die der Overlay-Zeichner
+ * Audio-reaktive „Analogfilm“-Effekte (Vintage / Archivmaterial): reine
+ * Berechnung ohne DOM. Der Look besteht aus sieben einzeln schaltbaren
+ * Effekten (FILM_EFFECT_NAMES), jeder mit eigener Audio-Quelle und Intensität. Liefert die Parameter, die der Overlay-Zeichner
  * (canvasObjects/vintageFilmOverlay) und die Filter-Builder lesen.
  *
  * Der Grund-Look (ausgeblichene Sepia-Farben, Vignette, Körnung, ein Kratzer)
@@ -103,18 +104,126 @@ export function calculateVintageFilm(
   }
 }
 
+/** Einzel-Effekte des Analogfilm-Looks (Reihenfolge = Anzeige im Panel) */
+export const FILM_EFFECT_NAMES = Object.freeze([
+  'filmFade',
+  'filmGrain',
+  'filmScratches',
+  'filmDust',
+  'filmFlicker',
+  'filmVignette',
+  'filmWeave',
+] as const)
+
+export type FilmEffectName = (typeof FILM_EFFECT_NAMES)[number]
+
+/** Früherer Sammel-Effekt (PR #951); wird beim Laden auf die Einzel-Effekte verteilt */
+export const LEGACY_VINTAGE_EFFECT = 'vintageFilm'
+
+export function isFilmEffect(name: string): name is FilmEffectName {
+  return (FILM_EFFECT_NAMES as readonly string[]).includes(name)
+}
+
 /**
- * CSS-Filter-Fragment des Effekts (ausgeblichene, warme Farben + Flackern).
- * @returns {string} mit führendem Leerzeichen, '' ohne Werte
+ * Berechnet die Werte EINES Einzel-Effekts. Jeder Effekt hat seinen eigenen
+ * Pegel (eigene Quelle/Intensität) und liefert nur seine Felder, damit die
+ * Effekte unabhängig schaltbar sind.
+ */
+export function calculateFilmEffect(
+  name: FilmEffectName,
+  level: number,
+  time: number,
+  beatEnv: number,
+): Partial<VintageFilmValues> {
+  const v = calculateVintageFilm(level, time, beatEnv)
+  switch (name) {
+    case 'filmFade':
+      return { vintageAmount: v.vintageAmount }
+    case 'filmGrain':
+      return { vintageGrain: v.vintageGrain, vintageSeed: v.vintageSeed }
+    case 'filmScratches':
+      return {
+        vintageScratches: v.vintageScratches,
+        vintageSeed: v.vintageSeed,
+        vintageScratchSeed: v.vintageScratchSeed,
+      }
+    case 'filmDust':
+      return { vintageDust: v.vintageDust, vintageSeed: v.vintageSeed }
+    case 'filmFlicker':
+      return {
+        vintageFlicker: v.vintageFlicker,
+        vintageFlash: v.vintageFlash,
+        vintageSeed: v.vintageSeed,
+      }
+    case 'filmVignette':
+      return { vintageVignette: v.vintageVignette }
+    case 'filmWeave':
+      return { vintageWeaveX: v.vintageWeaveX, vintageWeaveY: v.vintageWeaveY }
+  }
+}
+
+/**
+ * Führt die Werte aller aktiven Einzel-Effekte zu einem Objekt zusammen
+ * (für Filter und Overlay). null, wenn kein Analogfilm-Effekt aktiv ist.
+ */
+export function mergeFilmValues(
+  fx: Record<string, Partial<VintageFilmValues> | null | undefined> | null | undefined,
+): Partial<VintageFilmValues> | null {
+  if (!fx) return null
+  let merged: Partial<VintageFilmValues> | null = null
+  for (const name of FILM_EFFECT_NAMES) {
+    const values = fx[name]
+    if (values) merged = Object.assign(merged ?? {}, values)
+  }
+  return merged
+}
+
+/** Minimal-Form eines Effekt-Eintrags für die Migration */
+interface LooseEffect {
+  enabled?: unknown
+  intensity?: unknown
+  source?: unknown
+  [extra: string]: unknown
+}
+
+/**
+ * Verteilt den früheren Sammel-Effekt `vintageFilm` in-place auf die
+ * Einzel-Effekte (gleiche Intensität und Quelle) und entfernt ihn.
+ * Bereits vorhandene Einzel-Effekte bleiben unverändert, wenn sie aktiv sind.
+ * @returns {boolean} true, wenn migriert wurde
+ */
+export function migrateVintageFilm(effects: unknown): boolean {
+  if (!effects || typeof effects !== 'object') return false
+  const map = effects as Record<string, LooseEffect | undefined>
+  if (!Object.prototype.hasOwnProperty.call(map, LEGACY_VINTAGE_EFFECT)) return false
+  const legacy = map[LEGACY_VINTAGE_EFFECT]
+  delete map[LEGACY_VINTAGE_EFFECT]
+  if (!legacy || !legacy.enabled) return true
+  const intensity = typeof legacy.intensity === 'number' ? legacy.intensity : 70
+  const source = typeof legacy.source === 'string' && legacy.source ? legacy.source : null
+  for (const name of FILM_EFFECT_NAMES) {
+    if (map[name]?.enabled) continue
+    map[name] = { ...map[name], enabled: true, intensity, source }
+  }
+  return true
+}
+
+/**
+ * CSS-Filter-Fragment: ausgeblichene, warme Farben (filmFade) und
+ * Flacker-Helligkeit (filmFlicker), jeweils nur wenn der Wert vorliegt.
+ * @returns {string} mit führendem Leerzeichen je Fragment, '' ohne Werte
  */
 export function vintageFilterFragment(
   values: { vintageAmount?: number; vintageFlicker?: number } | null | undefined,
 ): string {
-  if (!values || typeof values.vintageAmount !== 'number') return ''
-  const a = clamp01(values.vintageAmount)
-  const sepia = Math.round(35 + 40 * a)
-  const saturate = Math.round(85 - 30 * a)
-  const contrast = Math.round(104 + 10 * a)
-  const brightness = Math.round(values.vintageFlicker ?? 100)
-  return ` sepia(${sepia}%) saturate(${saturate}%) contrast(${contrast}%) brightness(${brightness}%)`
+  if (!values) return ''
+  let filter = ''
+  if (typeof values.vintageAmount === 'number') {
+    const a = clamp01(values.vintageAmount)
+    filter += ` sepia(${Math.round(35 + 40 * a)}%) saturate(${Math.round(85 - 30 * a)}%) contrast(${Math.round(104 + 10 * a)}%)`
+  }
+  if (typeof values.vintageFlicker === 'number') {
+    filter += ` brightness(${Math.round(values.vintageFlicker)}%)`
+  }
+  return filter
 }

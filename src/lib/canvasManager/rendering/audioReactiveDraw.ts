@@ -7,7 +7,7 @@
  */
 import { getMotionOffset, type EffectValues } from '../../audio/AudioReactiveEffects'
 import { combinedScale, strongestGlow } from '../../audio/audioReactiveEngine'
-import { vintageFilterFragment } from '../../audio/vintageFilm'
+import { mergeFilmValues, vintageFilterFragment } from '../../audio/vintageFilm'
 import { drawVintageFilm } from '../../canvasObjects/vintageFilmOverlay'
 
 /** Ergebnis der Audio-Engine (null = keine Effekte) */
@@ -48,7 +48,7 @@ export function applyAudioReactiveFilters(
   if (effects.colorStrobe) {
     currentFilter += ` hue-rotate(${effects.colorStrobe.hueRotate}deg) saturate(${effects.colorStrobe.saturate}%)`
   }
-  if (effects.vintageFilm) currentFilter += vintageFilterFragment(effects.vintageFilm)
+  currentFilter += vintageFilterFragment(mergeFilmValues(effects))
 
   const glow = strongestGlow(effects)
   if (glow) {
@@ -182,7 +182,7 @@ export function drawAudioReactiveOverlays(
     }
   }
 
-  if (fx.vintageFilm) drawVintageFilm(ctx, { x, y, width: w, height: h }, fx.vintageFilm)
+  drawVintageFilm(ctx, { x, y, width: w, height: h }, mergeFilmValues(fx))
 }
 
 /**

@@ -9,6 +9,7 @@
  * @module audio/audioReactiveConfig
  */
 import { EFFECT_NAMES } from './AudioReactiveEffects'
+import { migrateVintageFilm } from './vintageFilm'
 
 /** Einstellung eines einzelnen Effekts (Texte haben zusätzliche Felder, z. B. minimum/ease) */
 export interface AudioReactiveEffectConfig {
@@ -83,7 +84,13 @@ export const DEFAULT_EFFECT_INTENSITIES: Readonly<Record<string, number>> = Obje
   beatFlip: 80,
   colorStrobe: 70,
   impulseShake: 70,
-  vintageFilm: 70,
+  filmFade: 70,
+  filmGrain: 70,
+  filmScratches: 70,
+  filmDust: 70,
+  filmFlicker: 70,
+  filmVignette: 70,
+  filmWeave: 70,
   // Nur Hintergrund (Gradient)
   gradientPulse: 80,
   gradientRotation: 80,
@@ -230,6 +237,8 @@ function fillMissing(ar: Loose, base: AudioReactiveConfig): void {
     if (ar[key] === undefined) ar[key] = value
   }
   if (!ar.effects || typeof ar.effects !== 'object') ar.effects = {}
+  // früherer Sammel-Effekt „Analogfilm“ → Einzel-Effekte
+  migrateVintageFilm(ar.effects)
   const effects = ar.effects as Record<string, Loose | undefined>
   for (const [name, fx] of Object.entries(base.effects)) {
     const existing = effects[name]
@@ -441,7 +450,15 @@ export const AUDIO_REACTIVE_PRESETS: Readonly<Record<string, AudioReactivePreset
     smoothing: 35,
   },
   vintage: {
-    effects: { vintageFilm: { enabled: true, intensity: 75 } },
+    effects: {
+      filmFade: { enabled: true, intensity: 75 },
+      filmGrain: { enabled: true, intensity: 75 },
+      filmScratches: { enabled: true, intensity: 75 },
+      filmDust: { enabled: true, intensity: 75 },
+      filmFlicker: { enabled: true, intensity: 75 },
+      filmVignette: { enabled: true, intensity: 75 },
+      filmWeave: { enabled: true, intensity: 75 },
+    },
     source: 'volume',
     easing: 'easeOut',
     beatBoost: 1.4,

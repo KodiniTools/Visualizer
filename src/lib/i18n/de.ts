@@ -1272,6 +1272,10 @@ export default {
       cancel: 'Abbrechen',
       completed: 'Offline-Export fertig',
       download: 'MP4 speichern',
+      previewTitle: 'Vorschau',
+      previewDescription: 'Prüfen Sie das Video, bevor Sie es speichern.',
+      previewOpen: 'Vorschau ansehen',
+      previewDiscard: 'Verwerfen',
       errorTitle: 'Offline-Export fehlgeschlagen',
       errorUnsupported:
         'Dein Browser kann Videos nicht selbst kodieren (WebCodecs). Bitte Chrome, Edge oder die Desktop-App verwenden.',

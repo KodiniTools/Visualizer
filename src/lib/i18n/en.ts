@@ -1269,6 +1269,10 @@ export default {
       cancel: 'Cancel',
       completed: 'Offline export ready',
       download: 'Save MP4',
+      previewTitle: 'Preview',
+      previewDescription: 'Check the video before you save it.',
+      previewOpen: 'Watch preview',
+      previewDiscard: 'Discard',
       errorTitle: 'Offline export failed',
       errorUnsupported:
         'Your browser cannot encode video itself (WebCodecs). Please use Chrome, Edge or the desktop app.',

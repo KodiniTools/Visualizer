@@ -7,6 +7,28 @@
 
     <template v-if="status === 'completed'">
       <p class="offline-done">{{ t('recorder.offline.completed') }}</p>
+      <UiButton
+        v-if="resultUrl"
+        class="offline-preview-open"
+        variant="ghost"
+        size="sm"
+        block
+        @click="previewOpen = true"
+      >
+        <template #icon>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polygon points="6 4 20 12 6 20 6 4" />
+          </svg>
+        </template>
+        {{ t('recorder.offline.previewOpen') }}
+      </UiButton>
       <RecorderDownloadActions
         variant="mp4"
         :label="t('recorder.offline.download')"
@@ -83,11 +105,36 @@
         </UiButton>
       </template>
     </UiDialog>
+
+    <!-- Vorschau des fertigen Videos: ansehen, dann speichern oder verwerfen -->
+    <UiDialog
+      :open="previewVisible"
+      size="lg"
+      :title="t('recorder.offline.previewTitle')"
+      :description="t('recorder.offline.previewDescription')"
+      @close="previewOpen = false"
+    >
+      <video
+        class="offline-preview__video"
+        :src="resultUrl ?? undefined"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+      <template #footer>
+        <UiButton class="offline-preview-discard" variant="ghost" @click="discardPreview">
+          {{ t('recorder.offline.previewDiscard') }}
+        </UiButton>
+        <UiButton class="offline-preview-save" variant="primary" @click="savePreview">
+          {{ t('recorder.offline.download') }}
+        </UiButton>
+      </template>
+    </UiDialog>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from '../../lib/i18n'
 import { UiButton, UiCallout, UiDialog } from '../ui'
 import RecorderDownloadActions from './RecorderDownloadActions.vue'
@@ -114,6 +161,8 @@ const props = withDefaults(
     totalSeconds?: number
     speed?: number
     errorCode?: OfflineExportErrorCode | null
+    /** Object-URL des fertigen Videos (für die Vorschau) */
+    resultUrl?: string | null
   }>(),
   {
     progress: 0,
@@ -123,6 +172,7 @@ const props = withDefaults(
     totalSeconds: 0,
     speed: 0,
     errorCode: null,
+    resultUrl: null,
   },
 )
 
@@ -134,6 +184,36 @@ const running = computed(
   () =>
     props.status === 'preparing' || props.status === 'rendering' || props.status === 'finalizing',
 )
+
+/**
+ * Vorschau öffnet sich, sobald ein Export fertig wird (Übergang zu 'completed'),
+ * nicht beim erneuten Einblenden des Panels. Schließen (X/Esc) behält das Ergebnis;
+ * „Vorschau ansehen“ öffnet sie wieder.
+ */
+const previewOpen = ref(false)
+const previewVisible = computed(
+  () => previewOpen.value && props.status === 'completed' && !!props.resultUrl,
+)
+
+watch(
+  () => props.status,
+  (status, previous) => {
+    if (status === 'completed' && previous !== 'completed') previewOpen.value = true
+    else if (status !== 'completed') previewOpen.value = false
+  },
+)
+
+/** Vorschau schließen (Video stoppt mit dem Dialog) und Speichern anstoßen. */
+function savePreview() {
+  previewOpen.value = false
+  emit('download')
+}
+
+/** Ergebnis verwerfen: Vorschau zu, Object-URL wird im Composable freigegeben. */
+function discardPreview() {
+  previewOpen.value = false
+  emit('dismiss')
+}
 
 const hint = computed(() => {
   if (!props.isSupported) return t('recorder.offline.errorUnsupported')
@@ -210,6 +290,14 @@ const speedLabel = computed(() =>
 
 .offline-error :deep(.ui-callout) {
   align-self: stretch;
+}
+
+.offline-preview__video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  border-radius: var(--ds-radius-sm);
 }
 
 .offline-progress {

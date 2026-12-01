@@ -148,6 +148,21 @@ export interface BackgroundRendererManager {
   _applyAudioReactiveFilters(ctx: Ctx, audioReactive: BackgroundAudioReactive): void
 }
 
+/** Aktuelle Transformation (null, wenn der Kontext sie nicht liefern kann). */
+function currentTransform(ctx: Ctx): DOMMatrix | null {
+  return typeof ctx.getTransform === 'function' ? ctx.getTransform() : null
+}
+
+/**
+ * Setzt die Transformation von vor Flip/Animation zurück, damit Overlays
+ * (Kontur, Vignette, Analogfilm) ungespiegelt auf der sichtbaren Fläche liegen.
+ */
+function restoreTransform(ctx: Ctx, base: DOMMatrix | null): void {
+  if (typeof ctx.setTransform !== 'function') return
+  if (base) ctx.setTransform(base)
+  else ctx.setTransform(1, 0, 0, 1, 0, 0)
+}
+
 /**
  * Ersetzt die laufende Slideshow gerade den Canvas- bzw. Workspace-Hintergrund?
  * (Dann wird das Hintergrundbild/-video weder gezeichnet noch per Klick gewählt.)
@@ -467,6 +482,7 @@ export class BackgroundRenderer {
       this._drawColorBackground(ctx, this.manager.backgroundColor || '#ffffff')
     }
     ctx.save()
+    const baseTransform = currentTransform(ctx)
 
     // Statische Filter vom FotoManager
     if (this.manager.fotoManager && background.type === 'background') {
@@ -530,6 +546,10 @@ export class BackgroundRenderer {
     if (this.manager.fotoManager && background.type === 'background') {
       this.manager.fotoManager.resetFilters(ctx)
     }
+
+    // Overlay-Effekte (Kontur, Vignette-Puls, Analogfilm) über die ganze Canvas
+    restoreTransform(ctx, baseTransform)
+    this._drawAudioReactiveOverlays(ctx, bgAudioReactive, 0, 0, ctx.canvas.width, ctx.canvas.height)
 
     ctx.restore()
   }
@@ -619,6 +639,7 @@ export class BackgroundRenderer {
     if (!workspaceBounds) return
 
     ctx.save()
+    const baseTransform = currentTransform(ctx)
 
     // Statische Filter
     if (this.manager.fotoManager) {
@@ -675,6 +696,17 @@ export class BackgroundRenderer {
     if (this.manager.fotoManager) {
       this.manager.fotoManager.resetFilters(ctx)
     }
+
+    // Overlay-Effekte (Kontur, Vignette-Puls, Analogfilm) innerhalb des Workspace-Clips
+    restoreTransform(ctx, baseTransform)
+    this._drawAudioReactiveOverlays(
+      ctx,
+      wsAudioReactive,
+      workspaceBounds.x,
+      workspaceBounds.y,
+      workspaceBounds.width,
+      workspaceBounds.height,
+    )
 
     ctx.restore()
   }

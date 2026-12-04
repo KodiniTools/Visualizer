@@ -233,14 +233,14 @@ h3::before {
 }
 
 .format-btn.active {
-  background-color: var(--ds-link);
-  color: #fff;
-  border-color: var(--ds-link);
+  background-color: var(--accent-primary);
+  color: var(--accent-text);
+  border-color: var(--accent-primary);
   font-weight: var(--ds-weight-semibold);
 }
 
 .format-btn.active:hover {
-  background-color: var(--ds-link);
+  background-color: var(--accent-primary);
 }
 
 /* Quality Slider */
@@ -341,13 +341,13 @@ h3::before {
 }
 
 .btn-screenshot {
-  background: var(--ds-link);
-  color: white;
-  border: 1px solid color-mix(in srgb, var(--ds-link) 30%, transparent);
+  background: var(--accent-primary);
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
 }
 
 .btn-screenshot:hover:not(:disabled) {
-  background: var(--ds-link);
+  background: var(--ds-accent-hover);
 }
 
 /* Preview Section */

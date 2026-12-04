@@ -29,19 +29,19 @@ body:has(#app-container)
     .conversion-overlay,
     .slideshow-panel
   ) {
-  --ds-surface-0: #071321;
-  --ds-surface-1: #0d1d32;
-  --ds-surface-2: #142943;
-  --ds-surface-3: #1b3553;
-  --ds-border: #294462;
-  --ds-border-strong: #3b5d80;
-  --ds-text: #edf5ff;
-  --ds-text-2: #b7c9df;
-  --ds-text-3: #93abc5;
-  --ds-accent: #e8a945;
-  --ds-accent-hover: #f3bf67;
-  --ds-on-accent: #08172a;
-  --ds-link: #5ec7f7;
+  --ds-surface-0: #0a1324;
+  --ds-surface-1: #111d33;
+  --ds-surface-2: #182741;
+  --ds-surface-3: #1f3050;
+  --ds-border: #223553;
+  --ds-border-strong: #2f4668;
+  --ds-text: #f2eee2;
+  --ds-text-2: #a7b3c4;
+  --ds-text-3: #909db1;
+  --ds-accent: #d4a257;
+  --ds-accent-hover: #e0b06a;
+  --ds-on-accent: #0a1324;
+  --ds-link: #48a0d8;
   --primary-bg: var(--ds-surface-0);
   --secondary-bg: var(--ds-surface-2);
   --card-bg: var(--ds-surface-1);
@@ -68,19 +68,19 @@ body:has(#app-container)
     .conversion-overlay,
     .slideshow-panel
   ) {
-  --ds-surface-0: #f3f7fd;
+  --ds-surface-0: #f6f5f1;
   --ds-surface-1: #ffffff;
-  --ds-surface-2: #eaf2fc;
-  --ds-surface-3: #dceafb;
-  --ds-border: #c5d7ec;
-  --ds-border-strong: #9fbad9;
-  --ds-text: #142b47;
-  --ds-text-2: #385675;
-  --ds-text-3: #526d8b;
-  --ds-accent: #075cba;
-  --ds-accent-hover: #064d9c;
+  --ds-surface-2: #f0eee8;
+  --ds-surface-3: #e8e5dd;
+  --ds-border: #e2dfd7;
+  --ds-border-strong: #cbc6ba;
+  --ds-text: #14213a;
+  --ds-text-2: #3f4a60;
+  --ds-text-3: #535e76;
+  --ds-accent: #8f6320;
+  --ds-accent-hover: #7d561c;
   --ds-on-accent: #ffffff;
-  --ds-link: #075cba;
+  --ds-link: #0058a0;
 }
 
 /* Fokus-Ring und weiche Akzentfläche: auf der Route und in ihren Overlays. */
@@ -97,7 +97,7 @@ body:has(#app-container)
     .slideshow-panel
   ) {
   --ds-focus-ring: 0 0 0 2px var(--ds-surface-0), 0 0 0 4px var(--ds-link);
-  --ds-accent-soft: rgba(232, 169, 69, 0.14);
+  --ds-accent-soft: rgba(212, 162, 87, 0.14);
 }
 
 :root[data-theme='light'] #app-container,
@@ -113,5 +113,5 @@ body:has(#app-container)
     .conversion-overlay,
     .slideshow-panel
   ) {
-  --ds-accent-soft: rgba(7, 92, 186, 0.12);
+  --ds-accent-soft: rgba(143, 99, 32, 0.12);
 }

@@ -122,13 +122,14 @@
   #app-container .mobile-panel-btn {
     border-radius: 10px;
   }
+  /* Aktiver Reiter in Gold wie die aktive Seite im MP3 Konverter */
   #app-container .mobile-panel-btn.active {
     color: var(--ds-text);
-    border-color: var(--ds-link);
-    background: color-mix(in srgb, var(--ds-link) 12%, var(--ds-surface-1));
+    border-color: var(--ds-accent);
+    background: color-mix(in srgb, var(--ds-accent) 12%, var(--ds-surface-1));
   }
   #app-container .mobile-active-bar {
-    background: var(--ds-link);
+    background: var(--ds-accent);
   }
   .layout-grid .right-panel .upload-area {
     min-height: 130px;

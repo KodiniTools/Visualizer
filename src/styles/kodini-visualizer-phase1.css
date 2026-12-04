@@ -1,20 +1,22 @@
 /* KodiniTools Visualizer – Phase 1: ausschließlich die Visualizer-Route.
+   Farbschema seit 2026-12 wie der MP3 Konverter (Creme/Navy, Gold, Logo-Blau);
+   die Werte müssen mit kodini-visualizer-overlays.css übereinstimmen.
    Keine globalen :root-Tokens; Landingpage und andere Tools bleiben unberührt.
    Import in VisualizerApp.vue NACH visualizer-app.css. */
 #app-container {
-  --ds-surface-0: #071321;
-  --ds-surface-1: #0d1d32;
-  --ds-surface-2: #142943;
-  --ds-surface-3: #1b3553;
-  --ds-border: #294462;
-  --ds-border-strong: #3b5d80;
-  --ds-text: #edf5ff;
-  --ds-text-2: #b7c9df;
-  --ds-text-3: #93abc5;
-  --ds-accent: #e8a945;
-  --ds-accent-hover: #f3bf67;
-  --ds-on-accent: #08172a;
-  --ds-link: #5ec7f7;
+  --ds-surface-0: #0a1324;
+  --ds-surface-1: #111d33;
+  --ds-surface-2: #182741;
+  --ds-surface-3: #1f3050;
+  --ds-border: #223553;
+  --ds-border-strong: #2f4668;
+  --ds-text: #f2eee2;
+  --ds-text-2: #a7b3c4;
+  --ds-text-3: #909db1;
+  --ds-accent: #d4a257;
+  --ds-accent-hover: #e0b06a;
+  --ds-on-accent: #0a1324;
+  --ds-link: #48a0d8;
   --primary-bg: var(--ds-surface-0);
   --secondary-bg: var(--ds-surface-2);
   --card-bg: var(--ds-surface-1);
@@ -28,28 +30,30 @@
   --border-color: var(--ds-border);
   --progress-bg: var(--ds-border-strong);
   background:
-    radial-gradient(ellipse 70% 40% at 75% 0%, rgba(18, 109, 193, 0.14), transparent 75%),
+    radial-gradient(ellipse 72% 38% at 82% 4%, rgba(37, 105, 157, 0.13), transparent 75%),
+    radial-gradient(ellipse 58% 38% at 5% 42%, rgba(27, 91, 130, 0.07), transparent 76%),
     var(--ds-surface-0);
   color: var(--ds-text);
 }
 /* Das Theme wird durch html[data-theme] gesetzt (src/lib/theme). */
 :root[data-theme='light'] #app-container,
 body.light-theme #app-container {
-  --ds-surface-0: #f3f7fd;
+  --ds-surface-0: #f6f5f1;
   --ds-surface-1: #ffffff;
-  --ds-surface-2: #eaf2fc;
-  --ds-surface-3: #dceafb;
-  --ds-border: #c5d7ec;
-  --ds-border-strong: #9fbad9;
-  --ds-text: #142b47;
-  --ds-text-2: #385675;
-  --ds-text-3: #526d8b;
-  --ds-accent: #075cba;
-  --ds-accent-hover: #064d9c;
+  --ds-surface-2: #f0eee8;
+  --ds-surface-3: #e8e5dd;
+  --ds-border: #e2dfd7;
+  --ds-border-strong: #cbc6ba;
+  --ds-text: #14213a;
+  --ds-text-2: #3f4a60;
+  --ds-text-3: #535e76;
+  --ds-accent: #8f6320;
+  --ds-accent-hover: #7d561c;
   --ds-on-accent: #ffffff;
-  --ds-link: #075cba;
+  --ds-link: #0058a0;
   background:
-    radial-gradient(ellipse 70% 40% at 75% 0%, rgba(41, 135, 215, 0.09), transparent 75%),
+    radial-gradient(ellipse 72% 38% at 82% 4%, rgba(54, 135, 183, 0.075), transparent 75%),
+    radial-gradient(ellipse 58% 38% at 5% 42%, rgba(75, 137, 169, 0.045), transparent 76%),
     var(--ds-surface-0);
 }
 #app-container .layout-grid {
@@ -57,12 +61,9 @@ body.light-theme #app-container {
 }
 #app-container .left-toolbar,
 #app-container .right-panel {
-  background:
-    linear-gradient(150deg, rgba(71, 149, 217, 0.06), transparent 48%), var(--ds-surface-1);
+  background: var(--ds-surface-1);
   border-color: var(--ds-border);
-  box-shadow:
-    inset 0 1px 0 rgba(130, 195, 244, 0.06),
-    0 6px 22px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
 }
 #app-container .center-column {
   background: transparent;

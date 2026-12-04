@@ -1,5 +1,7 @@
 <template>
   <div id="app-container">
+    <!-- Seitentitel für Suchmaschinen und Screenreader; steht auch im statischen HTML -->
+    <h1 class="visually-hidden">{{ appH1 }}</h1>
     <AppHeader />
 
     <MobilePanelBar v-model="mobilePanel" :t="t" />
@@ -97,6 +99,7 @@ export default { name: 'VisualizerApp' }
 <script setup lang="ts">
 import {
   ref,
+  computed,
   onMounted,
   onUnmounted,
   onActivated,
@@ -107,6 +110,7 @@ import {
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from './lib/i18n'
+import { appSeo } from './router/routeSeo'
 import { usePlayerStore } from './stores/playerStore'
 import { useRecorderStore } from './stores/recorderStore'
 import { useTextStore } from './stores/textStore'
@@ -188,7 +192,8 @@ import './styles/kodini-visualizer-overlays.css'
 
 type ShortcutsDeps = Parameters<typeof setupKeyboardShortcuts>[0]
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const appH1 = computed(() => (locale.value === 'en' ? appSeo.en?.h1 : appSeo.h1))
 const playerStore = usePlayerStore()
 const recorderStore = useRecorderStore()
 const textStore = useTextStore()
@@ -557,6 +562,17 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .left-toolbar,
 .right-panel {
   background-color: var(--card-bg);

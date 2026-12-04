@@ -49,6 +49,18 @@ export function staticLocaleFileName(canonical: string, baseUrl: string, locale:
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+/** Statische H1 im App-Container; Vue ersetzt sie beim Mount (genau eine H1 bleibt). */
+const APP_CONTAINER = /(<div id="app">)(?:<h1>[^<]*<\/h1>)?(<\/div>)/
+
+export function setAppH1(html: string, h1: string): string {
+  return replaceRequired(
+    html,
+    APP_CONTAINER,
+    `<div id="app"><h1>${escapeHtml(h1)}</h1></div>`,
+    '<div id="app">',
+  )
+}
+
 const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** Ersetzt genau ein Vorkommen; fehlt das Muster, bricht der Build ab. */
@@ -103,6 +115,7 @@ export function renderStaticLocaleHtml(
     throw new Error(`Seite ohne Canonical oder ohne ${locale}-Titel/-Description`)
   }
   const { title, description } = localized
+  const h1 = locale === 'de' ? meta.h1 : meta.en?.h1
   const robots = meta.robots ?? 'index, follow'
   const { canonical, alternates } = localeUrls(meta.canonical, locale)
 
@@ -143,6 +156,8 @@ export function renderStaticLocaleHtml(
   if (!robotsTag) throw new Error('index.html: <meta name="robots"> nicht gefunden')
   const insertAt = robotsTag.index + robotsTag[0].length
   out = `${out.slice(0, insertAt)}\n    ${links.join('\n    ')}${out.slice(insertAt)}`
+
+  if (h1) out = setAppH1(out, h1)
 
   // FAQ-JSON-LD nur auf der Seite, die die FAQ zeigt (wie setFaqMarkup).
   if (!meta.faq) out = removeFaqScript(out)

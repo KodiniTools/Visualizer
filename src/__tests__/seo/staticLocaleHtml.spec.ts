@@ -4,6 +4,8 @@ import { resolve } from 'node:path'
 import { renderStaticLocaleHtml, staticLocaleFileName } from '../../lib/staticLocaleHtml'
 import { SITE_BASE, appSeo, blogSeo, landingSeo } from '../../router/routeSeo'
 import type { RouteHeadMeta } from '../../router/seoHead'
+import de from '../../lib/i18n/de'
+import en from '../../lib/i18n/en'
 
 // Echte Vorlage: Die Variante muss mit der aktuellen index.html funktionieren.
 const template = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8')
@@ -74,7 +76,7 @@ describe('renderStaticLocaleHtml (en)', () => {
   it('lässt Skripte, SSI-Includes und Mount-Punkt unverändert', () => {
     const out = renderStaticLocaleHtml(template, appSeo, 'en')
     expect(out).toContain('<!--#include virtual="/partials/nav.html" -->')
-    expect(out).toContain('<div id="app"></div>')
+    expect(out).toContain(`<div id="app"><h1>${appSeo.en!.h1}</h1></div>`)
     expect(out).toContain('src="/src/main.ts"')
     expect(out).not.toMatch(/googletagmanager|GTM-/)
   })
@@ -126,5 +128,45 @@ describe('renderStaticLocaleHtml (de, Unterseite /blog)', () => {
     expect(doc.querySelector('link[rel="alternate"][hreflang="en"]')?.getAttribute('href')).toBe(
       `${SITE_BASE}/blog?lang=en`,
     )
+  })
+})
+
+describe('H1 im Roh-HTML und Titellänge', () => {
+  const h1s = (html: string) => [...html.matchAll(/<h1>([^<]*)<\/h1>/g)].map((m) => m[1])
+  const escape = (v: string) => v.replace(/&/g, '&amp;')
+
+  it('index.html trägt die deutsche Start-H1 aus den Übersetzungen', () => {
+    expect(h1s(template)).toEqual([landingSeo.h1])
+    expect(landingSeo.h1).toBe(de.hero.badge)
+    expect(landingSeo.en!.h1).toBe(en.hero.badge)
+  })
+
+  it('Blog-H1 entspricht den Übersetzungen', () => {
+    expect(blogSeo.h1).toBe(de.blog.hero.title)
+    expect(blogSeo.en!.h1).toBe(en.blog.hero.title)
+  })
+
+  it.each([
+    ['/', landingSeo],
+    ['/app', appSeo],
+    ['/blog', blogSeo],
+  ] as [string, RouteHeadMeta][])('%s: genau eine H1 je Sprachvariante', (_p, meta) => {
+    expect(h1s(renderStaticLocaleHtml(template, meta, 'en'))).toEqual([escape(meta.en!.h1!)])
+    if (meta.en && meta === blogSeo) {
+      expect(h1s(renderStaticLocaleHtml(template, meta, 'de'))).toEqual([escape(meta.h1!)])
+    }
+  })
+
+  it('alle Titel halten höchstens 65 Zeichen (escaped)', () => {
+    for (const meta of [landingSeo, blogSeo, appSeo]) {
+      for (const title of [meta.title!, meta.en!.title!]) {
+        expect(title.replace(/&/g, '&amp;').length, title).toBeLessThanOrEqual(65)
+      }
+    }
+  })
+
+  it('Container mit fremdem Inhalt bricht ab', () => {
+    const broken = template.replace('<div id="app">', '<div id="app"><p>x</p>')
+    expect(() => renderStaticLocaleHtml(broken, appSeo, 'en')).toThrow(/app/)
   })
 })

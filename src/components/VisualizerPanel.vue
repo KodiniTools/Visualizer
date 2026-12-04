@@ -217,7 +217,7 @@ h4 {
 
 .favorites-count {
   font-size: var(--ds-text-xs);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background-color: var(--ds-accent-soft);
   padding: 1px 5px;
   border-radius: var(--ds-radius-md);

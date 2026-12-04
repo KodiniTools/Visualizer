@@ -257,14 +257,14 @@ h4 {
 }
 
 .preset-btn.active {
-  background-color: var(--ds-link);
-  color: #fff;
-  border-color: var(--ds-link);
+  background-color: var(--accent-primary);
+  color: var(--accent-text);
+  border-color: var(--accent-primary);
   font-weight: var(--ds-weight-semibold);
 }
 
 .preset-btn.active:hover {
-  background-color: var(--ds-link);
+  background-color: var(--accent-primary);
 }
 
 /* Responsive Anpassung für kleine Bildschirme */

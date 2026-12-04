@@ -147,7 +147,13 @@
           rel="noopener noreferrer"
         >
           <div class="blog-card-media">
-            <img :src="article.image" alt="" width="640" height="360" loading="lazy" />
+            <img
+              :src="article.image"
+              :alt="article.title"
+              width="640"
+              height="360"
+              loading="lazy"
+            />
           </div>
           <div class="blog-card-body">
             <div class="blog-card-header">

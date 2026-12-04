@@ -14,11 +14,13 @@ let faqScript: HTMLElement | null = null
 export type RouteHeadMeta = {
   title?: string
   description?: string
+  /** Sichtbare H1 der Seite (deutsch); steht schon im statischen HTML */
+  h1?: string
   canonical?: string
   robots?: string
   faq?: boolean
   /** englische Texte (überschreiben title/description bei locale 'en') */
-  en?: { title?: string; description?: string }
+  en?: { title?: string; description?: string; h1?: string }
 }
 
 /**

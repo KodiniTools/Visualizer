@@ -6,6 +6,8 @@ import ScreenshotPanel from '../../components/ScreenshotPanel.vue'
 import { registerCanvasScreenshot } from '../../lib/canvasScreenshotBridge'
 import { useToastStore } from '../../stores/toastStore'
 import { stub } from '../helpers/canvasStubs'
+import { useImageGallery } from '../../composables/useImageGallery'
+import { createImageGalleryPart } from '../../lib/project/galleryParts'
 
 /** Image-Stub: lädt sofort und meldet feste Maße. */
 class FakeImage {
@@ -254,5 +256,112 @@ describe('ScreenshotPanel – Aufräumen und Fehlerfälle', () => {
     expect(removeSpy).toHaveBeenCalledWith('keydown', expect.any(Function))
     wrapper.unmount()
     document.body.innerHTML = ''
+  })
+})
+
+describe('ScreenshotPanel – In Galerie übernehmen', () => {
+  const gallery = useImageGallery()
+  let mounted: VueWrapper | null = null
+  beforeEach(() => {
+    gallery.clearAllImages()
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+  })
+  afterEach(() => {
+    mounted?.unmount()
+    mounted = null
+    gallery.clearAllImages()
+  })
+
+  /** Klick + Warten, bis FileReader und Bild-Laden fertig sind (Knopf wieder frei oder erledigt). */
+  async function addAndSettle(wrapper: VueWrapper) {
+    await wrapper.find('.btn-add-gallery').trigger('click')
+    await vi.waitFor(() => {
+      expect(wrapper.find('.btn-add-gallery').text()).not.toBe('Verarbeite...')
+    })
+    await flushPromises()
+  }
+
+  async function captureBlob(type = 'image/png') {
+    const blob = new Blob(['shot-bytes'], { type })
+    unregister = registerCanvasScreenshot(stub(vi.fn(async () => blob)))
+    const wrapper = mount(ScreenshotPanel)
+    mounted = wrapper
+    await wrapper.find('.btn-screenshot').trigger('click')
+    await flushPromises()
+    return wrapper
+  }
+
+  it('Knopf erscheint erst mit der Vorschau', async () => {
+    const wrapper = mount(ScreenshotPanel)
+    expect(wrapper.find('.btn-add-gallery').exists()).toBe(false)
+  })
+
+  it('legt den Screenshot als Data-URL mit Dateinamen in die Bildgalerie', async () => {
+    const wrapper = await captureBlob()
+    const fileName = wrapper.find('.btn-download').attributes('download')
+
+    await addAndSettle(wrapper)
+
+    expect(gallery.imageGallery.value).toHaveLength(1)
+    const entry = gallery.imageGallery.value[0]!
+    expect(entry.fileName).toBe(fileName)
+    expect(entry.img.src).toMatch(/^data:image\/png;base64,/)
+    expect(entry.dimensions).toBe('320×180')
+    // erstes Galeriebild wird wie beim Upload ausgewählt
+    expect(gallery.selectedImageIndex.value).toBe(0)
+    expect(toast.success).toHaveBeenCalledTimes(2)
+    const btn = wrapper.find('.btn-add-gallery')
+    expect(btn.attributes('disabled')).toBeDefined()
+  })
+
+  it('Projektarchiv nimmt den übernommenen Screenshot mit (Galerie-Teil)', async () => {
+    const wrapper = await captureBlob('image/jpeg')
+    await addAndSettle(wrapper)
+    const snapshot = createImageGalleryPart(gallery).capture()
+    expect(snapshot.images).toHaveLength(1)
+    expect(snapshot.images[0]!.src).toMatch(/^data:image\/jpeg;base64,/)
+    expect(snapshot.images[0]!.fileName).toMatch(/^screenshot_320x180_.*\.png$/)
+  })
+
+  it('Doppelklick fügt denselben Screenshot nur einmal hinzu', async () => {
+    const wrapper = await captureBlob()
+    const btn = wrapper.find('.btn-add-gallery')
+    await btn.trigger('click')
+    await btn.trigger('click')
+    await addAndSettle(wrapper)
+    expect(gallery.imageGallery.value).toHaveLength(1)
+  })
+
+  it('ein neuer Screenshot kann wieder übernommen werden', async () => {
+    const wrapper = await captureBlob()
+    await addAndSettle(wrapper)
+    await wrapper.find('.btn-screenshot').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.btn-add-gallery').attributes('disabled')).toBeUndefined()
+    await addAndSettle(wrapper)
+    expect(gallery.imageGallery.value).toHaveLength(2)
+  })
+
+  it('Galeriebild bleibt gültig, wenn die Vorschau geschlossen wird', async () => {
+    const wrapper = await captureBlob()
+    await addAndSettle(wrapper)
+    await wrapper.find('.btn-close-preview').trigger('click')
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:shot')
+    expect(gallery.imageGallery.value[0]!.img.src).toMatch(/^data:/)
+  })
+
+  it('meldet einen Fehler, wenn das Bild nicht geladen werden kann', async () => {
+    const wrapper = await captureBlob()
+    class BrokenImage {
+      declare onerror?: () => void
+      set src(_v: string) {
+        queueMicrotask(() => this.onerror?.())
+      }
+    }
+    vi.stubGlobal('Image', BrokenImage)
+    await addAndSettle(wrapper)
+    expect(gallery.imageGallery.value).toHaveLength(0)
+    expect(toast.error).toHaveBeenCalledTimes(1)
+    expect(wrapper.find('.btn-add-gallery').attributes('disabled')).toBeUndefined()
   })
 })

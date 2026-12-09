@@ -104,6 +104,33 @@
         </svg>
         {{ t('screenshot.download') }}
       </a>
+      <button
+        class="btn btn-add-gallery"
+        :disabled="isProcessing || isAddingToGallery || addedToGallery"
+        @click="addToGallery"
+      >
+        <svg
+          v-if="addedToGallery"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+          <line x1="12" y1="8" x2="12" y2="16" />
+          <line x1="8" y1="12" x2="16" y2="12" />
+        </svg>
+        {{
+          addedToGallery
+            ? t('screenshot.addedToGalleryLabel')
+            : isAddingToGallery
+              ? t('screenshot.processing')
+              : t('screenshot.addToGallery')
+        }}
+      </button>
     </div>
 
     <!-- Fullscreen Preview Modal -->
@@ -139,8 +166,11 @@ const {
   fileDimensions,
   formatLabel,
   showFullscreenPreview,
+  isAddingToGallery,
+  addedToGallery,
   takeScreenshot,
   handleDownload,
+  addToGallery,
   clearPreview,
   openFullscreenPreview,
   closeFullscreenPreview,
@@ -428,6 +458,27 @@ h3::before {
 .btn-download svg {
   width: 16px;
   height: 16px;
+}
+
+/* In Galerie übernehmen */
+.btn-add-gallery {
+  background: var(--accent-primary);
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+}
+
+.btn-add-gallery:hover:not(:disabled) {
+  background: var(--ds-accent-hover);
+}
+
+.btn-add-gallery svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 /* Preview zoom hint */

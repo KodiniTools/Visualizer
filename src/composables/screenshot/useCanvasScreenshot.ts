@@ -1,9 +1,11 @@
 // Screenshot der Canvas über die Render-Schleife (lib/canvasScreenshotBridge.js):
-// Format/Qualität, Aufnahme, Vorschau-Metadaten und Freigabe der Blob-URL.
+// Format/Qualität, Aufnahme, Vorschau-Metadaten, Übernahme in die Bildgalerie
+// und Freigabe der Blob-URL.
 import { ref, computed, onBeforeUnmount } from 'vue'
 import { useI18n } from '../../lib/i18n'
 import { useToastStore } from '../../stores/toastStore'
 import { getCanvasScreenshot } from '../../lib/canvasScreenshotBridge'
+import { useImageGallery } from '../useImageGallery'
 
 export const SCREENSHOT_FORMATS = [
   { value: 'png', label: 'PNG' },
@@ -47,9 +49,27 @@ export function loadImageSize(url: string): Promise<{ width: number; height: num
   })
 }
 
+/**
+ * Liest einen Blob als Data-URL. Die Galerie speichert Bilder als Data-URL
+ * (wie beim Upload), damit sie unabhängig von der Vorschau-Blob-URL bleiben
+ * und im Projektarchiv landen.
+ */
+export function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') resolve(reader.result)
+      else reject(new Error('Screenshot could not be read'))
+    }
+    reader.onerror = () => reject(reader.error ?? new Error('Screenshot could not be read'))
+    reader.readAsDataURL(blob)
+  })
+}
+
 export function useCanvasScreenshot() {
   const { t } = useI18n()
   const toastStore = useToastStore()
+  const { addImagesFromData } = useImageGallery()
 
   const selectedFormat = ref('png')
   const quality = ref(90)
@@ -59,6 +79,14 @@ export function useCanvasScreenshot() {
   const fileSize = ref('')
   const fileDimensions = ref('')
   const showFullscreenPreview = ref(false)
+  const isAddingToGallery = ref(false)
+  /** true, sobald der aktuelle Screenshot in der Galerie liegt */
+  const addedToGallery = ref(false)
+
+  // Aktuelle Aufnahme (nicht reaktiv). Die Kennung verhindert, dass eine
+  // laufende Galerie-Übernahme den Zustand einer neueren Aufnahme setzt.
+  let currentBlob: Blob | null = null
+  let captureId = 0
 
   const formatLabel = computed(() => {
     const format = SCREENSHOT_FORMATS.find((f) => f.value === selectedFormat.value)
@@ -70,6 +98,9 @@ export function useCanvasScreenshot() {
       URL.revokeObjectURL(previewUrl.value)
       previewUrl.value = null
     }
+    currentBlob = null
+    addedToGallery.value = false
+    captureId++
   }
 
   async function takeScreenshot() {
@@ -88,6 +119,7 @@ export function useCanvasScreenshot() {
 
       const url = URL.createObjectURL(blob)
       previewUrl.value = url
+      currentBlob = blob
       const { width, height } = await loadImageSize(url)
 
       fileName.value = screenshotFileName(selectedFormat.value, width, height)
@@ -106,6 +138,32 @@ export function useCanvasScreenshot() {
 
   function handleDownload() {
     toastStore.success(t('screenshot.downloadStarted'))
+  }
+
+  /**
+   * Legt den aktuellen Screenshot über denselben Weg wie hochgeladene Bilder
+   * (useImageGallery.addImagesFromData) in die Bildgalerie. Mehrfaches Klicken
+   * fügt denselben Screenshot nur einmal hinzu.
+   */
+  async function addToGallery() {
+    const blob = currentBlob
+    if (!blob || isProcessing.value || isAddingToGallery.value || addedToGallery.value) return
+
+    const id = captureId
+    const name = fileName.value || 'screenshot'
+    isAddingToGallery.value = true
+    try {
+      const dataUrl = await blobToDataUrl(blob)
+      const added = await addImagesFromData([{ name, dataUrl }])
+      if (added < 1) throw new Error('Screenshot could not be added to gallery')
+      if (id === captureId) addedToGallery.value = true
+      toastStore.success(t('screenshot.addedToGallery'))
+    } catch (error) {
+      console.error('[ScreenshotPanel] Error adding screenshot to gallery:', error)
+      toastStore.error(t('screenshot.addToGalleryError'))
+    } finally {
+      isAddingToGallery.value = false
+    }
   }
 
   function clearPreview() {
@@ -137,8 +195,11 @@ export function useCanvasScreenshot() {
     fileDimensions,
     formatLabel,
     showFullscreenPreview,
+    isAddingToGallery,
+    addedToGallery,
     takeScreenshot,
     handleDownload,
+    addToGallery,
     clearPreview,
     openFullscreenPreview,
     closeFullscreenPreview,

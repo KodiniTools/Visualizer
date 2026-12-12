@@ -70,7 +70,7 @@ export function useRecorderSettings({
   const recordingFps = ref(30)
   const uploadMode = ref('auto')
   const serverAvailable = ref<boolean | null>(null)
-  const enableServerConversion = ref(true)
+  const enableServerConversion = ref(false) // Upload nur nach aktiver Wahl
   const conversionQuality = ref('social')
 
   const conversionPresets = computed(() => [

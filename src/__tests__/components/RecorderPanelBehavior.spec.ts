@@ -263,6 +263,9 @@ describe('RecorderPanel – Einstellungen', () => {
     mountPanel()
     await flushPromises()
     expect(wrapper!.find('.server-status').classes()).toContain('available')
+    // Auto-Konvertierung ist ab Werk aus; die Qualitätswahl erscheint erst danach
+    expect(radios(de.recorder.mp4Conversion)).toHaveLength(0)
+    await settingSwitch(de.recorder.autoConvert).trigger('click')
     const presets = radios(de.recorder.mp4Conversion)
     expect(presets.map((b) => b.text())).toEqual(['Preview', 'Medium', 'Social', 'High', 'Highest'])
     expect(presets[2]!.attributes('aria-checked')).toBe('true')
@@ -298,10 +301,11 @@ describe('RecorderPanel – Mikrofon während der Aufnahme', () => {
 })
 
 describe('RecorderPanel – Stopp-Ablauf', () => {
-  async function recordAndStop() {
+  async function recordAndStop({ autoConvert = false } = {}) {
     setState({ isPrepared: true, statusType: 'ready' })
     mountPanel()
     await flushPromises()
+    if (autoConvert) await settingSwitch(de.recorder.autoConvert).trigger('click')
     await wrapper!.find('.btn-start').trigger('click')
     await flushPromises()
     await wrapper!.find('.btn-stop').trigger('click')
@@ -322,20 +326,19 @@ describe('RecorderPanel – Stopp-Ablauf', () => {
     expect(wrapper!.find('.btn-convert').exists()).toBe(false)
   })
 
-  it('mit Server: startet die MP4-Konvertierung automatisch', async () => {
+  it('mit Server und eingeschalteter Auto-Konvertierung: startet die MP4-Konvertierung automatisch', async () => {
     api.checkServerHealth.mockResolvedValue({ available: true })
-    await recordAndStop()
+    await recordAndStop({ autoConvert: true })
     expect(api.convertAndWait).toHaveBeenCalledTimes(1)
     expect(api.convertAndWait.mock.calls[0]![1]).toMatchObject({ quality: 'social' })
     expect(wrapper!.find('.conversion-progress').exists()).toBe(true)
   })
 
-  it('mit Server, Auto-Konvertierung aus: Knopf „In MP4 umwandeln“ erscheint', async () => {
+  it('mit Server, Auto-Konvertierung aus (Standard): kein Upload, Knopf „In MP4 umwandeln“ erscheint', async () => {
     api.checkServerHealth.mockResolvedValue({ available: true })
     setState({ isPrepared: true, statusType: 'ready' })
     mountPanel()
     await flushPromises()
-    await settingSwitch(de.recorder.autoConvert).trigger('click')
     await wrapper!.find('.btn-start').trigger('click')
     await flushPromises()
     await wrapper!.find('.btn-stop').trigger('click')

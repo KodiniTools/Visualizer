@@ -32,7 +32,7 @@
       <RecorderDownloadActions
         variant="mp4"
         :label="t('recorder.offline.download')"
-        :close-title="t('recorder.closeAndDelete')"
+        :close-title="t('recorder.closeAndDiscard')"
         @download="emit('download')"
         @dismiss="emit('dismiss')"
       />

@@ -28,17 +28,6 @@
     </p>
   </div>
 
-  <!-- Upload-Modus -->
-  <div class="control-section">
-    <span class="section-label">{{ t('recorder.uploadMode') }}</span>
-    <UiSegmentedControl
-      v-model="uploadModel"
-      :options="uploadOptions"
-      :label="t('recorder.uploadMode')"
-      size="sm"
-    />
-  </div>
-
   <!-- MP4-Konvertierung -->
   <div class="control-section">
     <div class="section-header">
@@ -50,7 +39,7 @@
       :label="t('recorder.autoConvert')"
       :disabled="!serverAvailable"
     />
-    <template v-if="enableServerConversion && serverAvailable">
+    <template v-if="serverAvailable">
       <UiSegmentedControl
         v-model="conversionQuality"
         :options="conversionOptions"
@@ -122,12 +111,11 @@
 
 <script setup lang="ts">
 /**
- * Aufnahme-Einstellungen (Qualität, Bildrate, Upload, Server-Exporte).
+ * Aufnahme-Einstellungen (Qualität, Bildrate, Server-Exporte).
  * Zustand kommt per inject('recorderSettings') aus useRecorderSettings.
  */
 import { computed, inject } from 'vue'
 import type { Ref } from 'vue'
-import type { UploadMode } from '../../stores/recorderStore'
 import type { RecorderSettingsApi } from '../../composables/recorder/useRecorderSettings'
 import { useI18n } from '../../lib/i18n'
 import UiSegmentedControl from '../ui/UiSegmentedControl.vue'
@@ -142,8 +130,6 @@ const {
   recordingFps,
   frameRatePresets,
   selectFrameRate,
-  uploadMode,
-  selectUploadMode,
   serverAvailable,
   enableServerConversion,
   conversionQuality,
@@ -155,7 +141,6 @@ const {
   hqFps,
 } = inject('recorderSettings') as RecorderSettingsApi
 
-const UPLOAD_MODES = ['auto', 'server', 'direct']
 const toOptions = (values: number[]) => values.map((v) => ({ value: String(v), label: String(v) }))
 const GIF_FPS_OPTIONS = toOptions([10, 15, 20])
 const GIF_WIDTH_OPTIONS = toOptions([320, 480, 640])
@@ -183,19 +168,11 @@ const gifFpsModel = numberModel(gifFps)
 const gifWidthModel = numberModel(gifWidth)
 const hqFpsModel = numberModel(hqFps)
 
-const uploadModel = computed({
-  get: () => uploadMode.value,
-  set: (v: string) => selectUploadMode(v as UploadMode),
-})
-
 const qualityOptions = qualityPresets.map((p) => ({ value: String(p.value), label: p.label }))
 const fpsOptions = frameRatePresets.map((p) => ({
   value: String(p.value),
   label: `${p.label} fps`,
 }))
-const uploadOptions = computed(() =>
-  UPLOAD_MODES.map((m) => ({ value: m, label: t(`recorder.uploadModes.${m}`) })),
-)
 const conversionOptions = computed(() =>
   conversionPresets.value.map((p) => ({ value: p.value, label: p.label })),
 )

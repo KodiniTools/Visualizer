@@ -488,6 +488,25 @@ describe('KeyboardShortcuts – Aktionen', () => {
     expect(calls).toEqual(['recorder.prepare', 'recorder.start', 'recorder.stop'])
   })
 
+  it('P/R übergeben an ein offenes Aufnahme-Fenster statt den Store direkt zu steuern', async () => {
+    const { ks, calls, stores } = makeShortcuts()
+    stores.recorderStore.isPrepared = true
+    const seen: string[] = []
+    const panel = (e: Event) => {
+      seen.push((e as CustomEvent<{ action: string }>).detail.action)
+      e.preventDefault()
+    }
+    window.addEventListener('visualizer:recorder-shortcut', panel)
+    try {
+      await ks.prepareRecording()
+      await ks.toggleRecording()
+    } finally {
+      window.removeEventListener('visualizer:recorder-shortcut', panel)
+    }
+    expect(seen).toEqual(['prepare', 'toggle'])
+    expect(calls).toEqual([])
+  })
+
   it('Taste G schaltet das Raster des echten Grid-Stores um', async () => {
     const { setActivePinia, createPinia } = await import('pinia')
     const { useGridStore } = await import('../../stores/gridStore')

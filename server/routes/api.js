@@ -109,24 +109,30 @@ function updateJob(jobId, updates) {
   return job
 }
 
-// Cleanup alter Dateien (älter als 1 Stunde)
-async function cleanupOldFiles() {
-  const maxAge = 60 * 60 * 1000 // 1 Stunde
+// Cleanup alter Dateien und Ordner (älter als 1 Stunde).
+// Jeder Eintrag wird einzeln behandelt: Ein Fehler (z. B. ein frames_-Ordner)
+// bricht die Schleife nicht mehr ab.
+export async function cleanupOldFiles(dirs = [UPLOADS_DIR, FILES_DIR], maxAge = 60 * 60 * 1000) {
   const now = Date.now()
 
-  for (const dir of [UPLOADS_DIR, FILES_DIR]) {
+  for (const dir of dirs) {
+    let files
     try {
-      const files = await fs.readdir(dir)
-      for (const file of files) {
-        const filePath = path.join(dir, file)
+      files = await fs.readdir(dir)
+    } catch {
+      continue // Verzeichnis existiert möglicherweise nicht
+    }
+    for (const file of files) {
+      const filePath = path.join(dir, file)
+      try {
         const stats = await fs.stat(filePath)
         if (now - stats.mtimeMs > maxAge) {
-          await fs.unlink(filePath)
+          await fs.rm(filePath, { recursive: true, force: true })
           console.log(`🧹 Gelöscht: ${file}`)
         }
+      } catch (error) {
+        console.warn(`Cleanup übersprungen: ${file}`, error?.message)
       }
-    } catch (error) {
-      // Verzeichnis existiert möglicherweise nicht
     }
   }
 }

@@ -151,7 +151,6 @@ export const SHORTCUT_RULES: ShortcutRule[] = [
     (c) => c.key === 'escape',
     (s) => s.deselectAll(),
   ),
-  rule(plain('?'), (s) => s.showHelp()),
 
   // ↩️ Rückgängig / Wiederholen
   rule(
@@ -194,7 +193,6 @@ export const SHORTCUT_LIST = Object.freeze({
   View: {
     G: 'Toggle Grid',
     Escape: 'Deselect all',
-    '?': 'Show Keyboard Shortcuts Help',
   },
   Editing: {
     'Ctrl+Z': 'Undo',

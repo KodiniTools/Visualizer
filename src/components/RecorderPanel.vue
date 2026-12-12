@@ -100,11 +100,15 @@
     <!-- WebM Download -->
     <div v-if="webmBlobUrl && !recorderStore.isRecording" class="control-section webm-section">
       <div class="section-header">
-        <span class="section-label">{{ t('recorder.webmExport') }}</span>
+        <span class="section-label">{{
+          webmExtension === 'mp4' ? t('recorder.recordingMp4Export') : t('recorder.webmExport')
+        }}</span>
       </div>
       <RecorderDownloadActions
         variant="webm"
-        :label="t('recorder.downloadWebm')"
+        :label="
+          webmExtension === 'mp4' ? t('recorder.downloadRecordingMp4') : t('recorder.downloadWebm')
+        "
         :close-title="t('common.close')"
         @download="saveExport('webm')"
         @dismiss="dismissWebm"
@@ -216,6 +220,8 @@ import { useRecorderActions } from '../composables/recorder/useRecorderActions'
 import { useRecorderExportSave } from '../composables/recorder/useRecorderExportSave'
 import { useRecordingPreview } from '../composables/recorder/useRecordingPreview'
 import { useOfflineExport } from '../composables/recorder/useOfflineExport'
+import { RECORDER_SHORTCUT_EVENT } from '../lib/recorderShortcutEvent'
+import type { RecorderShortcutDetail } from '../lib/recorderShortcutEvent'
 
 const { t } = useI18n()
 const recorderStore = useRecorderStore()
@@ -228,7 +234,7 @@ const conversion = useServerConversion()
 const gif = useGifConversion()
 const hq = useHqExport()
 const { recordingDisplayTime } = timer
-const { webmBlobUrl, dismissWebm } = webm
+const { webmBlobUrl, webmExtension, dismissWebm } = webm
 const {
   isConverting,
   conversionProgress,
@@ -293,7 +299,7 @@ const { saveExport } = useRecorderExportSave(
   {
     webm: () => ({
       url: webmBlobUrl.value,
-      extension: 'webm',
+      extension: webmExtension.value,
       suffix: '',
       done: webm.handleWebmDownloadClick,
     }),
@@ -326,9 +332,26 @@ const { saveExport } = useRecorderExportSave(
   requestSave,
 )
 
+// ── Tastenkürzel P/R: gleiche Abläufe wie die Knöpfe ─────────────────
+function onRecorderShortcut(event: Event) {
+  const { action } = (event as CustomEvent<RecorderShortcutDetail>).detail
+  event.preventDefault()
+  if (action === 'prepare') {
+    if (recorderStore.canPrepare) void handlePrepare()
+  } else if (recorderStore.isRecording) {
+    void handleStop()
+  } else if (recorderStore.isPrepared) {
+    void handleStart()
+  }
+}
+
 // ── Lifecycle ─────────────────────────────────────────────────────────
-onMounted(settings.refreshServerAvailability)
+onMounted(() => {
+  window.addEventListener(RECORDER_SHORTCUT_EVENT, onRecorderShortcut)
+  void settings.refreshServerAvailability()
+})
 onUnmounted(() => {
+  window.removeEventListener(RECORDER_SHORTCUT_EVENT, onRecorderShortcut)
   timer.destroyTimer()
   dismissWebm()
 })

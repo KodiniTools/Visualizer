@@ -1218,6 +1218,7 @@ export default {
     processing: 'Processing...',
     downloadMp4: 'MP4 Download',
     closeAndDelete: 'Close and delete server file',
+    closeAndDiscard: 'Close and discard result',
     unknownError: 'Unknown error',
     retry: 'Retry',
     convertToMp4: 'Convert to MP4',
@@ -1242,6 +1243,8 @@ export default {
     // WebM Export
     webmExport: 'WebM Export',
     downloadWebm: 'WebM Download',
+    recordingMp4Export: 'Recording as MP4',
+    downloadRecordingMp4: 'MP4 Download',
     webmInfo: 'Smallest file size – ideal for web & landing pages',
     // Save dialog
     saveDialog: {
@@ -1275,7 +1278,7 @@ export default {
       previewDiscard: 'Discard',
       errorTitle: 'Offline export failed',
       errorUnsupported:
-        'Your browser cannot encode video itself (WebCodecs). Please use Chrome, Edge or the desktop app.',
+        'Your browser cannot encode video itself (WebCodecs). Please use Chrome or Edge.',
       errorNoTrack: 'Load a track first or use “Play without a track”.',
       errorTooLong: 'The track is longer than {max} minutes.',
       errorMicrophone:
@@ -1609,7 +1612,7 @@ export default {
     letterSpacing: 'Letter Spacing',
     color: 'Text Color',
     bgColor: 'Background Color',
-    bgOpacity: 'Background Transparency',
+    bgOpacity: 'Background Opacity',
     direction: 'Direction',
     left: 'To the left',
     right: 'To the right',
@@ -2616,7 +2619,7 @@ export default {
     downloadStarted: 'Download started',
     addToGallery: 'Add to gallery',
     addedToGalleryLabel: 'Added to gallery',
-    addedToGallery: 'Screenshot is now in the image gallery',
+    addedToGallery: 'Screenshot is now in “My Images”',
     addToGalleryError: 'Screenshot could not be added to the gallery',
     doubleClickHint: 'Double-click for fullscreen view',
     fileName: 'Filename',
@@ -2800,7 +2803,13 @@ export default {
   // ========== HANDOFF (image handed off from other Kodini tools) ==========
   handoff: {
     title: 'Import image from {source}?',
-    text: 'It will be added to your image gallery — you decide how to use it.',
+    titleGeneric: 'Import image?',
+    sources: {
+      bildkonverter: 'Image Converter',
+      collagemaker: 'Photo Collage',
+      bildergalerie: 'Image Gallery',
+    },
+    text: 'It will be added to “My Images” — you decide how to use it.',
     accept: 'Add to gallery',
     dismiss: 'Dismiss',
     success: 'Image added to gallery',

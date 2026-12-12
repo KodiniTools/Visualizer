@@ -1221,6 +1221,7 @@ export default {
     processing: 'Verarbeite...',
     downloadMp4: 'MP4 Download',
     closeAndDelete: 'Schließen und Server-Datei löschen',
+    closeAndDiscard: 'Schließen und Ergebnis verwerfen',
     unknownError: 'Unbekannter Fehler',
     retry: 'Erneut versuchen',
     convertToMp4: 'Zu MP4 konvertieren',
@@ -1245,6 +1246,8 @@ export default {
     // WebM Export
     webmExport: 'WebM Export',
     downloadWebm: 'WebM Download',
+    recordingMp4Export: 'Aufnahme als MP4',
+    downloadRecordingMp4: 'MP4 Download',
     webmInfo: 'Kleinste Dateigröße – ideal für Web & Landingpages',
     // Speichern-Dialog
     saveDialog: {
@@ -1278,7 +1281,7 @@ export default {
       previewDiscard: 'Verwerfen',
       errorTitle: 'Offline-Export fehlgeschlagen',
       errorUnsupported:
-        'Dein Browser kann Videos nicht selbst kodieren (WebCodecs). Bitte Chrome, Edge oder die Desktop-App verwenden.',
+        'Dein Browser kann Videos nicht selbst kodieren (WebCodecs). Bitte Chrome oder Edge verwenden.',
       errorNoTrack: 'Laden Sie zuerst einen Track oder nutzen Sie „Ohne Track abspielen“.',
       errorTooLong: 'Der Track ist länger als {max} Minuten.',
       errorMicrophone:
@@ -1613,7 +1616,7 @@ export default {
     letterSpacing: 'Buchstabenabstand',
     color: 'Textfarbe',
     bgColor: 'Hintergrundfarbe',
-    bgOpacity: 'Hintergrund-Transparenz',
+    bgOpacity: 'Hintergrund-Deckkraft',
     direction: 'Laufrichtung',
     left: 'Nach links',
     right: 'Nach rechts',
@@ -2627,7 +2630,7 @@ export default {
     downloadStarted: 'Download gestartet',
     addToGallery: 'In Galerie übernehmen',
     addedToGalleryLabel: 'In Galerie übernommen',
-    addedToGallery: 'Screenshot liegt jetzt in der Bildergalerie',
+    addedToGallery: 'Screenshot liegt jetzt unter „Eigene Bilder“',
     addToGalleryError: 'Screenshot konnte nicht in die Galerie übernommen werden',
     doubleClickHint: 'Doppelklick für Großansicht',
     fileName: 'Dateiname',
@@ -2815,7 +2818,13 @@ export default {
   // ========== HANDOFF (Bild-Übernahme aus anderen Kodini-Tools) ==========
   handoff: {
     title: 'Bild aus {source} übernehmen?',
-    text: 'Wird zu Ihrer Bildergalerie hinzugefügt – Sie entscheiden dann selbst, wie Sie es verwenden.',
+    titleGeneric: 'Bild übernehmen?',
+    sources: {
+      bildkonverter: 'Bildkonverter',
+      collagemaker: 'Fotocollage',
+      bildergalerie: 'Bildergalerie',
+    },
+    text: 'Wird unter „Eigene Bilder“ hinzugefügt – Sie entscheiden dann selbst, wie Sie es verwenden.',
     accept: 'Zur Galerie hinzufügen',
     dismiss: 'Verwerfen',
     success: 'Bild zur Galerie hinzugefügt',

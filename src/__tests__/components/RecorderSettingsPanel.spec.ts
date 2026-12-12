@@ -125,13 +125,10 @@ describe('Recorder-Einstellungen – Qualität, Bildrate, Upload', () => {
     expect(text()).toContain(R.recordingFps60Info)
   })
 
-  it('drei Upload-Modi, Klick meldet den Modus', async () => {
-    const s = mountPanel()
-    const btns = group(R.uploadMode)
-    expect(btns).toHaveLength(3)
-    btns[2].click()
-    await nextTick()
-    expect(s.selectUploadMode).toHaveBeenCalledWith('direct')
+  it('keine Auswahl „Upload-Modus“ mehr (hatte keine Wirkung)', () => {
+    mountPanel()
+    expect(group(R.uploadMode)).toHaveLength(0)
+    expect(document.body.textContent).not.toContain(R.uploadMode)
   })
 })
 
@@ -150,11 +147,16 @@ describe('Recorder-Einstellungen – Server-Exporte', () => {
     expect(s.conversionQuality.value).toBe('highest')
   })
 
-  it('Auto-Konvertierung aus blendet die Stufen aus', async () => {
+  it('Stufen bleiben bei ausgeschalteter Auto-Konvertierung wählbar (für „Zu MP4 konvertieren“)', async () => {
     const s = mountPanel()
     toggle(R.autoConvert).click()
     await nextTick()
     expect(s.enableServerConversion.value).toBe(false)
+    expect(text()).toContain('Highest')
+  })
+
+  it('ohne Server keine Stufen', () => {
+    mountPanel({ server: false })
     expect(text()).not.toContain('Highest')
   })
 
@@ -221,34 +223,13 @@ describe('Recorder-Einstellungen – Ui-Bausteine', () => {
     const names = [...root().querySelectorAll('[role="radiogroup"]')].map((g) =>
       g.getAttribute('aria-label'),
     )
-    expect(names).toEqual([R.videoQuality, R.recordingFps, R.uploadMode, R.mp4Conversion])
+    expect(names).toEqual([R.videoQuality, R.recordingFps, R.mp4Conversion])
   })
 
   it('Schalter sind Switches, keine Checkboxen', () => {
     mountPanel()
     expect(toggle(R.autoConvert).getAttribute('role')).toBe('switch')
     expect(root().querySelector('input[type="checkbox"]')).toBeNull()
-  })
-
-  it('Upload-Modi übersetzt', async () => {
-    mountPanel()
-    expect(labels(group(R.uploadMode))).toEqual([
-      R.uploadModes.auto,
-      R.uploadModes.server,
-      R.uploadModes.direct,
-    ])
-    const { setLocale } = useI18n()
-    await setLocale('en')
-    try {
-      await nextTick()
-      expect(labels(group(en.recorder.uploadMode))).toEqual([
-        en.recorder.uploadModes.auto,
-        en.recorder.uploadModes.server,
-        en.recorder.uploadModes.direct,
-      ])
-    } finally {
-      await setLocale('de')
-    }
   })
 
   it('gewählte MP4-Stufe zeigt ihre Beschreibung als Text', async () => {

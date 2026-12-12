@@ -122,6 +122,40 @@ describe('RecorderPanel – Status und Steuerknöpfe', () => {
     expect(radios(de.recorder.videoQuality)).toHaveLength(8)
   })
 
+  it('Tastenkürzel P und R laufen über dieselben Abläufe wie die Knöpfe', async () => {
+    mountPanel()
+    await flushPromises()
+    const send = (action: string) =>
+      window.dispatchEvent(
+        new CustomEvent('visualizer:recorder-shortcut', { detail: { action }, cancelable: true }),
+      )
+    expect(send('prepare')).toBe(false) // übernommen (preventDefault)
+    await flushPromises()
+    expect(store.prepareRecording).toHaveBeenCalledWith({ quality: 8_000_000, frameRate: 30 })
+    send('toggle')
+    await flushPromises()
+    expect(store.startRecording).toHaveBeenCalledTimes(1)
+    expect(wrapper!.find('.recording-timer').exists()).toBe(true)
+    send('toggle')
+    await flushPromises()
+    expect(store.stopRecording).toHaveBeenCalledTimes(1)
+    expect(wrapper!.find('.webm-section').exists()).toBe(true)
+  })
+
+  it('nach dem Schließen reagiert das Fenster nicht mehr auf Tastenkürzel', async () => {
+    mountPanel()
+    await flushPromises()
+    wrapper!.unmount()
+    wrapper = null
+    const handled = !window.dispatchEvent(
+      new CustomEvent('visualizer:recorder-shortcut', {
+        detail: { action: 'prepare' },
+        cancelable: true,
+      }),
+    )
+    expect(handled).toBe(false)
+  })
+
   it('Vorbereiten übergibt Qualität und Bildrate an den Store', async () => {
     mountPanel()
     await wrapper!.find('.btn-prepare').trigger('click')
@@ -237,7 +271,7 @@ describe('RecorderPanel – Status und Steuerknöpfe', () => {
 })
 
 describe('RecorderPanel – Einstellungen', () => {
-  it('Qualität, Bildrate und Upload-Modus gehen an den Store', async () => {
+  it('Qualität und Bildrate gehen an den Store', async () => {
     mountPanel()
     await flushPromises()
     const qualityBtns = radios(de.recorder.videoQuality)
@@ -250,8 +284,7 @@ describe('RecorderPanel – Einstellungen', () => {
     await radios(de.recorder.recordingFps)[1]!.trigger('click')
     expect(store.setRecordingFrameRate).toHaveBeenCalledWith(60)
 
-    await radios(de.recorder.uploadMode)[1]!.trigger('click')
-    expect(store.setUploadMode).toHaveBeenCalledTimes(1)
+    expect(radios(de.recorder.uploadMode)).toHaveLength(0)
 
     await wrapper!.find('.btn-prepare').trigger('click')
     await flushPromises()
@@ -263,9 +296,7 @@ describe('RecorderPanel – Einstellungen', () => {
     mountPanel()
     await flushPromises()
     expect(wrapper!.find('.server-status').classes()).toContain('available')
-    // Auto-Konvertierung ist ab Werk aus; die Qualitätswahl erscheint erst danach
-    expect(radios(de.recorder.mp4Conversion)).toHaveLength(0)
-    await settingSwitch(de.recorder.autoConvert).trigger('click')
+    // Qualitätswahl auch bei ausgeschalteter Auto-Konvertierung (gilt für „Zu MP4 konvertieren“)
     const presets = radios(de.recorder.mp4Conversion)
     expect(presets.map((b) => b.text())).toEqual(['Preview', 'Medium', 'Social', 'High', 'Highest'])
     expect(presets[2]!.attributes('aria-checked')).toBe('true')

@@ -59,7 +59,7 @@
       size="sm"
       class="canvas-images-clear-all"
       :title="t('app.confirmDeleteAll')"
-      @click="deleteAllCanvasImages"
+      @click="confirmDeleteAll"
     >
       {{ t('app.deleteAllImages') }}
     </UiButton>
@@ -95,6 +95,11 @@ const props = withDefaults(
   }>(),
   { selectedCanvasImageId: null, draggedImageIndex: null, dragOverIndex: null },
 )
+
+/** „Alle löschen“ erst nach Rückfrage (Rückgängig bleibt zusätzlich möglich). */
+function confirmDeleteAll() {
+  if (window.confirm(props.t('app.confirmDeleteAll'))) props.deleteAllCanvasImages()
+}
 
 // Virtual scrolling: 44px thumb + 8px gap = 52px per slot
 const ITEM_SLOT = 52

@@ -4,7 +4,7 @@
       <img :src="(payload.images[0] as HandoffImage).dataUrl" alt="" />
     </div>
     <div class="handoff-banner__body">
-      <strong>{{ t('handoff.title').replace('{source}', payload.source) }}</strong>
+      <strong>{{ title }}</strong>
       <span>{{ t('handoff.text') }}</span>
     </div>
     <div class="handoff-banner__actions">
@@ -19,11 +19,21 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { HandoffImage, HandoffPayload } from '../lib/core/handoff'
 import type { TranslateFn } from '../composables/types'
 
-withDefaults(defineProps<{ payload?: HandoffPayload | null; t: TranslateFn }>(), {
+const props = withDefaults(defineProps<{ payload?: HandoffPayload | null; t: TranslateFn }>(), {
   payload: null,
+})
+
+/** Bekannte Absender mit Anzeigenamen; sonst neutraler Titel ohne interne Kennung. */
+const KNOWN_SOURCES = new Set(['bildkonverter', 'collagemaker', 'bildergalerie'])
+const title = computed(() => {
+  const source = props.payload?.source ?? ''
+  return KNOWN_SOURCES.has(source)
+    ? props.t('handoff.title').replace('{source}', props.t(`handoff.sources.${source}`))
+    : props.t('handoff.titleGeneric')
 })
 defineEmits<{ accept: []; reject: [] }>()
 </script>

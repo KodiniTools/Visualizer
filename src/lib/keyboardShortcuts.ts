@@ -26,6 +26,8 @@ import {
   type RelTextObject,
 } from './keyboard/objectTransforms'
 import { duplicateTextOnCanvas, DUPLICATE_OFFSET } from './textManager/duplicateText'
+import { RECORDER_SHORTCUT_EVENT } from './recorderShortcutEvent'
+import type { RecorderShortcutAction, RecorderShortcutDetail } from './recorderShortcutEvent'
 
 type Loose = Record<string, unknown>
 
@@ -267,7 +269,21 @@ export class KeyboardShortcuts implements ShortcutHandlers {
   // 🎬 RECORDING ACTIONS
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+  /**
+   * Übergibt P/R an ein geöffnetes Aufnahme-Fenster (RecorderPanel), damit
+   * dieselben Abläufe laufen wie bei den Knöpfen (Einstellungen, Timer,
+   * Downloads, Server-Exporte). true = das Fenster hat übernommen.
+   */
+  private delegateToRecorderPanel(action: RecorderShortcutAction): boolean {
+    const event = new CustomEvent<RecorderShortcutDetail>(RECORDER_SHORTCUT_EVENT, {
+      detail: { action },
+      cancelable: true,
+    })
+    return !window.dispatchEvent(event)
+  }
+
   async prepareRecording(): Promise<void> {
+    if (this.delegateToRecorderPanel('prepare')) return
     try {
       await this.recorderStore.prepareRecording()
       console.log('🎬 [Shortcut] Recording prepared')
@@ -277,6 +293,7 @@ export class KeyboardShortcuts implements ShortcutHandlers {
   }
 
   async toggleRecording(): Promise<void> {
+    if (this.delegateToRecorderPanel('toggle')) return
     if (this.recorderStore.isRecording) {
       await this.recorderStore.stopRecording()
       console.log('⏹️ [Shortcut] Recording stopped')

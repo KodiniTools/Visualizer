@@ -123,10 +123,15 @@ describe('Bildleiste – Bedienung', () => {
     expect(fns.selectCanvasImage).not.toHaveBeenCalled()
   })
 
-  it('„Alle löschen“ ruft den Handler', () => {
+  it('„Alle löschen“ fragt nach und ruft den Handler nur nach Bestätigung', () => {
     const fns = mountBar()
+    const ask = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
     deleteAll().click()
+    expect(fns.deleteAllCanvasImages).not.toHaveBeenCalled()
+    deleteAll().click()
+    expect(ask).toHaveBeenCalledWith(A.confirmDeleteAll)
     expect(fns.deleteAllCanvasImages).toHaveBeenCalledTimes(1)
+    ask.mockRestore()
   })
 
   it('Ziehen meldet Start, Über, Verlassen, Ablegen und Ende mit Index', () => {

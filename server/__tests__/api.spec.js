@@ -5,7 +5,8 @@ import express from 'express'
 import fs from 'fs/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import router from '../routes/api.js'
+import os from 'os'
+import router, { cleanupOldFiles } from '../routes/api.js'
 
 const UPLOADS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'uploads')
 
@@ -58,5 +59,26 @@ describe('POST /frame-export/:jobId/frames', () => {
     const res = await fetch(`${base}/frame-export/${jobId}/frames`, { method: 'POST', body: form })
     expect(res.status).toBe(400)
     expect(/** @type {{ error: string }} */ (await res.json()).error).toBe('Keine Frames empfangen')
+  })
+})
+
+describe('cleanupOldFiles', () => {
+  it('alter frames_-Ordner bricht die Bereinigung nicht ab, alte Dateien werden gelöscht', async () => {
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'vz-cleanup-'))
+    createdDirs.push(dir)
+    const framesDir = path.join(dir, 'frames_abc')
+    await fs.mkdir(framesDir)
+    await fs.writeFile(path.join(framesDir, 'f1.png'), 'x')
+    const oldFile = path.join(dir, 'z-alt.webm')
+    const newFile = path.join(dir, 'z-neu.webm')
+    await fs.writeFile(oldFile, 'x')
+    await fs.writeFile(newFile, 'x')
+    const past = new Date(Date.now() - 2 * 60 * 60 * 1000)
+    await fs.utimes(framesDir, past, past)
+    await fs.utimes(oldFile, past, past)
+
+    await cleanupOldFiles([dir, path.join(dir, 'gibt-es-nicht')])
+
+    expect((await fs.readdir(dir)).sort()).toEqual(['z-neu.webm'])
   })
 })

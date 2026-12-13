@@ -38,7 +38,7 @@ export default {
     subtitle: 'Alles was du brauchst, um professionelle Audio-Visualisierungen zu erstellen',
     cards: [
       {
-        title: '30+ Visualizer',
+        title: '150+ Visualizer',
         description:
           'Wähle aus einer großen Sammlung von einzigartigen Audio-Visualisierungen - von klassischen Wellenformen bis zu spektakulären 3D-Effekten.',
       },
@@ -884,7 +884,7 @@ export default {
     features: {
       cards: [
         {
-          title: '30+ Visualizer',
+          title: '150+ Visualizer',
           description:
             'Von klassischen Waveforms bis zu spektakulären 3D-Effekten. Wähle aus einer riesigen Sammlung einzigartiger Audio-Visualisierungen.',
         },
@@ -1318,7 +1318,7 @@ export default {
     title: 'Visualizer',
     helpTitle: 'Audio Visualizer',
     helpText:
-      'Wählen Sie einen von 30+ Visualizer-Effekten. Die Visualisierung reagiert auf die Audiowiedergabe in Echtzeit. Farbe, Intensität, Reaktion sowie Position & Größe stellen Sie in der Visualizer-Steuerung (eigenes Popover der Player-Leiste) ein.',
+      'Wählen Sie einen von über 150 Visualizer-Effekten. Die Visualisierung reagiert auf die Audiowiedergabe in Echtzeit. Farbe, Intensität, Reaktion sowie Position & Größe stellen Sie in der Visualizer-Steuerung (eigenes Popover der Player-Leiste) ein.',
     helpTip: 'Starten Sie die Musik, um die Effekte live zu sehen!',
     status: 'Status',
     disabled: 'Visualizer deaktiviert',
@@ -2575,7 +2575,7 @@ export default {
     step1Title: 'Audio hochladen',
     step1Text: 'Ziehen Sie eine Audiodatei per Drag & Drop oder klicken Sie zum Auswählen.',
     step2Title: 'Visualizer wählen',
-    step2Text: 'Wählen Sie aus über 100 verschiedenen Visualizer-Effekten.',
+    step2Text: 'Wählen Sie aus über 150 verschiedenen Visualizer-Effekten.',
     step3Title: 'Anpassen',
     step3Text: 'Passen Sie Farben, Größe und Position nach Ihren Wünschen an.',
     step4Title: 'Aufnehmen',

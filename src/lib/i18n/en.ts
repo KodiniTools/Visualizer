@@ -38,7 +38,7 @@ export default {
     subtitle: 'Everything you need to create professional audio visualizations',
     cards: [
       {
-        title: '30+ Visualizers',
+        title: '150+ Visualizers',
         description:
           'Choose from a large collection of unique audio visualizations - from classic waveforms to spectacular 3D effects.',
       },
@@ -883,7 +883,7 @@ export default {
     features: {
       cards: [
         {
-          title: '30+ Visualizers',
+          title: '150+ Visualizers',
           description:
             'From classic waveforms to spectacular 3D effects. Choose from a huge collection of unique audio visualizations.',
         },
@@ -1315,7 +1315,7 @@ export default {
     title: 'Visualizer',
     helpTitle: 'Audio Visualizer',
     helpText:
-      'Choose from 30+ visualizer effects. The visualization reacts to audio playback in real-time. Color, intensity, reaction and position & size live in the visualizer controls (its own popover in the player bar).',
+      'Choose from over 150 visualizer effects. The visualization reacts to audio playback in real-time. Color, intensity, reaction and position & size live in the visualizer controls (its own popover in the player bar).',
     helpTip: 'Start the music to see the effects live!',
     status: 'Status',
     disabled: 'Visualizer disabled',
@@ -2564,7 +2564,7 @@ export default {
     step1Title: 'Upload Audio',
     step1Text: 'Drag and drop an audio file or click to select.',
     step2Title: 'Choose Visualizer',
-    step2Text: 'Choose from over 100 different visualizer effects.',
+    step2Text: 'Choose from over 150 different visualizer effects.',
     step3Title: 'Customize',
     step3Text: 'Adjust colors, size and position to your liking.',
     step4Title: 'Record',

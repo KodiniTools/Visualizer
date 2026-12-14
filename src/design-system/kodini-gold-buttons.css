@@ -1,26 +1,293 @@
 /* ==========================================================================
-   Gefüllte Gold-Buttons · dunkelgold mit weisser Schrift und Verlauf
+   Gefüllte Gold-Buttons · Hellgold (Kodini 14.12.2026)
    --------------------------------------------------------------------------
-   Einheitlich mit den übrigen KodiniTools (Equalizer-19-Muster): Fläche
-   #8f6320 als Rückfall, darüber der dreistufige Verlauf. Jeder Stopp erreicht
-   mit Weiss mindestens 4,5:1. Gilt in Hell und Dunkel, auch dort, wo die App
-   im hellen Theme bisher einen blauen Akzent hatte.
+   Werte identisch zu Kodinitools-Home #568 und Alarmtool #119.
+   - Dunkel: Hellgold-Verlauf, Schrift #2a1a04 (6,9–12,7:1).
+   - Hell:   Hellgold-Verlauf, weisse Schrift mit geschlossener 1-px-Kontur
+             #2a1a04 (Kontur gegen Gold 6,9–13,9:1, Weiss gegen Kontur
+             16,8:1; WCAG 2.2 „contrast ratio“, Note 5), Rahmen #7a5218
+             gegen helle Seiten ≥ 6,3:1 (1.4.11).
+   Zustände: Hover, Gedrückt, Fokusring (3 px, 3 px Abstand), Deaktiviert,
+   Windows-Kontrastmodus.
 
    #app hebt die Spezifität über die scoped Styles der Seiten und Komponenten.
    Flach bleiben bewusst: Schalter, Slider, Fortschritt, Abzeichen, Checkboxen.
    ========================================================================== */
-:root {
-  --kt-gold-fill: #8f6320;
-  --kt-gold-fill-hover: #7d561c;
-  --kt-on-gold-fill: #ffffff;
-  --kt-gold-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --kt-gold-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+:root,
+[data-theme='dark'] {
+  --btn-gold-1: #f1deba;
+  --btn-gold-2: #e3c798;
+  --btn-gold-3: #d3ab6f;
+  --btn-gold-hover-1: #e6cca0;
+  --btn-gold-hover-2: #d8b37a;
+  --btn-gold-hover-3: #cc9e5c;
+  --btn-gold-active-1: #d8b37a;
+  --btn-gold-active-2: #d0a464;
+  --btn-gold-active-3: #cc9e5c;
+  --btn-gold-bg: linear-gradient(
+    180deg,
+    var(--btn-gold-1) 0%,
+    var(--btn-gold-2) 45%,
+    var(--btn-gold-3) 100%
+  );
+  --btn-gold-bg-hover: linear-gradient(
+    180deg,
+    var(--btn-gold-hover-1) 0%,
+    var(--btn-gold-hover-2) 45%,
+    var(--btn-gold-hover-3) 100%
+  );
+  --btn-gold-bg-active: linear-gradient(
+    180deg,
+    var(--btn-gold-active-1) 0%,
+    var(--btn-gold-active-2) 50%,
+    var(--btn-gold-active-3) 100%
+  );
+  --btn-gold-ink: #2a1a04;
+  --btn-gold-text: #2a1a04;
+  --btn-gold-contour: none;
+  --btn-gold-icon-contour: none;
+  --btn-gold-border: #d3ab6f;
+  --btn-gold-focus: #f1deba;
+  --btn-gold-shadow: 0 6px 20px rgba(212, 162, 87, 0.22);
+  --btn-gold-shadow-active: inset 0 2px 4px rgba(42, 26, 4, 0.28);
+  --btn-gold-disabled-bg: #3a3324;
+  --btn-gold-disabled-text: #cbbd9c;
+  --btn-gold-disabled-border: #6f6045;
+}
+
+[data-theme='light'] {
+  --btn-gold-1: #f7e8c9;
+  --btn-gold-2: #ecd6ae;
+  --btn-gold-3: #dcba85;
+  --btn-gold-hover-1: #efdcb6;
+  --btn-gold-hover-2: #e0c290;
+  --btn-gold-hover-3: #d2a96b;
+  --btn-gold-active-1: #e0c290;
+  --btn-gold-active-2: #d2a96b;
+  --btn-gold-active-3: #cc9e5c;
+  --btn-gold-bg: linear-gradient(
+    180deg,
+    var(--btn-gold-1) 0%,
+    var(--btn-gold-2) 45%,
+    var(--btn-gold-3) 100%
+  );
+  --btn-gold-bg-hover: linear-gradient(
+    180deg,
+    var(--btn-gold-hover-1) 0%,
+    var(--btn-gold-hover-2) 45%,
+    var(--btn-gold-hover-3) 100%
+  );
+  --btn-gold-bg-active: linear-gradient(
+    180deg,
+    var(--btn-gold-active-1) 0%,
+    var(--btn-gold-active-2) 50%,
+    var(--btn-gold-active-3) 100%
+  );
+  --btn-gold-ink: #2a1a04;
+  --btn-gold-text: #ffffff;
+  --btn-gold-contour:
+    1px 0 0 var(--btn-gold-ink), -1px 0 0 var(--btn-gold-ink), 0 1px 0 var(--btn-gold-ink),
+    0 -1px 0 var(--btn-gold-ink), 1px 1px 0 var(--btn-gold-ink), -1px 1px 0 var(--btn-gold-ink),
+    1px -1px 0 var(--btn-gold-ink), -1px -1px 0 var(--btn-gold-ink);
+  --btn-gold-icon-contour: drop-shadow(1px 0 0 var(--btn-gold-ink))
+    drop-shadow(-1px 0 0 var(--btn-gold-ink)) drop-shadow(0 1px 0 var(--btn-gold-ink))
+    drop-shadow(0 -1px 0 var(--btn-gold-ink));
+  --btn-gold-border: #7a5218;
+  --btn-gold-focus: #0058a0;
+  --btn-gold-shadow: 0 2px 8px rgba(122, 82, 24, 0.22);
+  --btn-gold-shadow-active: inset 0 2px 4px rgba(42, 26, 4, 0.28);
+  --btn-gold-disabled-bg: #ece4d0;
+  --btn-gold-disabled-text: #5c4a2c;
+  --btn-gold-disabled-border: #8a7a5c;
+}
+
+/* Gefüllte Buttons: Primäraktionen und der jeweils gewählte Knopf einer
+   Auswahlgruppe (wie der aktive Reiter auf der Startseite). */
+#app
+  :is(
+    .kt-btn-gold,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .landing-page .landing-header-cta,
+    .landing-page .lp-btn-hero,
+    .landing-page .btn-primary,
+    .blog-page .nav-cta,
+    .blog-page .toc-cta,
+    .blog-page .btn-primary,
+    .internal-landing .btn-primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset,
+    .source-btn.active,
+    .preset-btn.active,
+    .toggle-btn.active,
+    .visualizer-btn.active,
+    .format-btn.active,
+    .flip-button.active
+  ) {
+  border: 1px solid var(--btn-gold-border);
+  background-color: var(--btn-gold-2);
+  background-image: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  text-shadow: var(--btn-gold-contour);
+  box-shadow: var(--btn-gold-shadow);
 }
 
 #app
   :is(
+    .kt-btn-gold,
     .ui-button--primary,
     .ui-icon-button--primary,
+    .landing-page .landing-header-cta,
+    .landing-page .lp-btn-hero,
+    .landing-page .btn-primary,
+    .blog-page .nav-cta,
+    .blog-page .toc-cta,
+    .blog-page .btn-primary,
+    .internal-landing .btn-primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset,
+    .source-btn.active,
+    .preset-btn.active,
+    .toggle-btn.active,
+    .visualizer-btn.active,
+    .format-btn.active,
+    .flip-button.active
+  )
+  svg {
+  filter: var(--btn-gold-icon-contour);
+}
+
+#app
+  :is(
+    .kt-btn-gold,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .landing-page .landing-header-cta,
+    .landing-page .lp-btn-hero,
+    .landing-page .btn-primary,
+    .blog-page .nav-cta,
+    .blog-page .toc-cta,
+    .blog-page .btn-primary,
+    .internal-landing .btn-primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset,
+    .source-btn.active,
+    .preset-btn.active,
+    .toggle-btn.active,
+    .visualizer-btn.active,
+    .format-btn.active,
+    .flip-button.active
+  ):hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--btn-gold-border);
+  background-color: var(--btn-gold-hover-2);
+  background-image: var(--btn-gold-bg-hover);
+  color: var(--btn-gold-text);
+}
+
+#app
+  :is(
+    .kt-btn-gold,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .landing-page .landing-header-cta,
+    .landing-page .lp-btn-hero,
+    .landing-page .btn-primary,
+    .blog-page .nav-cta,
+    .blog-page .toc-cta,
+    .blog-page .btn-primary,
+    .internal-landing .btn-primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset,
+    .source-btn.active,
+    .preset-btn.active,
+    .toggle-btn.active,
+    .visualizer-btn.active,
+    .format-btn.active,
+    .flip-button.active
+  ):active:not(:disabled, [aria-disabled='true']) {
+  background-color: var(--btn-gold-active-2);
+  background-image: var(--btn-gold-bg-active);
+  box-shadow: var(--btn-gold-shadow-active);
+}
+
+#app
+  :is(
+    .kt-btn-gold,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .landing-page .landing-header-cta,
+    .landing-page .lp-btn-hero,
+    .landing-page .btn-primary,
+    .blog-page .nav-cta,
+    .blog-page .toc-cta,
+    .blog-page .btn-primary,
+    .internal-landing .btn-primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset,
+    .source-btn.active,
+    .preset-btn.active,
+    .toggle-btn.active,
+    .visualizer-btn.active,
+    .format-btn.active,
+    .flip-button.active
+  ):focus-visible {
+  outline: 3px solid var(--btn-gold-focus);
+  outline-offset: 3px;
+}
+
+#app
+  :is(
+    .kt-btn-gold,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset
+  ):is(:disabled, [aria-disabled='true']) {
+  border: 1px dashed var(--btn-gold-disabled-border);
+  background-color: var(--btn-gold-disabled-bg);
+  background-image: none;
+  color: var(--btn-gold-disabled-text);
+  text-shadow: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+#app
+  :is(
+    .kt-btn-gold,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .handoff-banner__accept,
+    .btn-screenshot,
+    .btn-add-gallery,
+    .btn-save-preset,
+    .btn-load-preset
+  ):is(:disabled, [aria-disabled='true'])
+  svg {
+  filter: none;
+}
+
+/* Touch-Ziele: Seiten-CTAs mindestens 44 px hoch (WCAG 2.5.5). */
+#app
+  :is(
     .landing-page .landing-header-cta,
     .landing-page .lp-btn-hero,
     .landing-page .btn-primary,
@@ -29,23 +296,65 @@
     .blog-page .btn-primary,
     .internal-landing .btn-primary
   ) {
-  border-color: transparent;
-  background: var(--kt-gold-fill) var(--kt-gold-grad);
-  color: var(--kt-on-gold-fill);
+  min-height: 44px;
+  box-sizing: border-box;
 }
 
-#app
-  :is(
-    .ui-button--primary,
-    .ui-icon-button--primary,
-    .landing-page .landing-header-cta,
-    .landing-page .lp-btn-hero,
-    .landing-page .btn-primary,
-    .blog-page .nav-cta,
-    .blog-page .toc-cta,
-    .blog-page .btn-primary,
-    .internal-landing .btn-primary
-  ):hover:not(:disabled) {
-  background: var(--kt-gold-fill-hover) var(--kt-gold-grad-hover);
-  color: var(--kt-on-gold-fill);
+/* Windows-Kontrastmodus: Systemfarben, keine Kontur, sichtbarer Rahmen. */
+@media (forced-colors: active) {
+  #app
+    :is(
+      .kt-btn-gold,
+      .ui-button--primary,
+      .ui-icon-button--primary,
+      .landing-page .landing-header-cta,
+      .landing-page .lp-btn-hero,
+      .landing-page .btn-primary,
+      .blog-page .nav-cta,
+      .blog-page .toc-cta,
+      .blog-page .btn-primary,
+      .internal-landing .btn-primary,
+      .handoff-banner__accept,
+      .btn-screenshot,
+      .btn-add-gallery,
+      .btn-save-preset,
+      .btn-load-preset,
+      .source-btn.active,
+      .preset-btn.active,
+      .toggle-btn.active,
+      .visualizer-btn.active,
+      .format-btn.active,
+      .flip-button.active
+    ) {
+    border-color: ButtonText;
+    text-shadow: none;
+  }
+
+  #app
+    :is(
+      .kt-btn-gold,
+      .ui-button--primary,
+      .ui-icon-button--primary,
+      .landing-page .landing-header-cta,
+      .landing-page .lp-btn-hero,
+      .landing-page .btn-primary,
+      .blog-page .nav-cta,
+      .blog-page .toc-cta,
+      .blog-page .btn-primary,
+      .internal-landing .btn-primary,
+      .handoff-banner__accept,
+      .btn-screenshot,
+      .btn-add-gallery,
+      .btn-save-preset,
+      .btn-load-preset,
+      .source-btn.active,
+      .preset-btn.active,
+      .toggle-btn.active,
+      .visualizer-btn.active,
+      .format-btn.active,
+      .flip-button.active
+    )
+    svg {
+    filter: none;
+  }
 }

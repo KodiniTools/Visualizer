@@ -42,7 +42,11 @@
             maxlength="30"
             @keydown.enter="saveCurrent"
           />
-          <button class="btn-save" :disabled="!newPresetName.trim()" @click="saveCurrent">
+          <button
+            class="btn-save kt-btn-gold"
+            :disabled="!newPresetName.trim()"
+            @click="saveCurrent"
+          >
             💾 {{ t('presets.save') }}
           </button>
         </div>

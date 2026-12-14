@@ -1243,13 +1243,7 @@ body > header:first-of-type * {
   color: inherit !important;
 }
 
-/* Allow nav controls to use their own colors */
-.global-nav .global-nav-lang-btn.active {
-  color: #ffffff !important;
-}
-[data-theme='dark'] .global-nav .global-nav-lang-btn.active {
-  color: #0c0c10 !important;
-}
+/* Sprachumschalter (.global-nav-lang-*): nur zentral im Home-Partial gestylt (Hellgold). */
 
 /* Spezifische Überschreibung für schwarze Schrift in SSI Partials */
 .global-nav span,

@@ -110,6 +110,18 @@ describe('LandingPage – passende KodiniTools', () => {
   })
 })
 
+describe('LandingPage – ohne Icons und Symbole (Kodini 17.12.2026)', () => {
+  it('enthält keine SVG-Icons, Pfeile oder Emojis', () => {
+    // Ausnahme: Pause/Weiter-Knöpfe der Live-Vorschau sind Bedienelemente.
+    const svgs = wrapper.findAll('svg').filter((svg) => !svg.element.closest('.hero-showcase'))
+    expect(svgs).toHaveLength(0)
+    expect(wrapper.find('.lp-feature-icon').exists()).toBe(false)
+    const text = wrapper.text()
+    expect(text).not.toMatch(/[→▶►]/)
+    expect(text).not.toMatch(/\p{Extended_Pictographic}/u)
+  })
+})
+
 describe('Landing-Texte – Typografie', () => {
   const landingTexts = (lang: typeof de | typeof en) =>
     JSON.stringify([

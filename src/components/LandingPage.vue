@@ -13,18 +13,6 @@
           <a href="#blog" class="nav-link">{{ t('blog.nav.blog') }}</a>
         </nav>
         <router-link to="/app" class="landing-header-cta">
-          <svg
-            viewBox="0 0 24 24"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <polygon points="5 3 19 12 5 21 5 3" />
-          </svg>
           <span>{{ content.hero.cta }}</span>
         </router-link>
       </div>
@@ -42,9 +30,7 @@
           </h1>
           <p class="lp-hero-subtitle">{{ t('hero.tagline') }}</p>
           <p class="lp-hero-description">{{ content.hero.subtitle }}</p>
-          <router-link to="/app" class="lp-btn-hero"
-            >{{ content.hero.cta }}<span aria-hidden="true">&nbsp;→</span></router-link
-          >
+          <router-link to="/app" class="lp-btn-hero">{{ content.hero.cta }}</router-link>
         </div>
         <div class="lp-hero-media">
           <HeroVisualizerShowcase />
@@ -58,9 +44,6 @@
         <h2 class="lp-section-title">{{ content.features.title }}</h2>
         <div class="lp-grid">
           <div v-for="(card, index) in featureCards" :key="index" class="lp-card lp-feature-card">
-            <div class="lp-feature-icon">
-              <component :is="card.icon" />
-            </div>
             <h3>{{ card.title }}</h3>
             <p>{{ card.description }}</p>
           </div>
@@ -178,21 +161,6 @@
             <p class="blog-card-description">{{ article.description }}</p>
             <span class="blog-card-link">
               {{ t('blogArticles.readMore') }}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
             </span>
           </div>
         </a>
@@ -212,9 +180,7 @@
           >
             <h3>{{ tool.title }}</h3>
             <p>{{ tool.description }}</p>
-            <span class="lp-related-link"
-              >{{ t('relatedTools.open') }}<span aria-hidden="true">&nbsp;→</span></span
-            >
+            <span class="lp-related-link">{{ t('relatedTools.open') }}</span>
           </a>
         </div>
       </div>
@@ -226,21 +192,6 @@
         <h2 class="cta-title">{{ content.cta.title }}</h2>
         <p class="cta-subtitle">{{ content.cta.subtitle }}</p>
         <router-link to="/app" class="btn-primary btn-large">
-          <span class="btn-icon">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-          </span>
           {{ content.cta.button }}
         </router-link>
       </div>
@@ -263,7 +214,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, h, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
@@ -364,107 +315,15 @@ onUnmounted(() => {
   }
 })
 
-// Feature icons as render functions
-const MusicIcon = () =>
-  h(
-    'svg',
-    {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: 28,
-      height: 28,
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': 2,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    },
-    [
-      h('path', { d: 'M9 18V5l12-2v13' }),
-      h('circle', { cx: 6, cy: 18, r: 3 }),
-      h('circle', { cx: 18, cy: 16, r: 3 }),
-    ],
-  )
-
-const GridIcon = () =>
-  h(
-    'svg',
-    {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: 28,
-      height: 28,
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': 2,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    },
-    [
-      h('rect', { x: 2, y: 2, width: 20, height: 20, rx: 2.18, ry: 2.18 }),
-      h('line', { x1: 7, y1: 2, x2: 7, y2: 22 }),
-      h('line', { x1: 17, y1: 2, x2: 17, y2: 22 }),
-      h('line', { x1: 2, y1: 12, x2: 22, y2: 12 }),
-    ],
-  )
-
-const VideoIcon = () =>
-  h(
-    'svg',
-    {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: 28,
-      height: 28,
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': 2,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    },
-    [
-      h('polygon', { points: '23 7 16 12 23 17 23 7' }),
-      h('rect', { x: 1, y: 5, width: 15, height: 14, rx: 2, ry: 2 }),
-    ],
-  )
-
-const EditIcon = () =>
-  h(
-    'svg',
-    {
-      xmlns: 'http://www.w3.org/2000/svg',
-      width: 28,
-      height: 28,
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      'stroke-width': 2,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    },
-    [
-      h('path', { d: 'M12 20h9' }),
-      h('path', { d: 'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z' }),
-    ],
-  )
-
 // Computed feature cards - Texte aus dem Landing-Content-Store (Admin-Overrides
-// mit i18n-Fallback), Icons/Gradients bleiben fest.
+// mit i18n-Fallback). Bewusst ohne Icons/Symbole (Kodini 17.12.2026).
 /** Hero-Titel zweifarbig (Kodini 26.11.2026): erstes Wort Gold, der Rest Logo-Blau. */
 const heroTitle = computed(() => {
   const [first = '', ...rest] = String(t('hero.badge')).trim().split(/\s+/)
   return { first, rest: rest.join(' ') }
 })
 
-const featureCards = computed(() => {
-  const cards = content.value.features.cards
-  const icons = [MusicIcon, GridIcon, VideoIcon, EditIcon]
-
-  return cards.map((card, index) => ({
-    ...card,
-    icon: icons[index],
-  }))
-})
+const featureCards = computed(() => content.value.features.cards)
 
 // Computed FAQ items - Texte aus dem Landing-Content-Store (Admin-Overrides
 // mit i18n-Fallback).
@@ -623,12 +482,6 @@ function toggleFaq(index: number) {
 .btn-large {
   padding: 20px 44px;
   font-size: var(--ds-text-xl);
-}
-
-.btn-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* Section Styling */
@@ -1044,9 +897,6 @@ function toggleFaq(index: number) {
 @media (max-width: 380px) {
   .landing-header-cta {
     padding-inline: 9px;
-  }
-  .landing-header-cta svg {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1523,23 +1373,6 @@ function toggleFaq(index: number) {
 }
 .lp-card:hover {
   border-color: var(--ds-border-strong);
-}
-.lp-feature-icon {
-  font-size: var(--ds-text-xl);
-  line-height: var(--ds-leading);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-control-lg);
-  height: var(--ds-control-lg);
-  margin-bottom: var(--ds-space-3);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-surface-2);
-  color: var(--ds-text);
-}
-.lp-feature-icon :deep(svg) {
-  width: 20px;
-  height: 20px;
 }
 .lp-card h3 {
   margin: 0 0 var(--ds-space-2);

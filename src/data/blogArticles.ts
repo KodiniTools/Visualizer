@@ -63,8 +63,8 @@ export const blogArticles = [
       en: 'Visualizer Effects: 170+ Audio Visualizations, Multi-Layer & Beat Reactions in Your Browser',
     },
     description: {
-      de: 'GPU-Effekte von Balken über Lichtstrahlen bis Mandala, Portrait-Effekte für eigene Bilder, mehrere Ebenen mit Mischmodi, Beat-Punch und Onset-Reaktionen – kostenlos, ohne Upload.',
-      en: 'GPU effects from bars to light rays to mandalas, portrait effects for your own images, multiple layers with blend modes, beat punch and onset reactions — free, no upload.',
+      de: 'GPU-Effekte von Balken über Lichtstrahlen bis Mandala, Portrait-Effekte für eigene Bilder, mehrere Ebenen mit Mischmodi, Beat-Punch und Onset-Reaktionen – kostenlos im Browser.',
+      en: 'GPU effects from bars to light rays to mandalas, portrait effects for your own images, multiple layers with blend modes, beat punch and onset reactions — free in your browser.',
     },
   },
   {

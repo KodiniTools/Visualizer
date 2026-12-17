@@ -59,8 +59,8 @@ export const blogArticles = [
       en: 'https://kodinitools.com/image/visualizer-blog-3.png',
     },
     title: {
-      de: 'Visualizer-Effekte: Über 130 Audio-Visualisierungen, Multi-Layer & Beat-Reaktionen im Browser',
-      en: 'Visualizer Effects: 130+ Audio Visualizations, Multi-Layer & Beat Reactions in Your Browser',
+      de: 'Visualizer-Effekte: Über 170 Audio-Visualisierungen, Multi-Layer & Beat-Reaktionen im Browser',
+      en: 'Visualizer Effects: 170+ Audio Visualizations, Multi-Layer & Beat Reactions in Your Browser',
     },
     description: {
       de: 'GPU-Effekte von Balken über Lichtstrahlen bis Mandala, Portrait-Effekte für eigene Bilder, mehrere Ebenen mit Mischmodi, Beat-Punch und Onset-Reaktionen – kostenlos, ohne Upload.',

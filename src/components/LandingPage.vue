@@ -101,6 +101,20 @@
       </div>
     </section>
 
+    <!-- Anleitung in drei Schritten (Kodini 17.12.2026): zwischen Funktionen und FAQ -->
+    <section id="how-to" class="lp-howto" aria-labelledby="lp-howto-title">
+      <div class="lp-container">
+        <h2 id="lp-howto-title" class="lp-section-title">{{ t('howTo.title') }}</h2>
+        <ol class="lp-grid lp-steps">
+          <li v-for="(step, index) in howToSteps" :key="index" class="lp-card lp-step">
+            <span class="lp-step-number" aria-hidden="true">{{ index + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- FAQ Section -->
     <section id="faq" class="lp-faq">
       <div class="lp-container">
@@ -182,6 +196,27 @@
             </span>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- Passende KodiniTools (Kodini 17.12.2026): Cross-Links nach den Blog-Tipps -->
+    <section class="lp-related" aria-labelledby="lp-related-title">
+      <div class="lp-container">
+        <h2 id="lp-related-title" class="lp-section-title">{{ t('relatedTools.title') }}</h2>
+        <div class="lp-grid">
+          <a
+            v-for="tool in relatedTools"
+            :key="tool.url"
+            :href="tool.url"
+            class="lp-card lp-related-card"
+          >
+            <h3>{{ tool.title }}</h3>
+            <p>{{ tool.description }}</p>
+            <span class="lp-related-link"
+              >{{ t('relatedTools.open') }}<span aria-hidden="true">&nbsp;→</span></span
+            >
+          </a>
+        </div>
       </div>
     </section>
 
@@ -445,6 +480,31 @@ const benefitItems = computed<BenefitItem[]>(() => {
   void locale.value
   const items = t('benefits.items') as unknown
   return Array.isArray(items) ? (items as BenefitItem[]) : []
+})
+
+interface HowToStep {
+  title: string
+  description: string
+}
+
+/** Anleitung in drei Schritten (Kodini 17.12.2026); Texte aus i18n. */
+const howToSteps = computed<HowToStep[]>(() => {
+  void locale.value
+  const steps = t('howTo.steps') as unknown
+  return Array.isArray(steps) ? (steps as HowToStep[]) : []
+})
+
+interface RelatedTool {
+  title: string
+  description: string
+  url: string
+}
+
+/** Passende KodiniTools (Audio-Normalizer, Audio-Schneider, Audio-Konverter); Texte und URLs aus i18n. */
+const relatedTools = computed<RelatedTool[]>(() => {
+  void locale.value
+  const items = t('relatedTools.items') as unknown
+  return Array.isArray(items) ? (items as RelatedTool[]) : []
 })
 
 // Blog-Karten: Beiträge aus src/data/blogArticles.js in der aktiven Sprache,
@@ -1425,9 +1485,11 @@ function toggleFaq(index: number) {
   box-shadow: none;
 }
 
-/* Funktionen, Vorteile, FAQ */
+/* Funktionen, Vorteile, Anleitung, FAQ, passende Tools */
 .lp-features,
 .lp-benefits,
+.lp-howto,
+.lp-related,
 .lp-faq {
   flex-shrink: 0;
   padding-block: clamp(var(--ds-space-8), 5vw, var(--ds-space-16));
@@ -1490,6 +1552,52 @@ function toggleFaq(index: number) {
   font-size: var(--ds-text-md);
   line-height: var(--ds-leading);
   color: var(--ds-text-2);
+}
+/* Anleitung in drei Schritten */
+.lp-howto {
+  scroll-margin-top: var(--lp-header-offset);
+}
+.lp-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-control-lg);
+  height: var(--ds-control-lg);
+  margin-bottom: var(--ds-space-3);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+  font-size: var(--ds-text-lg);
+  line-height: 1;
+}
+/* Passende KodiniTools */
+.lp-related {
+  background: var(--ds-surface-1);
+  border-top: var(--ds-border-width) solid var(--ds-border);
+  border-bottom: var(--ds-border-width) solid var(--ds-border);
+}
+.lp-related-card {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.lp-related-card p {
+  flex: 1;
+}
+.lp-related-card:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+.lp-related-link {
+  margin-top: var(--ds-space-3);
+  font-size: var(--ds-text-md);
+  color: var(--ds-heading-accent);
 }
 .lp-faq-list {
   display: flex;

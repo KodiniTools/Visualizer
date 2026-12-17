@@ -62,9 +62,9 @@ export default {
         description: 'Work directly in your browser, with no download and no sign-up.',
       },
       {
-        title: 'Privacy guaranteed',
+        title: 'Audio stays in your browser',
         description:
-          'Your audio files are processed locally in your browser and never uploaded to our servers.',
+          'Your audio files are processed locally in your browser. Only converting a recording to MP4 or GIF and the HQ export run through our server. To stay fully local, use the WebM download or the offline export as MP4.',
       },
       {
         title: 'Completely free',
@@ -116,7 +116,7 @@ export default {
       {
         question: 'Are my audio files uploaded to a server?',
         answer:
-          'No, your audio files are processed locally in your browser and are not uploaded to our servers. Only if you have a finished recording converted to MP4 or GIF is that video sent to our server for the conversion.',
+          'Not while loading and editing: your audio files are processed locally in your browser. If you have a recording converted to MP4 or GIF (including automatically after recording) or use the HQ export, the recorded video including its sound is sent to our server for that. To export without any server transfer, use the WebM download or the offline export as MP4.',
       },
       {
         question: 'Which browsers are supported?',
@@ -126,7 +126,7 @@ export default {
       {
         question: 'How do I export my video?',
         answer:
-          'Open “Recording & export”, click “Prepare” and “Start”, play your music and end the recording with “Stop”. Then save the video as an MP4 or WebM file. Alternatively, the offline export renders the track frame by frame as MP4, without a live recording.',
+          'Open “Recording & export”, click “Prepare” and “Start”, play your music and end the recording with “Stop”. Then save the video as a WebM file or as an MP4, which is converted on our server. Alternatively, the offline export renders the track frame by frame as MP4 right in your browser, without a live recording and without a server.',
       },
       {
         question: 'Can I play the Visualizer without music?',
@@ -157,7 +157,7 @@ export default {
       {
         title: 'Record & save',
         description:
-          'Start the recording under “Recording & export”, play your track and stop at the end. Then save your video as an MP4 file – or use the offline export, which renders the track frame by frame as MP4.',
+          'Start the recording under “Recording & export”, play your track and stop at the end. Then save your video as an MP4 file (converted on our server) – or use the offline export, which renders the track frame by frame as MP4 right in your browser.',
       },
     ],
   },

@@ -62,9 +62,9 @@ export default {
         description: 'Arbeite direkt im Browser, ohne Download und ohne Anmeldung.',
       },
       {
-        title: 'Datenschutz garantiert',
+        title: 'Audio bleibt im Browser',
         description:
-          'Deine Audiodateien werden lokal in deinem Browser verarbeitet und nicht auf unsere Server hochgeladen.',
+          'Deine Audiodateien werden lokal in deinem Browser verarbeitet. Nur die MP4- und GIF-Umwandlung einer Aufnahme sowie der HQ-Export laufen über unseren Server. Ganz lokal bleibst du mit dem WebM-Download oder dem Offline-Export als MP4.',
       },
       {
         title: 'Komplett kostenlos',
@@ -117,7 +117,7 @@ export default {
       {
         question: 'Werden meine Audiodateien auf einen Server hochgeladen?',
         answer:
-          'Nein, deine Audiodateien werden lokal in deinem Browser verarbeitet und nicht auf unsere Server hochgeladen. Nur wenn du eine fertige Aufnahme in MP4 oder GIF umwandeln lässt, wird dieses Video dafür an unseren Server übertragen.',
+          'Beim Laden und Bearbeiten nicht: Deine Audiodateien werden lokal in deinem Browser verarbeitet. Lässt du eine Aufnahme in MP4 oder GIF umwandeln (auch automatisch nach der Aufnahme) oder nutzt du den HQ-Export, wird das aufgenommene Video samt Ton dafür an unseren Server übertragen. Ohne Server-Übertragung exportierst du mit dem WebM-Download oder dem Offline-Export als MP4.',
       },
       {
         question: 'Welche Browser werden unterstützt?',
@@ -127,7 +127,7 @@ export default {
       {
         question: 'Wie exportiere ich mein Video?',
         answer:
-          'Öffne „Aufnahme & Export“, klicke auf „Vorbereiten“ und „Start“, spiele deine Musik ab und beende die Aufnahme mit „Stop“. Danach speicherst du das Video als MP4- oder WebM-Datei. Alternativ rendert der Offline-Export den Track Bild für Bild als MP4, ganz ohne Live-Aufnahme.',
+          'Öffne „Aufnahme & Export“, klicke auf „Vorbereiten“ und „Start“, spiele deine Musik ab und beende die Aufnahme mit „Stop“. Danach speicherst du das Video als WebM-Datei oder als MP4, das dafür auf unserem Server umgewandelt wird. Alternativ rendert der Offline-Export den Track Bild für Bild direkt im Browser als MP4, ganz ohne Live-Aufnahme und ohne Server.',
       },
       {
         question: 'Kann ich den Visualizer ohne Musik abspielen?',
@@ -158,7 +158,7 @@ export default {
       {
         title: 'Aufnehmen & speichern',
         description:
-          'Starte unter „Aufnahme & Export“ die Aufnahme, spiele deinen Track ab und stoppe am Ende. Danach speicherst du dein Video als MP4-Datei – oder du nutzt den Offline-Export, der den Track Bild für Bild als MP4 rendert.',
+          'Starte unter „Aufnahme & Export“ die Aufnahme, spiele deinen Track ab und stoppe am Ende. Danach speicherst du dein Video als MP4-Datei (Umwandlung auf unserem Server) – oder du nutzt den Offline-Export, der den Track Bild für Bild direkt im Browser als MP4 rendert.',
       },
     ],
   },

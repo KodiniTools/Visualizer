@@ -2,11 +2,11 @@ export default {
   // ========== LANDING PAGE ==========
   hero: {
     badge: 'Audio Visualizer',
-    tagline: 'Kostenloser Audio-Visualizer für den Browser',
+    tagline: 'Musikvideos und Podcast-Visualisierungen direkt im Browser erstellen',
     title: 'Verwandle deine Musik in visuelle Kunst:',
     titleHighlight: 'Kostenloser Audio-Visualizer für den Browser',
     subtitle:
-      'Bringe deine Tracks, Podcasts und Audio-Aufnahmen auf das nächste Level. Erstelle im Handumdrehen beeindruckende Audio-Visualisierungen für Social Media, YouTube und Musikvideos – 100 % kostenlos, ohne Anmeldung und direkt in deinem Browser.',
+      'Erstelle aus deinen Tracks, Podcasts oder Sprachaufnahmen audio-reaktive Videos für YouTube, TikTok, Instagram Reels und Tutorials. Wähle Format, Visualisierung, eigene Texte oder Bilder und exportiere dein Video als MP4 – kostenlos, ohne Anmeldung und direkt im Browser.',
     cta: 'Visualizer starten',
     learnMore: 'Mehr erfahren',
     showcase: {
@@ -38,14 +38,14 @@ export default {
     subtitle: 'Alles was du brauchst, um professionelle Audio-Visualisierungen zu erstellen',
     cards: [
       {
-        title: '150+ Visualizer',
+        title: '170+ Visualizer',
         description:
-          'Wähle aus einer großen Sammlung von einzigartigen Audio-Visualisierungen - von klassischen Wellenformen bis zu spektakulären 3D-Effekten.',
+          'Wähle aus über 170 Audio-Visualisierungen – von klassischen Wellenformen bis zu GPU-Effekten in 3D.',
       },
       {
         title: 'Social Media Formate',
         description:
-          'Vordefinierte Canvas-Größen für TikTok, Instagram Reels, YouTube Shorts und mehr - perfekt optimiert für jede Plattform.',
+          'Vordefinierte Canvas-Größen für TikTok, Instagram Reels, YouTube Shorts und mehr – passend für jede Plattform.',
       },
       {
         title: 'Text & Bilder',
@@ -78,7 +78,7 @@ export default {
       {
         title: 'Export als MP4',
         description:
-          'Aufnahme starten, Musik abspielen, stoppen: Das Video wird als MP4-Datei heruntergeladen.',
+          'Aufnahme starten, Musik abspielen, stoppen: Danach speicherst du das Video als MP4-Datei.',
       },
       {
         title: 'Läuft in jedem aktuellen Browser',
@@ -107,17 +107,17 @@ export default {
       {
         question: 'Welche Audioformate werden unterstützt?',
         answer:
-          'Der Visualizer unterstützt alle gängigen Audioformate wie MP3, WAV, OGG, FLAC und mehr. Du kannst deine Audiodateien einfach per Drag & Drop hochladen.',
+          'Der Visualizer unterstützt alle gängigen Audioformate wie MP3, WAV, OGG, FLAC und mehr. Du kannst deine Audiodateien einfach per Drag & Drop in den Visualizer laden.',
       },
       {
         question: 'Kann ich die Videos für kommerzielle Zwecke nutzen?',
         answer:
-          'Ja, alle mit dem Visualizer erstellten Videos kannst du uneingeschränkt für private und kommerzielle Zwecke nutzen - auf YouTube, TikTok, Instagram oder anderen Plattformen.',
+          'Ja, alle mit dem Visualizer erstellten Videos kannst du uneingeschränkt für private und kommerzielle Zwecke nutzen – auf YouTube, TikTok, Instagram oder anderen Plattformen.',
       },
       {
         question: 'Werden meine Audiodateien auf einen Server hochgeladen?',
         answer:
-          'Nein, alle Verarbeitung findet lokal in deinem Browser statt. Deine Audiodateien werden niemals auf unsere Server hochgeladen - deine Daten bleiben privat.',
+          'Nein, deine Audiodateien werden lokal in deinem Browser verarbeitet und nicht auf unsere Server hochgeladen. Nur wenn du eine fertige Aufnahme in MP4 oder GIF umwandeln lässt, wird dieses Video dafür an unseren Server übertragen.',
       },
       {
         question: 'Welche Browser werden unterstützt?',
@@ -127,7 +127,7 @@ export default {
       {
         question: 'Wie exportiere ich mein Video?',
         answer:
-          'Klicke einfach auf den "Aufnehmen"-Button, spiele deine Musik ab, und der Visualizer nimmt automatisch alles auf. Nach dem Stoppen wird das Video als MP4-Datei heruntergeladen.',
+          'Öffne „Aufnahme & Export“, klicke auf „Vorbereiten“ und „Start“, spiele deine Musik ab und beende die Aufnahme mit „Stop“. Danach speicherst du das Video als MP4- oder WebM-Datei. Alternativ rendert der Offline-Export den Track Bild für Bild als MP4, ganz ohne Live-Aufnahme.',
       },
       {
         question: 'Kann ich den Visualizer ohne Musik abspielen?',
@@ -138,8 +138,52 @@ export default {
   },
   cta: {
     title: 'Bereit zum Starten?',
-    subtitle: 'Erstelle jetzt deine erste Audio-Visualisierung - kostenlos und ohne Anmeldung.',
+    subtitle: 'Erstelle jetzt deine erste Audio-Visualisierung – kostenlos und ohne Anmeldung.',
     button: 'Visualizer starten',
+  },
+  // ========== LANDING: ANLEITUNG IN 3 SCHRITTEN ==========
+  howTo: {
+    title: 'In drei Schritten zum fertigen Video',
+    steps: [
+      {
+        title: 'Audio laden',
+        description:
+          'Ziehe deine Audiodatei (z. B. MP3, WAV, OGG oder FLAC) per Drag & Drop in den Visualizer oder füge Stille für Tutorial-Aufnahmen hinzu.',
+      },
+      {
+        title: 'Visualisierung & Format gestalten',
+        description:
+          'Wähle das passende Seitenverhältnis (z. B. 16:9 für YouTube oder 9:16 für TikTok und Reels), einen Visualizer-Stil sowie eigene Texte, Logos oder Hintergrundbilder.',
+      },
+      {
+        title: 'Aufnehmen & speichern',
+        description:
+          'Starte unter „Aufnahme & Export“ die Aufnahme, spiele deinen Track ab und stoppe am Ende. Danach speicherst du dein Video als MP4-Datei – oder du nutzt den Offline-Export, der den Track Bild für Bild als MP4 rendert.',
+      },
+    ],
+  },
+  // ========== LANDING: PASSENDE KODINITOOLS ==========
+  relatedTools: {
+    title: 'Passende KodiniTools für deinen Workflow',
+    open: 'Tool öffnen',
+    items: [
+      {
+        title: 'Audio-Normalizer',
+        description:
+          'Gleiche die Lautstärke deines Tracks oder Podcasts vor der Visualisierung an (LUFS).',
+        url: 'https://kodinitools.com/audionormalisierer/',
+      },
+      {
+        title: 'Audio-Schneider',
+        description: 'Kürze deine Audiodatei auf den Ausschnitt, den du als Video zeigen möchtest.',
+        url: 'https://kodinitools.com/audio-cutter/',
+      },
+      {
+        title: 'Audio-Konverter',
+        description: 'Wandle Audiodateien zwischen MP3, WAV, OGG, FLAC, AAC und M4A um.',
+        url: 'https://kodinitools.com/audiokonverter/',
+      },
+    ],
   },
   footer: {
     privacy: 'Datenschutz',
@@ -180,7 +224,7 @@ export default {
     reactiveBadge: 'Audio-reaktiv',
     stats: [
       {
-        value: '169',
+        value: '177',
         label: 'Visualizer',
       },
       {
@@ -203,7 +247,7 @@ export default {
     overview: [
       {
         id: 'visualizers',
-        title: '169 Visualizer',
+        title: '177 Visualizer',
         desc: '122 GPU-Presets, Laser, LED-Ziffern und -Buchstaben, Portrait-Effekte und 47 klassische Visualizer',
       },
       {
@@ -290,13 +334,13 @@ export default {
       },
       {
         id: 'visualizers',
-        nav: '169 Visualizer',
-        title: '169 Visualizer in 7 Kategorien',
+        nav: '177 Visualizer',
+        title: '177 Visualizer in 7 Kategorien',
         intro:
           'Vom GPU-beschleunigten Preset bis zum klassischen Spektrum – mit Suche nach Name und aufklappbaren Kategorien:',
         categories: [
           {
-            name: 'GPU-Presets (60)',
+            name: 'GPU-Presets (66)',
             items: ['WebGL2-beschleunigt', 'Automatischer Fallback ohne WebGL2'],
           },
           {
@@ -304,12 +348,12 @@ export default {
             items: ['Laser-Shows im Takt', 'Inklusive 5 Laser-Smileys'],
           },
           {
-            name: 'LED-Ziffern (10)',
-            items: ['Ziffern 0–9 im LED-Look'],
+            name: 'LED-Ziffern (11)',
+            items: ['Ziffern 0–9 im LED-Look', 'Zahlen, Uhrzeit und Countdown'],
           },
           {
-            name: 'LED-Buchstaben (26)',
-            items: ['Buchstaben A–Z im LED-Look'],
+            name: 'LED-Buchstaben (27)',
+            items: ['Buchstaben A–Z im LED-Look', 'Ganze Wörter und Zeilen'],
           },
           {
             name: 'LED-Rahmen (5)',
@@ -840,7 +884,7 @@ export default {
       title: 'Zusammenfassung',
       text: 'Der Audio Visualizer ist ein umfassendes, browserbasiertes Werkzeug mit:',
       items: [
-        '169 Visualizer in 7 Kategorien, Multi-Layer mit 16 Mischmodi',
+        '177 Visualizer in 7 Kategorien, Multi-Layer mit 16 Mischmodi',
         'Post-Processing: Bloom, Bewegungsspuren, Beat-Punch',
         'Bild-Slideshow mit 12 Übergängen und Einstellungen pro Bild',
         '34 audio-reaktive Text- und 32 Bild-Effekte',
@@ -861,12 +905,12 @@ export default {
     meta: {
       title: 'Blog – Audio Visualizer Pro: alle Funktionen im Überblick',
       description:
-        '169 Visualizer, Multi-Layer, Bild-Slideshow, Text- und Lauftext-Effekte, audio-reaktive Bilder, Social-Media-Formate und MP4-/GIF-Export – alle Funktionen des Audio Visualizer Pro im Überblick.',
+        '177 Visualizer, Multi-Layer, Bild-Slideshow, Text- und Lauftext-Effekte, audio-reaktive Bilder, Social-Media-Formate und MP4-/GIF-Export – alle Funktionen des Audio Visualizer Pro im Überblick.',
       keywords:
         'Audio Visualizer, Funktionen, Visualizer, Slideshow, MP4 Export, GIF Export, Beat reaktiv, Musik-Visualisierung, Browser-Tool',
       ogTitle: 'Blog – Audio Visualizer Pro',
       ogDescription:
-        '169 Visualizer, Bild-Slideshow, audio-reaktive Effekte und Video-Export – kostenlos im Browser.',
+        '177 Visualizer, Bild-Slideshow, audio-reaktive Effekte und Video-Export – kostenlos im Browser.',
     },
   },
 
@@ -884,7 +928,7 @@ export default {
     features: {
       cards: [
         {
-          title: '150+ Visualizer',
+          title: '170+ Visualizer',
           description:
             'Von klassischen Waveforms bis zu spektakulären 3D-Effekten. Wähle aus einer riesigen Sammlung einzigartiger Audio-Visualisierungen.',
         },
@@ -1318,7 +1362,7 @@ export default {
     title: 'Visualizer',
     helpTitle: 'Audio Visualizer',
     helpText:
-      'Wählen Sie einen von über 150 Visualizer-Effekten. Die Visualisierung reagiert auf die Audiowiedergabe in Echtzeit. Farbe, Intensität, Reaktion sowie Position & Größe stellen Sie in der Visualizer-Steuerung (eigenes Popover der Player-Leiste) ein.',
+      'Wählen Sie einen von über 170 Visualizer-Effekten. Die Visualisierung reagiert auf die Audiowiedergabe in Echtzeit. Farbe, Intensität, Reaktion sowie Position & Größe stellen Sie in der Visualizer-Steuerung (eigenes Popover der Player-Leiste) ein.',
     helpTip: 'Starten Sie die Musik, um die Effekte live zu sehen!',
     status: 'Status',
     disabled: 'Visualizer deaktiviert',
@@ -2575,7 +2619,7 @@ export default {
     step1Title: 'Audio hochladen',
     step1Text: 'Ziehen Sie eine Audiodatei per Drag & Drop oder klicken Sie zum Auswählen.',
     step2Title: 'Visualizer wählen',
-    step2Text: 'Wählen Sie aus über 150 verschiedenen Visualizer-Effekten.',
+    step2Text: 'Wählen Sie aus über 170 verschiedenen Visualizer-Effekten.',
     step3Title: 'Anpassen',
     step3Text: 'Passen Sie Farben, Größe und Position nach Ihren Wünschen an.',
     step4Title: 'Aufnehmen',

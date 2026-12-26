@@ -19,6 +19,21 @@ body {
   overflow: auto;
   font-family: var(--ds-font-sans);
 }
+/* Landing, Blog und interne Seite scrollen als normales Dokument. Mit der festen
+   App-Höhe von oben gäbe es zwei Scrollleisten: eine in `body` (wegen globaler
+   Navigation und Footer) und eine in der Seite selbst, die der fixierte
+   Seitenkopf verdeckt. /app behält die feste Höhe. */
+html:has(#app > :is(.landing-page, .blog-page, .internal-landing)),
+html:has(#app > :is(.landing-page, .blog-page, .internal-landing)) body {
+  height: auto;
+  overflow: visible;
+}
+html:has(#app > :is(.landing-page, .blog-page, .internal-landing)) body {
+  min-height: 100vh;
+}
+html:has(#app > :is(.landing-page, .blog-page, .internal-landing)) #app {
+  height: auto;
+}
 #app {
   height: 100%;
   background-color: var(--primary-bg);

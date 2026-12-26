@@ -1,7 +1,7 @@
 <template>
-  <div ref="pageEl" class="landing-page" :class="{ 'light-theme': !isDark }">
+  <div class="landing-page" :class="{ 'light-theme': !isDark }">
     <!-- Header with Controls -->
-    <header class="landing-header" :class="{ scrolled: isScrolled }">
+    <header class="landing-header">
       <div class="header-content">
         <!-- Logo und Schriftzug „KodiniTools“ liefert die globale Navigation (SSI); hier bewusst nicht doppelt. -->
         <nav class="header-nav" :aria-label="t('blog.nav.home')">
@@ -225,7 +225,6 @@ import LoginModal from './admin/LoginModal.vue'
 import { UiIconButton } from './ui'
 import HeroVisualizerShowcase from './landing/HeroVisualizerShowcase.vue'
 import { getBlogArticlesNewestFirst } from '../data/blogArticles'
-import { useScrollbarOffset } from '../composables/useScrollbarOffset'
 
 const { t, locale } = useI18n()
 // Base-aware (Produktion: /visualizer/), sonst 404 auf /kodini-logo.png.
@@ -259,19 +258,13 @@ const baseUrl = import.meta.env.BASE_URL
 
 const activeFaq = ref<number | null>(null)
 
-/** Die Landing scrollt in `.landing-page`, nicht im Fenster. */
-const pageEl = ref<HTMLElement | null>(null)
-useScrollbarOffset(pageEl)
-
 /**
  * „Startseite“ auf der Startseite: Der Router navigiert nicht (gleiche
- * Route) bzw. scrollt nur das Fenster – deshalb hier selbst nach oben.
+ * Route), deshalb hier selbst nach oben scrollen.
  */
 function scrollToTop() {
-  pageEl.value?.scrollTo({ top: 0, behavior: 'smooth' })
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
-const isScrolled = ref(false)
 
 /**
  * Versteckter Admin-Zugang: Ctrl+Alt+Shift+V öffnet den Login bzw. schaltet
@@ -288,15 +281,8 @@ function handleAdminShortcut(e: KeyboardEvent) {
   }
 }
 
-// Scroll listener for header styling
-function handleScroll() {
-  isScrolled.value = window.scrollY > 50
-}
-
 onMounted(async () => {
-  window.addEventListener('scroll', handleScroll)
   window.addEventListener('keydown', handleAdminShortcut)
-  handleScroll() // Check initial state
 
   // Landing-Texte laden: zuerst lokaler Stand, dann Server-Broadcast (falls
   // erreichbar) als maßgebliche Quelle.
@@ -309,7 +295,6 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('keydown', handleAdminShortcut)
   if (contentPollInterval) {
     clearInterval(contentPollInterval)
@@ -412,7 +397,7 @@ function toggleFaq(index: number) {
   background: var(--primary-bg);
   color: var(--text-primary);
   font-family: var(--ds-font-sans);
-  overflow-x: hidden;
+  overflow-x: clip; /* nicht hidden: das macht die Seite zum eigenen Scroll-Container */
 }
 
 /* Light Theme */
@@ -422,17 +407,11 @@ function toggleFaq(index: number) {
   position: fixed;
   top: 60px;
   left: 0;
-  right: var(--lp-scrollbar-w, 0px);
+  right: 0;
   z-index: 50;
   padding: 16px 24px;
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
-  transition: top var(--ds-duration-slow) var(--ds-ease);
-}
-
-.landing-header.scrolled {
-  top: 0;
-  background: var(--card-bg);
 }
 
 .header-content {
@@ -683,10 +662,6 @@ function toggleFaq(index: number) {
     top: 50px; /* Smaller global nav on mobile */
   }
 
-  .landing-header.scrolled {
-    top: 0;
-  }
-
   .btn-primary {
     width: 100%;
     justify-content: center;
@@ -760,8 +735,7 @@ function toggleFaq(index: number) {
   background: var(--ds-surface-0, #0a1324);
   color: var(--ds-text, #f2eee2);
 }
-.landing-header,
-.landing-header.scrolled {
+.landing-header {
   background: var(--ds-surface-0, #0a1324);
   border-bottom: 1px solid var(--ds-border, #223553);
   box-shadow: 0 5px 22px rgba(0, 0, 0, 0.12);
@@ -814,8 +788,7 @@ function toggleFaq(index: number) {
    Header is deliberately below the global SSI navigation.
    Existing theme, router, admin and scroll logic remain untouched.
    ============================================================= */
-.landing-header,
-.landing-header.scrolled {
+.landing-header {
   padding: 11px clamp(16px, 3vw, 32px);
   background: var(--ds-surface-0, #0a1324);
   border-bottom: 1px solid var(--ds-border, #223553);
@@ -879,8 +852,7 @@ function toggleFaq(index: number) {
   }
 }
 @media (max-width: 760px) {
-  .landing-header,
-  .landing-header.scrolled {
+  .landing-header {
     padding: 9px 16px;
   }
   .header-content {

@@ -23,7 +23,11 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (to.hash) {
-      return { el: to.hash, behavior: 'smooth' }
+      // Der Router ignoriert scroll-margin-top; ohne Abstand läge der Abschnitt
+      // unter der fixierten Kopfzeile.
+      const target = document.getElementById(to.hash.slice(1))
+      const top = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0
+      return { el: to.hash, top, behavior: 'smooth' }
     }
     if (savedPosition) {
       return savedPosition

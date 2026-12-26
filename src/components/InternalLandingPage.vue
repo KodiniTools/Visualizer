@@ -1,7 +1,7 @@
 <template>
-  <div ref="pageRef" class="internal-landing" :class="{ 'light-theme': !isDark }">
+  <div class="internal-landing" :class="{ 'light-theme': !isDark }">
     <!-- Header -->
-    <header class="landing-header" :class="{ scrolled: isScrolled }">
+    <header class="landing-header">
       <div class="header-content">
         <div class="header-logo">
           <svg
@@ -91,10 +91,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, h, ref, onMounted, onUnmounted } from 'vue'
+import { computed, h } from 'vue'
 import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
-import { useScrollbarOffset } from '../composables/useScrollbarOffset'
 
 interface FeatureCard {
   title: string
@@ -103,24 +102,6 @@ interface FeatureCard {
 
 const { t, locale } = useI18n()
 const { isDark } = useTheme()
-
-const pageRef = ref<HTMLElement | null>(null)
-useScrollbarOffset(pageRef)
-const isScrolled = ref(false)
-
-// Scroll listener for header styling
-function handleScroll() {
-  isScrolled.value = window.scrollY > 50
-}
-
-onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
-  handleScroll() // Check initial state
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
 
 // Feature Icons
 const VisualizerIcon = () =>
@@ -217,7 +198,7 @@ const featureCards = computed(() => {
   background: var(--primary-bg);
   color: var(--text-primary);
   font-family: var(--ds-font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Light Theme */
@@ -227,17 +208,11 @@ const featureCards = computed(() => {
   position: fixed;
   top: 60px;
   left: 0;
-  right: var(--lp-scrollbar-w, 0px);
+  right: 0;
   z-index: 50;
   padding: 16px 24px;
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
-  transition: top var(--ds-duration-slow) var(--ds-ease);
-}
-
-.landing-header.scrolled {
-  top: 0;
-  background: var(--card-bg);
 }
 
 .header-content {
@@ -452,10 +427,6 @@ const featureCards = computed(() => {
   .landing-header {
     padding: 12px 16px;
     top: 50px; /* Smaller global nav on mobile */
-  }
-
-  .landing-header.scrolled {
-    top: 0;
   }
 
   .header-logo span {

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Navigation im Kopf der Landing-Page. Regression: „Startseite“ tat auf der
-// Startseite nichts (gleiche Route, und gescrollt wird in `.landing-page`,
-// nicht im Fenster); ein Sprung zum FAQ-Abschnitt fehlte.
+// Startseite nichts (gleiche Route); ein Sprung zum FAQ-Abschnitt fehlte.
+// Die Seite scrollt als normales Dokument, also im Fenster.
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { mount, flushPromises, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
@@ -21,7 +22,8 @@ beforeEach(async () => {
     'fetch',
     vi.fn(() => Promise.reject(new Error('offline'))),
   )
-  vi.stubGlobal('scrollTo', vi.fn())
+  pageScroll = vi.fn()
+  vi.stubGlobal('scrollTo', pageScroll)
   await setLocale('de')
   const router = createRouter({
     history: createMemoryHistory(),
@@ -35,8 +37,6 @@ beforeEach(async () => {
   await router.isReady()
   wrapper = mount(LandingPage, { global: { plugins: [router], stubs } })
   await flushPromises()
-  pageScroll = vi.fn()
-  ;(wrapper.element as HTMLElement).scrollTo = pageScroll as unknown as HTMLElement['scrollTo']
 })
 
 afterEach(async () => {
@@ -110,5 +110,23 @@ describe('LandingPage – Kopf-Navigation', () => {
     await setLocale('en')
     await flushPromises()
     expect(navTexts()).toEqual(['Home', 'Features', 'FAQ', 'Blog'])
+  })
+})
+
+// Kodini 26.12.2026: zwei Scrollleisten, eine davon hinter dem fixierten Kopf.
+// `overflow-x: hidden` macht die Seitenwurzel zum eigenen Scroll-Container.
+describe('Landing, Blog, interne Seite – nur eine Scrollleiste', () => {
+  it.each([
+    ['LandingPage', '.landing-page'],
+    ['BlogPage', '.blog-page'],
+    ['InternalLandingPage', '.internal-landing'],
+  ])('%s: Seitenwurzel ist kein Scroll-Container', (file, selector) => {
+    const src = readFileSync(`src/components/${file}.vue`, 'utf8')
+    const start = src.indexOf(`\n${selector} {`)
+    const rule = src.slice(start, src.indexOf('}', start))
+    expect(start).toBeGreaterThan(-1)
+    expect(rule).toContain('overflow-x: clip')
+    expect(rule).not.toMatch(/overflow(-[xy])?:\s*(hidden|auto|scroll)/)
+    expect(readFileSync('src/styles/visualizer-app.css', 'utf8')).toContain(selector)
   })
 })

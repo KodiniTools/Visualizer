@@ -240,7 +240,6 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
-import { useScrollbarOffset } from '../composables/useScrollbarOffset'
 
 /** Aufbau der Blog-Inhalte in i18n (blog.stats / blog.overview / blog.sections) */
 interface BlogStat {
@@ -289,7 +288,6 @@ const currentLocale = computed(() => locale.value)
 const isScrolled = ref(false)
 const activeSection = ref('')
 const pageRef = ref<HTMLElement | null>(null)
-useScrollbarOffset(pageRef)
 
 // Icon-Pfade pro Abschnitt (Lucide-Stil); Größe je nach Einsatz (Karte, TOC, Abschnitt)
 const ICON_PATHS: Record<string, string> = {
@@ -342,8 +340,8 @@ const overviewCards = computed((): BlogOverviewCard[] => {
 })
 
 /**
- * Scroll-Container der Seite: Im App-Layout scrollt `.blog-page` selbst
- * (overflow-x: hidden), als eigenständige Seite das Fenster.
+ * Scroll-Container der Seite: normalerweise das Fenster; `.blog-page` nur,
+ * falls sie in einem Layout mit fester Höhe selbst scrollt.
  * @returns {HTMLElement|null} null = Fenster
  */
 function scrollContainer(): HTMLElement | null {
@@ -397,7 +395,7 @@ onUnmounted(() => {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--primary-bg);
   color: var(--text-primary);
   font-family: var(--ds-font-sans);
@@ -408,7 +406,7 @@ onUnmounted(() => {
   position: fixed;
   top: 60px;
   left: 0;
-  right: var(--lp-scrollbar-w, 0px);
+  right: 0;
   z-index: 50;
   padding: 14px 24px;
   background: var(--card-bg);

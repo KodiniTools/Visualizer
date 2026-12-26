@@ -225,6 +225,7 @@ import LoginModal from './admin/LoginModal.vue'
 import { UiIconButton } from './ui'
 import HeroVisualizerShowcase from './landing/HeroVisualizerShowcase.vue'
 import { getBlogArticlesNewestFirst } from '../data/blogArticles'
+import { useScrollbarOffset } from '../composables/useScrollbarOffset'
 
 const { t, locale } = useI18n()
 // Base-aware (Produktion: /visualizer/), sonst 404 auf /kodini-logo.png.
@@ -260,6 +261,7 @@ const activeFaq = ref<number | null>(null)
 
 /** Die Landing scrollt in `.landing-page`, nicht im Fenster. */
 const pageEl = ref<HTMLElement | null>(null)
+useScrollbarOffset(pageEl)
 
 /**
  * „Startseite“ auf der Startseite: Der Router navigiert nicht (gleiche
@@ -420,7 +422,7 @@ function toggleFaq(index: number) {
   position: fixed;
   top: 60px;
   left: 0;
-  right: 0;
+  right: var(--lp-scrollbar-w, 0px);
   z-index: 50;
   padding: 16px 24px;
   background: var(--card-bg);

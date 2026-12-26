@@ -240,6 +240,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
+import { useScrollbarOffset } from '../composables/useScrollbarOffset'
 
 /** Aufbau der Blog-Inhalte in i18n (blog.stats / blog.overview / blog.sections) */
 interface BlogStat {
@@ -288,6 +289,7 @@ const currentLocale = computed(() => locale.value)
 const isScrolled = ref(false)
 const activeSection = ref('')
 const pageRef = ref<HTMLElement | null>(null)
+useScrollbarOffset(pageRef)
 
 // Icon-Pfade pro Abschnitt (Lucide-Stil); Größe je nach Einsatz (Karte, TOC, Abschnitt)
 const ICON_PATHS: Record<string, string> = {
@@ -406,7 +408,7 @@ onUnmounted(() => {
   position: fixed;
   top: 60px;
   left: 0;
-  right: 0;
+  right: var(--lp-scrollbar-w, 0px);
   z-index: 50;
   padding: 14px 24px;
   background: var(--card-bg);

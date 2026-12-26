@@ -1,5 +1,5 @@
 <template>
-  <div class="internal-landing" :class="{ 'light-theme': !isDark }">
+  <div ref="pageRef" class="internal-landing" :class="{ 'light-theme': !isDark }">
     <!-- Header -->
     <header class="landing-header" :class="{ scrolled: isScrolled }">
       <div class="header-content">
@@ -94,6 +94,7 @@
 import { computed, h, ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from '../lib/i18n'
 import { useTheme } from '../lib/theme'
+import { useScrollbarOffset } from '../composables/useScrollbarOffset'
 
 interface FeatureCard {
   title: string
@@ -103,6 +104,8 @@ interface FeatureCard {
 const { t, locale } = useI18n()
 const { isDark } = useTheme()
 
+const pageRef = ref<HTMLElement | null>(null)
+useScrollbarOffset(pageRef)
 const isScrolled = ref(false)
 
 // Scroll listener for header styling
@@ -224,7 +227,7 @@ const featureCards = computed(() => {
   position: fixed;
   top: 60px;
   left: 0;
-  right: 0;
+  right: var(--lp-scrollbar-w, 0px);
   z-index: 50;
   padding: 16px 24px;
   background: var(--card-bg);
